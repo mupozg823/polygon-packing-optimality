@@ -68,9 +68,9 @@ repository adds is the proof that they are optimal. The same table is in [`data/
 
 - **Two pieces.** Two copies of a convex piece fit in a container with a centre of symmetry exactly when one copy fits without having that centre in its
   interior. This holds in every dimension.
-- **Two rectangles in a disc.** For all *b* ≤ *a*, the smallest disc that holds two *a* × *b* rectangles has radius √((*a*/2)² + *b*²).
-- **When weighted points cannot work.** If some *m* placements cover every point at most *k* times and *m* ≥ *nk*, then no choice of points and
-  weights shows that *n* pieces need more room.
+- **Two rectangles in a disc.** For all 0 < *b* ≤ *a*, the smallest disc that holds two *a* × *b* rectangles has radius √((*a*/2)² + *b*²).
+- **When weighted points cannot work.** Suppose *m* copies of the piece have room to spare in the container and no point lies in more than *k* ≥ 1 of
+  them. If *m* ≥ *nk*, no choice of points and weights shows that *n* pieces need a container of that size.
 
 We do not claim that these are new. [`THEORY.md`](THEORY.md) says what we found in earlier work.
 

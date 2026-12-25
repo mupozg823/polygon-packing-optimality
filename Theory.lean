@@ -92,6 +92,19 @@ theorem weights_cannot {E ι κ : Type*} (P : Finset κ) (place : κ → Set E) 
       _ ≤ _ := h2
   exact absurd (Nat.le_of_mul_le_mul_left h3 hk) (not_le.2 tot)
 
+/-- The link to the lower-bound method. If the family in `weights_cannot` consists of copies of `K` with room to spare in the
+container `C`, the hypothesis `core` of `Packing.not_fits_of_weights` fails for all points and weights of total below `n * need`. -/
+theorem no_weight_proof {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K C : Set E} (P : Finset κ) (g : κ → (E ≃ᵢ E))
+    (room : ∀ j ∈ P, ∃ r : ℝ, 1 < r ∧ ∀ x ∈ K, g j 0 + r • (g j x - g j 0) ∈ C) {k n need : ℕ} (hk : 0 < k)
+    (cover : ∀ x : E, ∀ Q ⊆ P, (∀ j ∈ Q, x ∈ g j '' K) → Q.card ≤ k) (many : n*k ≤ P.card)
+    (I : Finset ι) (site : ι → E) (w : ι → ℕ) (tot : ∑ i ∈ I, w i < n*need) :
+    ¬ ∀ f : E ≃ᵢ E, (∃ r : ℝ, 1 < r ∧ ∀ x ∈ K, f 0 + r • (f x - f 0) ∈ C) →
+      ∃ T ⊆ I, (∀ i ∈ T, site i ∈ f '' K) ∧ need ≤ ∑ i ∈ T, w i := by
+  intro core
+  obtain ⟨j, hj, h⟩ := weights_cannot P (fun j => g j '' K) hk cover many I site w tot
+  obtain ⟨T, hT, hs, hw⟩ := core (g j) (room j hj)
+  exact absurd (h T hT hs) (not_lt.2 hw)
+
 open MeasureTheory in
 /-- The same limit for any measure in place of weighted points, so also for weight spread along segments or over regions. -/
 theorem measure_cannot {E κ : Type*} [MeasurableSpace E] (μ : Measure E) (P : Finset κ) (place : κ → Set E)
@@ -189,6 +202,8 @@ theorem two_rectangles_in_disc {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
 #guard_msgs in #print axioms two_pieces
 /-- info: 'Theory.weights_cannot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms weights_cannot
+/-- info: 'Theory.no_weight_proof' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms no_weight_proof
 /-- info: 'Theory.measure_cannot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms measure_cannot
 /-- info: 'Theory.two_rectangles_in_disc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
