@@ -87,7 +87,7 @@ python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
 ## 어디까지 확인했나
 
 - Lean은 정리 열아홉 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. 열일곱 개는 다른 기기에서도 통과했고, `octinoct3`와 `linsqu3`는 12월 25일까지 그 기기에서 돌리지 않았다.
-- GitHub의 공개 빌드는 정리마다 Rust로 따로 만든 검사기 `nanoda`로 다시 확인하도록 돼 있다. 첫 전체 실행은 12월 25일에 시작했고 아직 끝나지 않았다. 앞선 실행은 증명을 검사하기 전에 빌드 설정에서 멈췄다. 지금 상태는 [빌드 기록](https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml)에 있다.
+- GitHub의 공개 빌드는 정리마다 Rust로 따로 만든 검사기 `nanoda`로 다시 확인하도록 돼 있다. 아직 끝까지 통과한 실행은 없다. 12월 25일의 실행들은 빌드 설정에서 멈췄다. 패키지 이름 표기, 등록하지 않은 폴더, 그리고 Linux에서 파일 열두 개가 넘긴 6GB 메모리 한도다. 거절된 증명은 없다. 한도를 올린 실행이 돌고 있다. 지금 상태는 [빌드 기록](https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml)에 있다.
 - 외부 수학자의 심사는 아직 받지 않았다.
 - 2026년 12월 25일까지 찾아본 범위에서는 이 열아홉 값의 최소성을 증명한 공개 자료를 찾지 못했다. 찾아본 범위를 말할 뿐이다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.
 - 피할 수 없는 점을 쓰는 방법은 정사각형 문제에서 오래 쓰인 것으로, 여기서 만든 것이 아니다. Friedman의 개관 논문 *Packing Unit Squares in Squares*(DS7)와 그 참고 문헌(Stromquist 2003, Nagamochi 2005 등)에 있다.
