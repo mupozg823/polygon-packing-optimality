@@ -6,6 +6,8 @@ V, A, G, E, I = 'Jonathan Viquerat', 'Aapo Lipponen', 'Serhiy Grabarchuk', 'Eric
 FOUND = dict(octinl4=(V, 'June 2026'), octinl5=(V, 'June 2026'), octinl6=(V, 'June 2026'), octinl7=(V, 'June 2026'), octindom3=(A, 'July 2026'), octindom4=(A, 'July 2026'),
  octindom5=(V, 'May 2026'), octindom6=(V, 'May 2026'), octintan5=(V, 'May 2026'), octinoct3=(I, 'March 2026'), hexindom3=(V, 'April 2026'), hexindom4=(V, 'April 2026'),
  hexindom6=(V, 'April 2026'), hexinl5=(V, 'June 2026'), penindom4=(V, 'May 2026'), penindom5=(V, 'May 2026'), domintan4=(E, 'May 2026'), domintri5=(V, 'April 2026'), linsqu3=(G, 'July 2005'))
+# The same value was listed earlier for unit squares, two for each domino.
+ALSO = dict(domintan4=(8, 'March 2005', 'https://erich-friedman.github.io/packing/squintan/'), domintri5=(10, '1997', 'https://erich-friedman.github.io/packing/squintri/'))
 TEX = dict(octinl4=r'\frac{6+5\sqrt2}{4}', octinl5=r'\frac{5+4\sqrt2}{3}', octinl6=r'2+\frac{4\sqrt2}{3}', octinl7=r'2+\frac{3\sqrt2}{2}',
  octindom3=r'\frac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2}', octindom4=r'\frac{10+7\sqrt2}{5}', octindom5=r'\frac{13+9\sqrt2}{6}', octindom6=r'\frac{16+11\sqrt2}{7}',
  octintan5=r'\frac{9+6\sqrt2}{2}', octinoct3=r'5-2\sqrt2', hexindom3=r'6-2\sqrt3', hexindom4=r'22-11\sqrt3', hexindom6=r'\frac{315-42\sqrt3}{71}', hexinl5=r'\frac{3\sqrt3}{2}',
@@ -50,6 +52,8 @@ def table(k):
         for r in rows:
             p, b, n, _, s = ROWS[r]; name = f'{n}{nb}{P[p][0].replace("regular ", "")}' if k == 0 else f'{P[p][1]}{nb}{n}개'
             c = [f'[{name}]({url(r)})', f'${TEX[r]}$'.replace(r'\frac', r'\dfrac'), f'{s:.6f}', f'{FOUND[r][0]}, {FOUND[r][1]}'.replace(' ', nb), f'[`{r}`]({src(r)})']
+            if r in ALSO:
+                m, d, u = ALSO[r]; c[3] += (f'. Same value listed earlier for [{m} unit squares]({u}): {E}, {d}', f'. 같은 값이 [단위 정사각형 {m}개]({u}) 배치로 먼저 실려 있었다: {E}, {d}')[k]
             if not box: c.insert(1, B[b][k])
             o.append('| '+' | '.join(c)+' |')
         o.append('')
@@ -67,7 +71,7 @@ if __name__ == '__main__':
     for _, title, note, rows in GROUPS:
         o.append(f'<h3>{title}</h3><p class="note">{note}</p><div class="shelf">')
         for r in rows:
-            p, b, n, _, s = ROWS[r]
-            o.append(f'<figure data-row="{r}"><svg></svg><figcaption><strong>{n} {P[p][0].replace("regular ", "")}</strong><math displaystyle="true">{mathml(TEX[r])}</math><span>s = {s:.6f}</span><span>Packing: <a href="{url(r)}">{FOUND[r][0]}, {FOUND[r][1][-4:]}</a></span></figcaption></figure>')
+            p, b, n, _, s = ROWS[r]; also = f'<span>Same value: <a href="{ALSO[r][2]}">{ALSO[r][0]} squares, Friedman, {ALSO[r][1][-4:]}</a></span>' if r in ALSO else ''
+            o.append(f'<figure data-row="{r}"><svg></svg><figcaption><strong>{n} {P[p][0].replace("regular ", "")}</strong><math displaystyle="true">{mathml(TEX[r])}</math><span>s = {s:.6f}</span><span>Packing: <a href="{url(r)}">{FOUND[r][0]}, {FOUND[r][1][-4:]}</a></span>{also}</figcaption></figure>')
         o.append('</div>')
     put(f'{ROOT}/docs/index.html', 'gallery', '\n'.join(o))

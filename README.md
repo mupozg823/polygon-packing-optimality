@@ -53,8 +53,8 @@ are the ones the proofs use.
 | Pieces | Container | Smallest *s*, exactly | ≈ | Packing found by | Proof |
 |---|---|---|---|---|---|
 | [5 octagons](https://erich-friedman.github.io/packing/octintan/) | right isosceles triangle | $\dfrac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Pack2/D_octintan5.lean) |
-| [4 dominoes](https://erich-friedman.github.io/packing/domintan/) | right isosceles triangle | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026 | [`domintan4`](PackAudit/C_domintan4.lean) |
-| [5 dominoes](https://erich-friedman.github.io/packing/domintri/) | equilateral triangle | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026 | [`domintri5`](Pack2/D_domintri5.lean) |
+| [4 dominoes](https://erich-friedman.github.io/packing/domintan/) | right isosceles triangle | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026. Same value listed earlier for [8 unit squares](https://erich-friedman.github.io/packing/squintan/): Erich Friedman, March 2005 | [`domintan4`](PackAudit/C_domintan4.lean) |
+| [5 dominoes](https://erich-friedman.github.io/packing/domintri/) | equilateral triangle | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026. Same value listed earlier for [10 unit squares](https://erich-friedman.github.io/packing/squintri/): Erich Friedman, 1997 | [`domintri5`](Pack2/D_domintri5.lean) |
 | [3 L-trominoes](https://erich-friedman.github.io/packing/linsqu/) | square | $\dfrac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
 | [3 octagons](https://erich-friedman.github.io/packing/octinoct/) | regular octagon | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
 <!-- /table -->
@@ -72,7 +72,8 @@ repository adds is the proof that they are optimal. The same table is in [`data/
 - **When weighted points cannot work.** Suppose *m* copies of the piece have room to spare in the container and no point lies in more than *k* ≥ 1 of
   them. If *m* ≥ *nk*, no choice of points and weights shows that *n* pieces need a container of that size.
 
-We do not claim that these are new. [`THEORY.md`](THEORY.md) says what we found in earlier work.
+We do not claim that these are new. Others stated the equivalence for two pieces in November 2026, and two unit squares in a disc already had a Lean proof.
+[`THEORY.md`](THEORY.md) names the sources.
 
 ## How a proof works
 
@@ -133,16 +134,21 @@ You need not trust the certificates or the programs that found them.
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
 
-We looked for earlier proofs of these nineteen minimum sizes up to 25 December 2026, in the Packing Center, in public repositories and by web search,
-and found none. That describes our search and nothing more. If you know of an earlier proof, please open an issue and we will credit it.
+As of 26 December 2026 we have not found an earlier proof of any of these nineteen minimum sizes. We searched the Packing Center, GitHub, arXiv, Zenodo,
+Crossref, part of zbMATH, Stack Exchange and MinMax Arena. We did not search MathSciNet, printed books, puzzle magazines or the Lean Zulip. If you know of an earlier proof, please open an issue and we will credit it.
 
 ## Earlier work
 
 - **The problems and packings:** Erich Friedman's Packing Center and the finders in the table.
 - **Points that no piece can avoid:** an established method for squares, not ours. See Friedman's survey *Packing Unit Squares in Squares* (Electronic
   Journal of Combinatorics, DS7) and the papers it cites, among them Stromquist (2003) and Nagamochi (2005).
-- **Weighted points and Lean proofs for related problems:** [wand125/square-packing](https://github.com/wand125/square-packing) for squares in several
-  containers, and [PolyPack](https://github.com/sinkomr/PolyPack), which proves among others 2 and 5 octagons in a square.
+- **Weights:** Nagamochi (2005) gave scores to points, segments and area. In August 2026 [Burns](https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/)
+  used weighted points for 17 squares, and [Massaccesi](https://gus-massa.blogspot.com/2026/08/linear-programing-for-square-packing.html) found weights by
+  linear programming. [Esummins/packing](https://github.com/Esummins/packing), [evand/square-packing](https://github.com/evand/square-packing) and
+  [jlevy/squares](https://github.com/jlevy/squares) use weighted points for 11 or 12 squares.
+- **Lean proofs for related problems:** [wand125/square-packing](https://github.com/wand125/square-packing) for squares in several
+  containers, [chelokot/square-packing-archive](https://github.com/chelokot/square-packing-archive) for squares in squares, and
+  [PolyPack](https://github.com/sinkomr/PolyPack), which proves among others 2 and 5 octagons in a square.
 
 ## Files
 

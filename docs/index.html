@@ -117,8 +117,8 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 </div>
 <h3>In triangles, a square and an octagon</h3><p class="note">s is the side; for the right triangle, one of the two equal sides.</p><div class="shelf">
 <figure data-row="octintan5"><svg></svg><figcaption><strong>5 octagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>9</mn><mo>+</mo><mn>6</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><span>s = 8.742641</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octintan/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
-<figure data-row="domintan4"><svg></svg><figcaption><strong>4 dominoes</strong><math displaystyle="true"><mrow><mn>2</mn><mo>+</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow></math><span>s = 4.828427</span><span>Packing: <a href="https://erich-friedman.github.io/packing/domintan/">Erich Friedman, 2026</a></span></figcaption></figure>
-<figure data-row="domintri5"><svg></svg><figcaption><strong>5 dominoes</strong><math displaystyle="true"><mrow><mn>2</mn><mo>+</mo><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow></math><span>s = 5.464102</span><span>Packing: <a href="https://erich-friedman.github.io/packing/domintri/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="domintan4"><svg></svg><figcaption><strong>4 dominoes</strong><math displaystyle="true"><mrow><mn>2</mn><mo>+</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow></math><span>s = 4.828427</span><span>Packing: <a href="https://erich-friedman.github.io/packing/domintan/">Erich Friedman, 2026</a></span><span>Same value: <a href="https://erich-friedman.github.io/packing/squintan/">8 squares, Friedman, 2005</a></span></figcaption></figure>
+<figure data-row="domintri5"><svg></svg><figcaption><strong>5 dominoes</strong><math displaystyle="true"><mrow><mn>2</mn><mo>+</mo><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow></math><span>s = 5.464102</span><span>Packing: <a href="https://erich-friedman.github.io/packing/domintri/">Jonathan Viquerat, 2026</a></span><span>Same value: <a href="https://erich-friedman.github.io/packing/squintri/">10 squares, Friedman, 1997</a></span></figcaption></figure>
 <figure data-row="linsqu3"><svg></svg><figcaption><strong>3 L-trominoes</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>3</mn><mo>+</mo><mn>3</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><span>s = 3.621320</span><span>Packing: <a href="https://erich-friedman.github.io/packing/linsqu/">Serhiy Grabarchuk, 2005</a></span></figcaption></figure>
 <figure data-row="octinoct3"><svg></svg><figcaption><strong>3 octagons</strong><math displaystyle="true"><mrow><mn>5</mn><mo>−</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow></math><span>s = 2.171573</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octinoct/">Ignacio Vallejo, 2026</a></span></figcaption></figure>
 </div>
@@ -131,7 +131,7 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <p>For two equal rectangles in a disc this settles every shape at once. The smallest radius is √((a/2)² + b²), where a is the long side and b the short one.</p>
 <label class="field" for="ratio">Long side, with short side 1</label><input id="ratio" type="range" min="1" max="4" step="0.01" value="2">
 <p id="twosay" role="status"></p>
-<p><a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/THEORY.md">Read the theorems and their proofs</a>, including one that says when the method of pins cannot work.</p>
+<p><a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/THEORY.md">Read the theorems and their proofs</a>, including one that says when the method of pins cannot work. The page also names who stated the rule for two pieces before us.</p>
 </div></div></section>
 <section><h2>What has been checked</h2>
 <table>
@@ -141,9 +141,9 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <tr><th>Not yet done</th><td>No mathematician outside the project has reviewed this work.</td></tr>
 </table>
 </section>
-<section class="text"><h2>What is new, and what is not</h2>
-<p>The packings are not ours, and neither is the idea of pins that no piece can avoid. It has long been used for squares, as <a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7">Friedman’s survey</a> describes. <a href="https://github.com/wand125/square-packing">wand125/square-packing</a> and <a href="https://github.com/sinkomr/PolyPack">PolyPack</a> use weights and Lean for related problems.</p>
-<p>We looked for earlier proofs of these nineteen minimum sizes up to 25 December 2026 and found none. That describes our search. If you know of one, please <a href="https://github.com/mupozg823/polygon-packing-optimality/issues">open an issue</a> and we will credit it.</p>
+<section class="text"><h2>Earlier work</h2>
+<p>The packings are not ours, and neither is the idea of pins that no piece can avoid. It has long been used for squares, as <a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7">Friedman’s survey</a> describes. Giving the pins weights is not ours either: <a href="https://doi.org/10.37236/1934">Nagamochi</a> did so in 2005, and <a href="https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/">Burns</a> and <a href="https://gus-massa.blogspot.com/2026/08/linear-programing-for-square-packing.html">Massaccesi</a> in August 2026. <a href="https://github.com/wand125/square-packing">wand125/square-packing</a> and <a href="https://github.com/sinkomr/PolyPack">PolyPack</a> have Lean proofs for related problems. <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/THEORY.md">The theory page</a> lists more.</p>
+<p>As of 26 December 2026 we have not found an earlier proof of any of these nineteen minimum sizes. We searched the Packing Center, GitHub, arXiv, Zenodo, Crossref, part of zbMATH, Stack Exchange and MinMax Arena. We did not search MathSciNet, printed books, puzzle magazines or the Lean Zulip. If you know of one, please <a href="https://github.com/mupozg823/polygon-packing-optimality/issues">open an issue</a> and we will credit it.</p>
 </section>
 <section><h2>Check it yourself</h2>
 <p class="text">Install <a href="https://lean-lang.org/install">Lean</a>, then run:</p>

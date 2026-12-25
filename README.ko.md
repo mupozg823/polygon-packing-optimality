@@ -50,8 +50,8 @@
 | 조각 | 그릇 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
 |---|---|---|---|---|---|
 | [정팔각형 5개](https://erich-friedman.github.io/packing/octintan/) | 직각이등변삼각형 | $\dfrac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Pack2/D_octintan5.lean) |
-| [도미노 4개](https://erich-friedman.github.io/packing/domintan/) | 직각이등변삼각형 | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026 | [`domintan4`](PackAudit/C_domintan4.lean) |
-| [도미노 5개](https://erich-friedman.github.io/packing/domintri/) | 정삼각형 | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026 | [`domintri5`](Pack2/D_domintri5.lean) |
+| [도미노 4개](https://erich-friedman.github.io/packing/domintan/) | 직각이등변삼각형 | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026. 같은 값이 [단위 정사각형 8개](https://erich-friedman.github.io/packing/squintan/) 배치로 먼저 실려 있었다: Erich Friedman, March 2005 | [`domintan4`](PackAudit/C_domintan4.lean) |
+| [도미노 5개](https://erich-friedman.github.io/packing/domintri/) | 정삼각형 | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026. 같은 값이 [단위 정사각형 10개](https://erich-friedman.github.io/packing/squintri/) 배치로 먼저 실려 있었다: Erich Friedman, 1997 | [`domintri5`](Pack2/D_domintri5.lean) |
 | [L 트로미노 3개](https://erich-friedman.github.io/packing/linsqu/) | 정사각형 | $\dfrac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
 | [정팔각형 3개](https://erich-friedman.github.io/packing/octinoct/) | 정팔각형 | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
 <!-- /table -->
@@ -90,9 +90,11 @@ python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
 - Rust로 따로 만든 검사기 `nanoda`도 열아홉 개를 모두 받아들였다. 두 검사가 모두 통과한 [공개 실행](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51780647827)을 볼 수 있다. 정리마다 걸린 시간과 파일 크기는 [`data/costs.csv`](data/costs.csv)에 있다.
 - [`THEORY.md`](THEORY.md)의 일반 정리 다섯 개는 만든 기기에서 두 검사를 통과했다. 그 공개 실행 뒤에 더했고, 다음 실행부터 함께 검사한다.
 - 외부 수학자의 심사는 아직 받지 않았다.
-- 2026년 12월 25일까지 찾아본 범위에서는 이 열아홉 값의 최소성을 증명한 공개 자료를 찾지 못했다. 찾아본 범위를 말할 뿐이다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.
+- 조사일인 2026년 12월 26일 기준으로 이 열아홉 값의 앞선 증명을 찾지 못했다. Packing Center, GitHub, arXiv, Zenodo, Crossref, zbMATH 일부, Stack Exchange, MinMax Arena를 찾아보았다. MathSciNet, 종이책, 퍼즐 잡지, Lean Zulip은 보지 못했다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.
 - 피할 수 없는 점을 쓰는 방법은 정사각형 문제에서 오래 쓰인 것으로, 여기서 만든 것이 아니다. Friedman의 개관 논문 *Packing Unit Squares in Squares*(DS7)와 그 참고 문헌(Stromquist 2003, Nagamochi 2005 등)에 있다.
-- 무게를 준 점과 Lean 증명을 비슷한 문제에 쓴 작업으로 [wand125/square-packing](https://github.com/wand125/square-packing)과 [PolyPack](https://github.com/sinkomr/PolyPack)이 있다. PolyPack은 정사각형 안의 정팔각형 2개와 5개 등을 증명한다.
+- 무게를 주는 방법도 앞선 연구에 있다. Nagamochi(2005)는 점, 선분, 넓이에 점수를 주었다. 2026년 8월에 [Burns](https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/)가 정사각형 17개에 무게를 준 점을 썼고, [Massaccesi](https://gus-massa.blogspot.com/2026/08/linear-programing-for-square-packing.html)는 무게를 선형계획으로 구했다. [Esummins/packing](https://github.com/Esummins/packing), [evand/square-packing](https://github.com/evand/square-packing), [jlevy/squares](https://github.com/jlevy/squares)는 정사각형 11개나 12개에 무게를 준 점을 쓴다.
+- 비슷한 문제를 Lean으로 증명한 작업으로 [wand125/square-packing](https://github.com/wand125/square-packing), [chelokot/square-packing-archive](https://github.com/chelokot/square-packing-archive), [PolyPack](https://github.com/sinkomr/PolyPack)이 있다. PolyPack은 정사각형 안의 정팔각형 2개와 5개 등을 증명한다.
+- 일반 정리도 새롭다고 하지 않는다. 두 조각 정리와 같은 동치는 2026년 11월에 다른 사람들이 먼저 적었고, 원판 속 단위 정사각형 2개는 [Lean 증명](https://github.com/vltanh/lean4-squares-in-circles)이 이미 있다. 출처는 [`THEORY.md`](THEORY.md)에 있다.
 
 같은 기준(정확한 값의 Lean 정리)에 이른 결과를 차례로 더한다.
 

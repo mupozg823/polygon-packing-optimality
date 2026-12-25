@@ -24,7 +24,11 @@ rational weights with common denominator `need`. `Packing.K.not_fits_star` repla
 that *tK* lies in the interior of *K* for 0 < *t* < 1, which the L-tromino has about the centre of its corner square. If the bound σ is also attained by a packing, then σ is the
 exact minimum, and that is how the theorems in [`Optima.lean`](Optima.lean) are proved.
 
-The theorem with all weights equal is the classical method of unavoidable points. Weighted versions for squares are in earlier work; see section 5.
+The theorem with all weights equal is the classical method of unavoidable points. Weighted versions for squares are in earlier work. Nagamochi (2005)
+gives scores to points, segments and area. [Burns](https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/) (6 August 2026) uses 268 weighted points for 17 squares, and
+[Massaccesi](https://gus-massa.blogspot.com/2026/08/linear-programing-for-square-packing.html) (21 August 2026) finds such weights by linear
+programming. [Esummins/packing](https://github.com/Esummins/packing/blob/9d6a1dff82d684b099c4ab28a7a808c839532202/docs/results.md) (18 August 2026) states and proves the bound for finitely many
+weighted points and unit squares, with the same step from an enlarged piece to a smaller one inside it. Section 5 lists more.
 
 ## 2. Two pieces
 
@@ -39,8 +43,22 @@ Lean: `Theory.two_pieces`, for every real normed space, with no condition on the
 
 The forward direction, in the form "if every copy covers the centre then two do not fit", is used for two squares by Nagamochi (2005) and for two
 cubes in [wand125/square-packing](https://github.com/wand125/square-packing). The converse is a direct consequence of the separation theorem
-for convex sets. We have not found the equivalence stated, and we make no claim that it is new. Its use is practical. It replaces a search over two pieces, with six parameters in the plane, by a search over
+for convex sets. Its use is practical. It replaces a search over two pieces, with six parameters in the plane, by a search over
 one piece, with three, and the answer it gives is exact.
+
+The equivalence itself is in earlier work, with the same proof:
+
+- [alejandrozu/platonic-packing](https://github.com/alejandrozu/platonic-packing/blob/7dcf1e332209533f95c29ad040585ba900efd7c9/docs/OPTIMALITY.md),
+  section 4 (6 November 2026), states it in words for Platonic solids in containers with a centre of symmetry.
+- [Zarzuelo](https://polyhedrainpolyhedra.wiki/journal/downloads/width-ball-2026-11-10.pdf), Lemmas 2.2 and 2.4 (8 November 2026, revised 10 November),
+  gives the two directions in a finite-dimensional inner product space and concludes that the problem for two pieces "has one piece".
+- [konoha-ily2/packing-optimality-certificates](https://github.com/konoha-ily2/packing-optimality-certificates/blob/933d143edcef9607a1afe816135cd8a8189c97b9/docs/reduction_symmetric.md),
+  Lemma R (13 November 2026), states the equivalence for a compact convex piece *K* such that −*K* is also a placement of *K*.
+- [Nakano](https://github.com/konoha-ily2/packing-optimality-certificates/blob/main/paper/p1.pdf), Lemma 4.1 (25 November 2026), states it
+  for compact convex *K* and *C* that are both symmetric.
+
+Theorem 2 differs from these in its hypotheses. The space is any real normed space, and neither *K* nor *B* has to be closed or bounded. *K* need not be symmetric, because
+reflections are allowed. Zarzuelo does not ask for a symmetric piece either.
 
 **Theorem 3.** For 0 < *b* ≤ *a*, the smallest closed disc that holds two *a* × *b* rectangles has radius √((*a*/2)² + *b*²).
 
@@ -50,7 +68,9 @@ rectangle's own axes let 0 have coordinates (*p*, *q*), measured from the rectan
 *a*²/4 + *b*². Since *b* ≤ *a* the second is smaller. It is attained with a long side centred on 0. ∎
 
 Lean: `Theory.two_rectangles_in_disc`. For *a* = *b* = 1 it gives √5/2, and for *a* = 2, *b* = 1 it gives √2. Both values are listed in the Packing
-Center as trivial. The theorem is here because it covers all side lengths at once.
+Center as trivial. The case *a* = *b* = 1 already has a Lean proof in [vltanh/lean4-squares-in-circles](https://github.com/vltanh/lean4-squares-in-circles)
+([Theorem 5.1](https://github.com/vltanh/lean4-squares-in-circles/blob/main/docs/proof/05-two.md), September 2026), which also shows that the packing is
+unique. The theorem is here because it covers all side lengths at once.
 
 ## 3. When weights cannot work
 
@@ -73,7 +93,12 @@ Lean: `Theory.no_weight_proof`. Note what the corollary asks of *P*. The copies 
 room to spare. A family that only satisfies the condition for interiors, or that touches the walls, is not enough.
 
 Such a family is a *fractional packing*: *n* pieces fit "on average" at a size where they may not fit in fact. For such a problem one has to use
-a different argument, for example one that follows several pieces at once. We have not published an example here yet. A version of Theorem 1 for measures is also not formalised here.
+a different argument, for example one that follows several pieces at once.
+
+Others have used this duality to show that weights fail for a particular problem. A note in [jlevy/squares](https://github.com/jlevy/squares/blob/main/docs/project/research/research-2026-09-10-x027-fractional-duality.md)
+(10 September 2026) gives a fractional packing of total 11 for 11 unit squares in a square of side about 3.8288, so no weighted points of total less than 11 work at that side or above.
+[evand/square-packing](https://github.com/evand/square-packing/blob/main/search/DUAL.md) (7 October 2026) reports the same for 12 unit squares at side 3.99 and above.
+We have not published an example of our own here yet. A version of Theorem 1 for measures is also not formalised here.
 
 ## 4. From infinitely many placements to a finite check
 
@@ -95,11 +120,19 @@ program that found the certificate nor a compiler has to be trusted.
 |---|---|
 | Friedman, *Packing Unit Squares in Squares* (DS7) | Survey of the problem for squares, including unavoidable points |
 | Stromquist (2003) | 10 and 11 unit squares in a square |
-| Nagamochi (2005) | Unavoidable points together with segments and rectangles; the centre argument for two squares |
+| Nagamochi (2005) | Scores on points, on segments by length and on regions by area; the centre argument for two squares |
 | Karakuş (2026) | Counterexamples to a lemma of Nagamochi (2005). The published proof is incomplete; the bound itself is not disproved. |
 | Bentz (2016) | Continuously varying sets of unavoidable points; 22 and 33 squares |
 | Berthold, Kamp, Mexi, Pokutta, Polik (2026) | Global optimisation for packings, among them regular polygons in regular polygons |
 | Lovász (1975) | Fractional packings and covers, the duality behind section 3 |
+| [Burns](https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/) (6 August 2026) | 268 weighted points of total 16.9476 for 17 squares, checked with exact rational arithmetic |
+| [Massaccesi](https://gus-massa.blogspot.com/2026/08/linear-programing-for-square-packing.html) (21 August 2026) | Weights for 17 squares found by linear programming |
+| [Esummins/packing](https://github.com/Esummins/packing) (18 August 2026) | Weighted points from linear programming for 11 squares, with Lean theorems |
+| [jlevy/squares](https://github.com/jlevy/squares) (2026) | Weighted points and further kinds of certificate for 11 squares; the duality note named in section 3 |
+| [evand/square-packing](https://github.com/evand/square-packing) (2026) | Weighted points for 12 squares, with the method credited to Burns and Massaccesi; the duality note named in section 3 |
+| [chelokot/square-packing-archive](https://github.com/chelokot/square-packing-archive) (2026) | Lean proofs for squares in squares, a counterexample to Nagamochi's lemma and a replacement argument for *n*² − 2 squares |
+| [vltanh/lean4-squares-in-circles](https://github.com/vltanh/lean4-squares-in-circles) (2026) | Lean proofs for 1 to 8 unit squares in a disc |
+| Zarzuelo (2026), Nakano (2026) and the repositories named in section 2 | Two pieces in a container with a centre of symmetry, for solids in three and more dimensions |
 | [wand125/square-packing](https://github.com/wand125/square-packing) | Weighted points, exact certificates and Lean proofs for squares in several containers |
 | [PolyPack](https://github.com/sinkomr/PolyPack) | Lean proofs for regular polygons in regular polygons |
 
