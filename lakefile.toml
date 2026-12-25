@@ -1,5 +1,5 @@
 name = "polygon-packing-optimality"
-defaultTargets = ["Optima"]
+defaultTargets = ["Optima", "Theory"]
 moreLeanArgs = ["-j1", "-M14336"]
 
 [[require]]
@@ -7,10 +7,13 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.36.0"
 
-# `Optima.lean` is the entry point. `PackAudit` holds the first proofs and `Pack2` the later ones.
+# `Optima.lean` holds the exact values and `Theory.lean` the general theorems. `PackAudit` holds the first proofs and `Pack2` the later ones.
 # Every folder with proofs needs an entry here; tools/check_files.py tests that.
 [[lean_lib]]
 name = "Optima"
+
+[[lean_lib]]
+name = "Theory"
 
 [[lean_lib]]
 name = "PackAudit"

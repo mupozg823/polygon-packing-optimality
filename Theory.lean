@@ -1,0 +1,196 @@
+import PackAudit.Weights
+import PackAudit.Statement2
+import Pack2.Defs3
+import Mathlib.Analysis.LocallyConvex.Separation
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+/-!
+# General theorems
+
+`Optima.lean` settles single problems. The statements here hold for whole classes of pieces and containers, most of them in
+every real normed space, and their proofs use no computation. `THEORY.md` explains them in words.
+-/
+open Packing
+namespace Theory
+
+section
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- **Two pieces.** Let `K` be convex and let `B` be symmetric about 0. Two copies of `K` fit in `B` exactly when one copy
+fits in `B` without having 0 in its interior. -/
+theorem two_pieces {K B : Set E} (hK : Convex ℝ K) (hB : ∀ x ∈ B, -x ∈ B) :
+    Fits 2 K B ↔ ∃ f : E ≃ᵢ E, f '' K ⊆ B ∧ (0 : E) ∉ interior (f '' K) := by
+  constructor
+  · rintro ⟨f, hin, hd⟩
+    by_cases h : (0 : E) ∈ interior (f 0 '' K)
+    · exact ⟨f 1, hin 1, fun h' => Set.disjoint_left.1 (hd 0 1 (by decide)) h h'⟩
+    · exact ⟨f 0, hin 0, h⟩
+  · rintro ⟨f, hin, h0⟩
+    have cv : Convex ℝ (f '' K) := by
+      have := hK.affine_image (f.toRealAffineIsometryEquiv.toAffineEquiv : E →ᵃ[ℝ] E)
+      simpa using this
+    obtain ⟨φ, hφ⟩ := geometric_hahn_banach_open_point cv.interior isOpen_interior h0
+    have hφ' : ∀ a ∈ interior (f '' K), φ a < 0 := fun a ha => by simpa using hφ a ha
+    let g : E ≃ᵢ E := f.trans (IsometryEquiv.neg E)
+    have hg : g '' K = (fun x => -x) '' (f '' K) := by rw [Set.image_image]; rfl
+    have hgi : ∀ x ∈ interior (g '' K), -x ∈ interior (f '' K) := by
+      intro x hx
+      rw [hg] at hx
+      have := (Homeomorph.neg E).image_interior (f '' K)
+      change (fun x => -x) '' interior (f '' K) = interior ((fun x => -x) '' (f '' K)) at this
+      rw [← this] at hx
+      obtain ⟨y, hy, rfl⟩ := hx
+      simpa using hy
+    have dis : Disjoint (interior (f '' K)) (interior (g '' K)) := by
+      rw [Set.disjoint_left]
+      intro x h1 h2
+      have a := hφ' x h1
+      have b := hφ' _ (hgi x h2)
+      rw [map_neg] at b
+      linarith
+    refine ⟨![f, g], fun i => ?_, fun i j hij => ?_⟩
+    · fin_cases i
+      · exact hin
+      · change g '' K ⊆ B
+        rw [hg]
+        rintro _ ⟨y, hy, rfl⟩
+        exact hB y (hin hy)
+    · fin_cases i <;> fin_cases j
+      · exact absurd rfl hij
+      · exact dis
+      · exact dis.symm
+      · exact absurd rfl hij
+end
+
+/-- **When weighted points cannot work.** Suppose some family `P` of placements covers every point at most `k` times and has at
+least `n * k` members. Then for any weighted points of total weight below `n * need`, some placement in `P` covers weight below
+`need`. So no choice of points and weights proves that `n` pieces need more room. -/
+theorem weights_cannot {E ι κ : Type*} (P : Finset κ) (place : κ → Set E) {k n need : ℕ} (hk : 0 < k)
+    (cover : ∀ x : E, ∀ Q ⊆ P, (∀ j ∈ Q, x ∈ place j) → Q.card ≤ k) (many : n*k ≤ P.card)
+    (I : Finset ι) (site : ι → E) (w : ι → ℕ) (tot : ∑ i ∈ I, w i < n*need) :
+    ∃ j ∈ P, ∀ T ⊆ I, (∀ i ∈ T, site i ∈ place j) → ∑ i ∈ T, w i < need := by
+  classical
+  by_contra! h
+  have h1 : ∀ j ∈ P, need ≤ ∑ i ∈ I, if site i ∈ place j then w i else 0 := by
+    intro j hj
+    obtain ⟨T, hT, hs, hw⟩ := h j hj
+    refine hw.trans ?_
+    rw [← Finset.sum_filter]
+    exact Finset.sum_le_sum_of_subset fun i hi => Finset.mem_filter.2 ⟨hT hi, hs i hi⟩
+  have h2 : P.card*need ≤ ∑ i ∈ I, k*w i := by
+    calc P.card*need = ∑ _j ∈ P, need := by simp
+      _ ≤ ∑ j ∈ P, ∑ i ∈ I, if site i ∈ place j then w i else 0 := Finset.sum_le_sum h1
+      _ = ∑ i ∈ I, ∑ j ∈ P, if site i ∈ place j then w i else 0 := Finset.sum_comm
+      _ ≤ _ := by
+        refine Finset.sum_le_sum fun i _ => ?_
+        rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul]
+        exact Nat.mul_le_mul_right _ (cover (site i) _ (Finset.filter_subset _ _) fun j hj => (Finset.mem_filter.1 hj).2)
+  rw [← Finset.mul_sum] at h2
+  have h3 : k*(n*need) ≤ k*∑ i ∈ I, w i := by
+    calc k*(n*need) = n*k*need := by ring
+      _ ≤ P.card*need := Nat.mul_le_mul_right _ many
+      _ ≤ _ := h2
+  exact absurd (Nat.le_of_mul_le_mul_left h3 hk) (not_le.2 tot)
+
+open MeasureTheory in
+/-- The same limit for any measure in place of weighted points, so also for weight spread along segments or over regions. -/
+theorem measure_cannot {E κ : Type*} [MeasurableSpace E] (μ : Measure E) (P : Finset κ) (place : κ → Set E)
+    (meas : ∀ j ∈ P, MeasurableSet (place j)) {k n : ℕ} (hk : 0 < k)
+    (cover : ∀ x : E, ∀ Q ⊆ P, (∀ j ∈ Q, x ∈ place j) → Q.card ≤ k) (many : n*k ≤ P.card) (tot : μ Set.univ < n) :
+    ∃ j ∈ P, μ (place j) < 1 := by
+  classical
+  by_contra! h
+  have h1 : (P.card : ENNReal) ≤ k * μ Set.univ := by
+    calc (P.card : ENNReal) = ∑ _j ∈ P, 1 := by simp
+      _ ≤ ∑ j ∈ P, μ (place j) := Finset.sum_le_sum h
+      _ = ∑ j ∈ P, ∫⁻ x, (place j).indicator 1 x ∂μ := Finset.sum_congr rfl fun j hj => (lintegral_indicator_one (meas j hj)).symm
+      _ = ∫⁻ x, ∑ j ∈ P, (place j).indicator 1 x ∂μ := (lintegral_finsetSum' _ fun j hj => (measurable_one.indicator (meas j hj)).aemeasurable).symm
+      _ ≤ ∫⁻ _x, (k : ENNReal) ∂μ := by
+        refine lintegral_mono fun x => ?_
+        have e : ∑ j ∈ P, (place j).indicator (1 : E → ENNReal) x = ((P.filter fun j => x ∈ place j).card : ENNReal) := by
+          simp [Set.indicator_apply]
+        rw [e]
+        exact_mod_cast cover x _ (Finset.filter_subset _ _) fun j hj => (Finset.mem_filter.1 hj).2
+      _ = _ := lintegral_const _
+  have h2 : (k : ENNReal) * μ Set.univ < k * n :=
+    ENNReal.mul_lt_mul_right (by exact_mod_cast hk.ne') (ENNReal.natCast_ne_top k) tot
+  have h3 : (k : ENNReal) * n ≤ P.card := by exact_mod_cast (by rw [Nat.mul_comm]; exact many : k*n ≤ P.card)
+  exact absurd (h3.trans h1) (not_le.2 h2)
+
+/-- **Two equal rectangles in a disc**, for every pair of side lengths `b ≤ a`: the least radius is √((a/2)² + b²). -/
+theorem two_rectangles_in_disc {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
+    IsLeast {r : ℝ | Fits 2 (box a b) (cir r)} (√((a/2)^2 + b^2)) := by
+  have cv : Convex ℝ (box a b) := by
+    have : box a b = (Complex.reLm ⁻¹' Set.Icc (-(a/2)) (a/2)) ∩ (Complex.imLm ⁻¹' Set.Icc (-(b/2)) (b/2)) := by
+      ext z; simp [box, abs_le]
+    rw [this]
+    exact ((convex_Icc _ _).linear_preimage _).inter ((convex_Icc _ _).linear_preimage _)
+  have sym : ∀ r : ℝ, ∀ x ∈ cir r, -x ∈ cir r := fun r x hx => by simpa [cir] using hx
+  constructor
+  · refine (two_pieces cv (sym _)).2 ⟨IsometryEquiv.addRight (⟨0, b/2⟩ : ℂ), ?_, ?_⟩
+    · rintro _ ⟨z, ⟨h1, h2⟩, rfl⟩
+      rw [abs_le] at h1 h2
+      simp only [cir, IsometryEquiv.addRight_apply, Metric.mem_closedBall, dist_zero_right]
+      rw [Complex.norm_eq_sqrt_sq_add_sq]
+      apply Real.sqrt_le_sqrt
+      simp only [Complex.add_re, Complex.add_im, add_zero]
+      nlinarith
+    · intro h
+      have : (0 : ℂ) ∈ interior {z : ℂ | 0 ≤ z.im} := by
+        refine interior_mono ?_ h
+        rintro _ ⟨z, ⟨_, h2⟩, rfl⟩
+        rw [abs_le] at h2
+        simp only [IsometryEquiv.addRight_apply, Set.mem_ofPred_eq, Complex.add_im]
+        linarith
+      rw [Complex.interior_setOfPred_le_im] at this
+      simp at this
+  · intro r hr
+    obtain ⟨f, hin, h0⟩ := (two_pieces cv (sym r)).1 hr
+    set c := f.symm 0 with hc
+    have far : ∀ x ∈ box a b, dist x c ≤ r := by
+      intro x hx
+      have := hin ⟨x, hx, rfl⟩
+      rw [cir, Metric.mem_closedBall, ← f.apply_symm_apply 0, f.dist_eq] at this
+      exact this
+    have hcn : ¬ (|c.re| < a/2 ∧ |c.im| < b/2) := by
+      rintro ⟨h1, h2⟩
+      apply h0
+      have e := f.toHomeomorph.image_interior (box a b)
+      change f '' interior (box a b) = interior (f '' box a b) at e
+      rw [← e]
+      refine ⟨c, ?_, by simp [hc]⟩
+      refine mem_interior.2 ⟨{z | |z.re| < a/2 ∧ |z.im| < b/2}, fun z hz => ⟨hz.1.le, hz.2.le⟩, ?_, h1, h2⟩
+      exact (isOpen_lt (continuous_abs.comp Complex.continuous_re) continuous_const).inter
+        (isOpen_lt (continuous_abs.comp Complex.continuous_im) continuous_const)
+    have corner : ∃ x ∈ box a b, (|c.re|+a/2)^2 + (|c.im|+b/2)^2 ≤ dist x c^2 := by
+      have ha : 0 < a := hb.trans_le hab
+      refine ⟨⟨if 0 ≤ c.re then -(a/2) else a/2, if 0 ≤ c.im then -(b/2) else b/2⟩, ⟨?_, ?_⟩, ?_⟩
+      · dsimp only; rw [abs_le]; split_ifs <;> constructor <;> linarith
+      · dsimp only; rw [abs_le]; split_ifs <;> constructor <;> linarith
+      · rw [Complex.dist_eq, Complex.sq_norm, Complex.normSq_apply]
+        simp only [Complex.sub_re, Complex.sub_im]
+        split_ifs with h1 h2 h2
+        · rw [abs_of_nonneg h1, abs_of_nonneg h2]; nlinarith
+        · rw [abs_of_nonneg h1, abs_of_neg (not_le.1 h2)]; nlinarith
+        · rw [abs_of_neg (not_le.1 h1), abs_of_nonneg h2]; nlinarith
+        · rw [abs_of_neg (not_le.1 h1), abs_of_neg (not_le.1 h2)]; nlinarith
+    obtain ⟨x, hx, hd⟩ := corner
+    have hr' := far x hx
+    have r0 : 0 ≤ r := dist_nonneg.trans hr'
+    have sq : dist x c^2 ≤ r^2 := by gcongr
+    refine Real.sqrt_le_iff.2 ⟨r0, le_trans ?_ (hd.trans sq)⟩
+    have p := abs_nonneg c.re
+    have q := abs_nonneg c.im
+    rcases not_and_or.1 hcn with h | h
+    · nlinarith [not_lt.1 h]
+    · nlinarith [not_lt.1 h]
+
+/-- info: 'Theory.two_pieces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms two_pieces
+/-- info: 'Theory.weights_cannot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms weights_cannot
+/-- info: 'Theory.measure_cannot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms measure_cannot
+/-- info: 'Theory.two_rectangles_in_disc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms two_rectangles_in_disc
+end Theory

@@ -8,3 +8,10 @@ date-released: 2026-12-25
 license: Apache-2.0
 url: https://mupozg823.github.io/polygon-packing-optimality/
 repository-code: https://github.com/mupozg823/polygon-packing-optimality
+abstract: >-
+  Exact minimum container sizes for nineteen polygon packing problems, each stated and proved in Lean 4 with Mathlib,
+  together with general theorems on packings of two convex pieces and on the limits of weighted-point lower bounds.
+keywords: [packing, discrete geometry, formal verification, Lean 4, computer-assisted proof, unavoidable points]
+references:
+  - {type: article, title: "Packing Unit Squares in a Rectangle", authors: [{family-names: Nagamochi, given-names: Hiroshi}], year: 2005, doi: 10.37236/1934}
+  - {type: article, title: "Packing Unit Squares in Squares: A Survey and New Results", authors: [{family-names: Friedman, given-names: Erich}], doi: 10.37236/28}

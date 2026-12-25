@@ -142,6 +142,16 @@ function hunt() { // try many places and angles, then carry the piece to the lig
   });
 }
 
+// ---------- two rectangles in a disc ----------
+function two() {
+  const a = +$('#ratio').value, r = Math.hypot(a/2, 1), svg = $('#two'); svg.replaceChildren();
+  el('circle', {r, fill: 'var(--tray)', stroke: 'var(--edge)', 'stroke-width': .06}, svg);
+  for (const y of [-1, 0]) el('rect', {x: -a/2, y, width: a, height: 1, fill: INK.domino, 'fill-opacity': y ? 1 : .55, stroke: 'var(--seam)', 'stroke-width': .04}, svg);
+  el('circle', {r: .07, fill: '#fff', stroke: '#131b2b', 'stroke-width': .04}, svg);
+  $('#twosay').textContent = `Two ${a.toFixed(2)} × 1 rectangles need a disc of radius ${r.toFixed(4)}.`;
+}
+$('#ratio').oninput = two; two();
+
 // ---------- wiring ----------
 document.querySelectorAll('figure[data-row]').forEach(f => {
   const k = f.dataset.row, d = PACK.rows[k]; draw(f.querySelector('svg'), d);

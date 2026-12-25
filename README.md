@@ -62,6 +62,18 @@ are the ones the proofs use.
 The packings were found by the people named and are listed at [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/). What this
 repository adds is the proof that they are optimal. The same table is in [`data/theorems.csv`](data/theorems.csv).
 
+## General theorems
+
+[`Theory.lean`](Theory.lean) proves statements about whole classes of pieces and containers. [`THEORY.md`](THEORY.md) explains them, with short proofs in words.
+
+- **Two pieces.** Two copies of a convex piece fit in a container with a centre of symmetry exactly when one copy fits without having that centre in its
+  interior. This holds in every dimension.
+- **Two rectangles in a disc.** For all *b* ≤ *a*, the smallest disc that holds two *a* × *b* rectangles has radius √((*a*/2)² + *b*²).
+- **When weighted points cannot work.** If some *m* placements cover every point at most *k* times and *m* ≥ *nk*, then no choice of points and
+  weights shows that *n* pieces need more room.
+
+We do not claim that these are new. [`THEORY.md`](THEORY.md) says what we found in earlier work.
+
 ## How a proof works
 
 The white points in the pictures carry weights. Two facts are proved about them:
@@ -132,6 +144,8 @@ and found none. That describes our search and nothing more. If you know of an ea
 | Path | Contents |
 |---|---|
 | `Optima.lean` | Definitions, the nineteen statements, axiom check |
+| `Theory.lean`, `THEORY.md` | General theorems, and the method in words |
+| `references.bib` | Earlier work, with identifiers |
 | `Pack2/`, `PackAudit/` | The checker, its proof of correctness, and the certificates (`D_*`, `C_*`). Comments are in Korean. |
 | `tools/` | Second kernel, numerical test, and the scripts that draw the pictures from the Lean files |
 | `docs/` | The web page |
