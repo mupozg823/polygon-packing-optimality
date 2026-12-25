@@ -1,7 +1,7 @@
 # Theory
 
 This page states the general results behind the table, with short proofs. Each one names its Lean theorem. The files are
-[`Theory.lean`](Theory.lean), written to be read, and the checker in `PackAudit/` and `Pack2/`.
+[`Theory.lean`](Theory.lean), written to be read, [`Rows.lean`](Rows.lean) for section 5, and the checker in `PackAudit/` and `Pack2/`.
 
 **Notation.** The space is a real normed space, in the table the plane. *K* is the piece and *B*(*s*) the container of size *s*. A **copy** of *K* is its
 image under a distance-preserving map of the whole space onto itself, so reflections are allowed. *n* copies **fit** in a set *B* if they can be
@@ -28,7 +28,7 @@ The theorem with all weights equal is the classical method of unavoidable points
 gives scores to points, segments and area. [Burns](https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/) (6 August 2026) uses 268 weighted points for 17 squares, and
 [Massaccesi](https://gus-massa.blogspot.com/2026/08/linear-programing-for-square-packing.html) (21 August 2026) finds such weights by linear
 programming. [Esummins/packing](https://github.com/Esummins/packing/blob/9d6a1dff82d684b099c4ab28a7a808c839532202/docs/results.md) (18 August 2026) states and proves the bound for finitely many
-weighted points and unit squares, with the same step from an enlarged piece to a smaller one inside it. Section 5 lists more.
+weighted points and unit squares, with the same step from an enlarged piece to a smaller one inside it. Section 6 lists more.
 
 ## 2. Two pieces
 
@@ -114,7 +114,51 @@ The checker that does this is a Lean function. The theorem that a positive answe
 [`Pack2/K5.lean`](Pack2/K5.lean), and `leastL` in [`Pack2/KL.lean`](Pack2/KL.lean) for the L-tromino. Lean's kernel evaluates the checker on each certificate (`decide +kernel`), so neither the
 program that found the certificate nor a compiler has to be trusted.
 
-## 5. Earlier work and what differs here
+## 5. One row of points: an exact value for every number of pieces
+
+The certificates for 4, 5 and 6 octagons in a 2:1 rectangle turned out to use the same picture: *n* − 1 points at half height, equally spaced. That is no
+accident. One argument gives all three, and the exact answer for every *n* in a range of rectangles.
+
+**Theorem 5.** Let *K* be any set in the plane, and take a rectangle of width *L* and height *H* with a horizontal line across it. Suppose every copy of *K* in the
+rectangle contains, in its interior, an open segment of this line of length δ > 0 that ends at least *e* from the left wall and starts at least *e* from the right
+wall. If *n* ≥ 2 copies fit, then *L* ≥ (*n* − 2)δ + 2*e*.
+
+*Proof.* Suppose *L* is smaller. Then *n* − 1 points on the line, starting a little less than *e* from the left wall with steps a little shorter than δ,
+end less than *e* from the right wall. The segment of a copy cannot lie before the points or after them, and it is too long to lie between two neighbours. So
+every copy has one of the *n* − 1 points in its interior, and two copies share one. ∎
+
+Lean: `Theory.one_row`. It turns a question about *n* pieces into one about a single piece, and for a given height only the angle of that piece is left to vary.
+
+**Theorem 6.** Let 11/3 ≤ *H* ≤ (5 + 3√2)/2 and *n* ≥ 1. The least width of a rectangle of height *H* that holds *n* regular octagons of side 1 is
+
+(*n* − 1)·*d* + 1 + √2, where *d* = 3 + 2√2 − *H*.
+
+*Proof.* For the packing, put the octagons upright, alternately on the floor and at the ceiling, each a step *d* to the right of the last. Neighbours touch along a
+sloping side. Octagons two steps apart do not overlap, because 2*d* is at least the width 1 + √2 of an octagon, and this is exactly the upper limit on *H*.
+
+For the lower bound use Theorem 5 at half height with δ = *d* and *e* = (1 + √2 + *d*)/2. An octagon turned by θ, with 0° ≤ θ ≤ 45°, is (1 + √2) cos θ + sin θ
+high and equally wide. So its centre is at most (*H* − (1 + √2) cos θ − sin θ)/2 away from the middle line and at least (1 + √2)/2 from both side walls. What remains is that the points of the
+line within *d*/2 of the centre, measured along the line, lie inside the octagon. That is four inequalities in θ, linear in *H*. A turn by 45° − θ gives the same four, so
+θ ≤ 22.5° is enough. ∎
+
+Lean: `Theory.octagons_in_rectangle`, with the details in [`Rows.lean`](Rows.lean). The proof uses no certificate, and Lean checks it in seconds.
+
+**Containers of one shape.** For rectangles *q* times as wide as high, the least height is *s* = ((*n* − 1)(3 + 2√2) + 1 + √2)/(*n* − 1 + *q*) whenever this lies in the
+range of Theorem 6 (Lean: `Theory.octagons_in_shape`). For *q* = 2 this is *s* = ((3*n* − 2) + (2*n* − 1)√2)/(*n* + 1), and *n* = 4, 5, 6 lie in the range
+(`Theory.octagons_in_domino`). This is a second proof of three values in the table, independent of their certificates. For *q* = 1 and *n* = 2 it gives (4 + 3√2)/2 for two octagons in a
+square, which [PolyPack](https://github.com/sinkomr/PolyPack) also proves.
+
+**Why the pattern stops.** For *q* = 2 and *n* = 3 the height would be 3.518, below the range, and there turned octagons do better (3.514, theorem `octindom3`). For
+*n* = 7 it would be 4.673, above (5 + 3√2)/2 ≈ 4.621, and octagons two steps apart would overlap. The upper limit is therefore the true end of this packing. The lower limit 11/3 was
+chosen for convenience. Numerically the formula holds for every *n* down to a height of about 3.6411. Below that, a long zigzag of octagons turned by 22.5° is shorter.
+
+**Other shapes.** The certificates for 4 and 6 hexagons in a 2:1 rectangle also use one equally spaced row at half height. A numerical evaluation of Theorem 5 agrees to three decimals with the listed values for 2, 4 and 6 hexagons in
+a 2:1 rectangle and for 2 hexagons in a square. For 3, 5 and 7 hexagons in a 2:1 rectangle it gives less than the listed value. We have not proved a formula for hexagons.
+
+We have not found Theorem 6 in earlier work, in a short search on 26 December 2026. The same question for equal circles in a strip is
+older. Füredi (1991) calls the narrowest strips trivial and settles the next range of widths.
+
+## 6. Earlier work and what differs here
 
 | Source | Relation |
 |---|---|
@@ -133,6 +177,7 @@ program that found the certificate nor a compiler has to be trusted.
 | [chelokot/square-packing-archive](https://github.com/chelokot/square-packing-archive) (2026) | Lean proofs for squares in squares, a counterexample to Nagamochi's lemma and a replacement argument for *n*² − 2 squares |
 | [vltanh/lean4-squares-in-circles](https://github.com/vltanh/lean4-squares-in-circles) (2026) | Lean proofs for 1 to 8 unit squares in a disc |
 | Zarzuelo (2026), Nakano (2026) and the repositories named in section 2 | Two pieces in a container with a centre of symmetry, for solids in three and more dimensions |
+| Füredi (1991) | Densest packing of equal circles in a strip, for one range of widths |
 | [wand125/square-packing](https://github.com/wand125/square-packing) | Weighted points, exact certificates and Lean proofs for squares in several containers |
 | [PolyPack](https://github.com/sinkomr/PolyPack) | Lean proofs for regular polygons in regular polygons |
 
@@ -140,13 +185,11 @@ Here the pieces are octagons, hexagons, pentagons, dominoes and L-trominoes, and
 lemma shows why this matters. Lower bounds of this kind rest on long case distinctions, and Karakuş (2026) reports a gap in one that was published in 2005.
 Full references are in [`references.bib`](references.bib).
 
-## 6. Limits and open questions
+## 7. Limits and open questions
 
 - The method treats few pieces. The certificates grow quickly with *n*.
 - The other half of the duality in section 3 is not formalised here. It holds for finite families by linear programming duality. For the infinite
   set of all placements it needs care, because copies with room to spare do not form a compact set and the borderline case can fail.
-- For 4, 5 and 6 octagons in a 2:1 rectangle the minimum is *s*ₙ = ((3*n* − 2) + (2*n* − 1)√2)/(*n* + 1). The pattern cannot continue for long. The octagons
-  have total area 2*n*(1 + √2) and the rectangle has area 2*s*², so *s*² ≥ *n*(1 + √2), and *s*ₙ breaks this for every *n* ≥ 11. We have not
-  settled *n* = 7, 8, 9, 10.
+- Theorem 6 ends at the height (5 + 3√2)/2. For octagons in a 2:1 rectangle this leaves *n* ≥ 7 open here.
 - Theorem 2 needs a symmetric container. We have no equally simple criterion for two pieces in a triangle, a pentagon or an L.
 - No mathematician outside the project has reviewed this page.

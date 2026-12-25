@@ -1,6 +1,7 @@
 import PackAudit.Weights
 import PackAudit.Statement2
 import Pack2.Defs3
+import Rows
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
@@ -8,7 +9,7 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 # General theorems
 
 `Optima.lean` settles single problems. The statements here hold for whole classes of pieces and containers, most of them in
-every real normed space, and their proofs use no computation. `THEORY.md` explains them in words.
+every real normed space, and their proofs use no certificates. `THEORY.md` explains them in words.
 -/
 open Packing
 namespace Theory
@@ -198,6 +199,34 @@ theorem two_rectangles_in_disc {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
     · nlinarith [not_lt.1 h]
     · nlinarith [not_lt.1 h]
 
+/-! ## One row of points -/
+
+/-- The rectangle of width `a` and height `b`. -/
+theorem def_rect (a b : ℝ) : Rows.rect a b = {z : ℂ | 0 ≤ z.re ∧ z.re ≤ a ∧ 0 ≤ z.im ∧ z.im ≤ b} := rfl
+
+/-- **One row of points.** Suppose that every copy of `K` in the rectangle of width `L` and height `H` contains in its interior an open segment of
+length `δ` on the line at height `y`, which ends at least `e` from the left wall and starts at least `e` from the right wall. If `n + 2` copies fit, then
+`L ≥ n*δ + 2*e`. Nothing is asked of the shape of `K`. -/
+theorem one_row {K : Set ℂ} {L H y δ e : ℝ} (hδ : 0 < δ) {n : ℕ}
+    (chord : ∀ f : ℂ ≃ᵢ ℂ, f '' K ⊆ Rows.rect L H → ∃ x, e ≤ x + δ ∧ x ≤ L - e ∧ ∀ t, x < t → t < x + δ → (⟨t, y⟩ : ℂ) ∈ interior (f '' K))
+    (h : Fits (n+2) K (Rows.rect L H)) : n*δ + 2*e ≤ L := Rows.row_bound hδ chord h
+
+/-- **Octagons in a rectangle, any number of them.** For every height `H` with `11/3 ≤ H ≤ (5+3√2)/2`, the least width that holds `n + 1` regular octagons
+of side 1 is `n*(3+2√2-H) + 1+√2`. -/
+theorem octagons_in_rectangle (n : ℕ) {H : ℝ} (h1 : 11/3 ≤ H) (h2 : H ≤ (5+3*√2)/2) :
+    IsLeast {L : ℝ | Fits (n+1) octagon (Rows.rect L H)} (n*(3+2*√2-H) + (1+√2)) := Rows.octagons n h1 h2
+
+/-- The same for containers of one shape, `q` times as wide as high: `s` is the least height whenever it solves the linear equation and lies in the range. -/
+theorem octagons_in_shape (n : ℕ) {q s : ℝ} (hq : 0 < q) (hs : s*(n+q) = n*(3+2*√2) + (1+√2)) (h1 : 11/3 ≤ s) (h2 : s ≤ (5+3*√2)/2) :
+    IsLeast {s : ℝ | Fits (n+1) octagon (Rows.rect (q*s) s)} s := Rows.octagons_ratio n hq hs h1 h2
+
+/-- 4, 5 and 6 octagons in a 2:1 rectangle at once, with no certificate. The values agree with `octindom4`, `octindom5` and `octindom6` in `Optima.lean`. -/
+theorem octagons_in_domino {n : ℕ} (h : n = 3 ∨ n = 4 ∨ n = 5) : IsLeast {s : ℝ | Fits (n+1) octagon (dom s)} ((n*(3+2*√2) + (1+√2))/(n+2)) := by
+  have r1 : 1.4142 < √2 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have r2 : √2 < 1.4143 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  exact octagons_in_shape n (q := 2) (s := (n*(3+2*√2) + (1+√2))/(n+2)) (by norm_num) (by field_simp)
+    (by rcases h with rfl | rfl | rfl <;> push_cast <;> linarith) (by rcases h with rfl | rfl | rfl <;> push_cast <;> linarith)
+
 /-- info: 'Theory.two_pieces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms two_pieces
 /-- info: 'Theory.weights_cannot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -208,4 +237,12 @@ theorem two_rectangles_in_disc {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
 #guard_msgs in #print axioms measure_cannot
 /-- info: 'Theory.two_rectangles_in_disc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms two_rectangles_in_disc
+/-- info: 'Theory.one_row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms one_row
+/-- info: 'Theory.octagons_in_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms octagons_in_rectangle
+/-- info: 'Theory.octagons_in_shape' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms octagons_in_shape
+/-- info: 'Theory.octagons_in_domino' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms octagons_in_domino
 end Theory

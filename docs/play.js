@@ -152,6 +152,21 @@ function two() {
 }
 $('#ratio').oninput = two; two();
 
+// ---------- a zigzag of octagons ----------
+function row() {
+  const n = +$('#count').value, H = +$('#height').value, w = 1+Math.SQRT2, d = 3+2*Math.SQRT2-H, L = (n-1)*d+w, svg = $('#row'), wide = innerWidth < 700 ? Math.max(L, 9) : 11*2.1618+w; svg.replaceChildren();
+  svg.setAttribute('viewBox', `-.06 -.06 ${wide+.12} 4.75`);
+  el('rect', {width: L, height: H, fill: 'var(--tray)'}, svg);
+  for (let i = 0; i < n; i++) {
+    const x = w/2+i*d, y = i%2 ? w/2 : H-w/2;
+    el('polygon', {points: [[.5, w/2], [w/2, .5], [w/2, -.5], [.5, -w/2], [-.5, -w/2], [-w/2, -.5], [-w/2, .5], [-.5, w/2]].map(p => `${x+p[0]},${y+p[1]}`).join(' '), fill: INK.octagon, stroke: 'var(--seam)', 'stroke-width': .05, 'stroke-linejoin': 'round'}, svg);
+  }
+  el('rect', {width: L, height: H, fill: 'none', stroke: 'var(--edge)', 'stroke-width': .08, 'stroke-linejoin': 'round'}, svg);
+  for (let i = 1; i < n; i++) el('circle', {cx: w/2+(i-.5)*d, cy: H/2, r: .13, fill: '#fff', stroke: '#131b2b', 'stroke-width': .045}, svg);
+  $('#rowsay').textContent = `${n} octagons in a rectangle of height ${H.toFixed(3)} need a width of ${L.toFixed(3)}. ${n-1} ${n > 2 ? 'pins prove' : 'pin proves'} it.`;
+}
+$('#count').oninput = $('#height').oninput = row; addEventListener('resize', row); row();
+
 // ---------- wiring ----------
 document.querySelectorAll('figure[data-row]').forEach(f => {
   const k = f.dataset.row, d = PACK.rows[k]; draw(f.querySelector('svg'), d);

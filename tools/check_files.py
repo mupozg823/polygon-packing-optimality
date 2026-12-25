@@ -18,9 +18,9 @@ while todo:
     need(m.split('.')[0] in libs, f"{m} is in a folder that lakefile.toml does not list as a lean_lib")
     text = read(p); need(not re.search(r'\b(sorry|native_decide)\b', re.sub(r'--.*', '', re.sub(r'/-.*?-/', '', text, flags=re.S))), f'{p} uses sorry or native_decide')
     todo += [x for x in re.findall(r'^import (\S+)', text, re.M) if x.split('.')[0] not in ('Mathlib', 'Lean', 'Init', 'Std', 'Batteries')]
-files = {os.path.relpath(os.path.join(d, f), ROOT)[:-5].replace('/', '.') for l in libs for d, _, fs in os.walk(f'{ROOT}/{l}') for f in fs if f.endswith('.lean')} | {'Optima', 'Theory'}
+files = {os.path.relpath(os.path.join(d, f), ROOT)[:-5].replace('/', '.') for l in libs for d, _, fs in os.walk(f'{ROOT}/{l}') for f in fs if f.endswith('.lean')} | {l for l in libs if os.path.exists(f'{ROOT}/{l}.lean')}
 need(files == seen, f'never imported: {sorted(files-seen)[:5]}')
-opt = read('Optima.lean'); claims = set(re.findall(r'^theorem (?!def_)(\w+) : IsLeast', opt, re.M)); general = {'Theory.'+x for x in re.findall(r'^theorem (\w+)', read('Theory.lean'), re.M)}; axioms = set(re.findall(r'print axioms (?:Optima\.)?(\w+)', opt)) or claims
+opt = read('Optima.lean'); claims = set(re.findall(r'^theorem (?!def_)(\w+) : IsLeast', opt, re.M)); general = {'Theory.'+x for x in re.findall(r'^theorem (?!def_)(\w+)', read('Theory.lean'), re.M)}; axioms = set(re.findall(r'print axioms (?:Optima\.)?(\w+)', opt)) or claims
 kernel = set(re.findall(r'[\w.]+', re.search(r'theorem: \[(.*?)\]', read('.github/workflows/lean.yml'), re.S)[1]))
 csv = {l.split(',')[0] for l in read('data/theorems.csv').splitlines()[1:]}
 for what, s in (('axiom checks in Optima.lean', axioms), ('second-kernel list in lean.yml', kernel), ('data/theorems.csv', csv), ('pictures', set(ROWS))):

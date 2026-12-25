@@ -69,6 +69,8 @@ repository adds is the proof that they are optimal. The same table is in [`data/
 - **Two pieces.** Two copies of a convex piece fit in a container with a centre of symmetry exactly when one copy fits without having that centre in its
   interior. This holds in every dimension.
 - **Two rectangles in a disc.** For all 0 < *b* ≤ *a*, the smallest disc that holds two *a* × *b* rectangles has radius √((*a*/2)² + *b*²).
+- **Octagons in a rectangle, any number of them.** For heights *H* from 11/3 to (5 + 3√2)/2, the least width that holds *n* regular octagons is
+  (*n* − 1)(3 + 2√2 − *H*) + 1 + √2. The packing is a zigzag. The proof uses no certificate, and it gives 4, 5 and 6 octagons in a 2:1 rectangle a second time.
 - **When weighted points cannot work.** Suppose *m* copies of the piece have room to spare in the container and no point lies in more than *k* ≥ 1 of
   them. If *m* ≥ *nk*, no choice of points and weights shows that *n* pieces need a container of that size.
 
@@ -129,7 +131,7 @@ You need not trust the certificates or the programs that found them.
 |---|---|
 | Lean build | All nineteen pass on the machine where they were written and on GitHub's machines. |
 | Second kernel | `nanoda` accepts all nineteen in the same [public run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51780647827). |
-| General theorems | All five pass Lean and `nanoda` on the machine where they were written. They were added after that public run. The next one includes them. |
+| General theorems | All nine statements in `Theory.lean` pass Lean and `nanoda` on the machine where they were written. They were added after that public run. The next one includes them. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all nineteen. This is evidence about the statements, not a proof. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
@@ -155,7 +157,7 @@ Crossref, part of zbMATH, Stack Exchange and MinMax Arena. We did not search Mat
 | Path | Contents |
 |---|---|
 | `Optima.lean` | Definitions, the nineteen statements, axiom check |
-| `Theory.lean`, `THEORY.md` | General theorems, and the method in words |
+| `Theory.lean`, `Rows.lean`, `THEORY.md` | General theorems, and the method in words |
 | `references.bib` | Earlier work, with identifiers |
 | `Pack2/`, `PackAudit/` | The checker, its proof of correctness, and the certificates (`D_*`, `C_*`). Comments are in Korean. |
 | `tools/` | Second kernel, numerical test, and the scripts that draw the pictures from the Lean files |

@@ -85,7 +85,8 @@ jobs:
       matrix:
         theorem: [octinl4, octinl5, octinl6, octinl7, octindom3, octindom4, octindom5, octindom6, octintan5, octinoct3,
                   hexindom3, hexindom4, hexindom6, hexinl5, penindom4, penindom5, domintan4, domintri5, linsqu3,
-                  Theory.two_pieces, Theory.weights_cannot, Theory.no_weight_proof, Theory.measure_cannot, Theory.two_rectangles_in_disc]
+                  Theory.two_pieces, Theory.weights_cannot, Theory.no_weight_proof, Theory.measure_cannot, Theory.two_rectangles_in_disc,
+                  Theory.one_row, Theory.octagons_in_rectangle, Theory.octagons_in_shape, Theory.octagons_in_domino]
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
