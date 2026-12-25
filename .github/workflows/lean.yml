@@ -29,20 +29,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
+      fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
-    env:
-      LEAN_NUM_THREADS: 2 # one file can need 5.3 GB and the machine has 16
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    env: # the machines have 16 GB; parts 16 to 18 hold the files that need more than 6 GB each
+      LEAN_NUM_THREADS: ${{ matrix.part >= 16 && 1 || 2 }}
     steps:
       - uses: actions/checkout@v7
-      - id: mine
-        run: echo "names=$(python3 tools/shard.py names ${{ matrix.part }} 16)" >> "$GITHUB_OUTPUT"
       - uses: leanprover/lean-action@v1
         with:
-          build: true
-          build-args: ${{ steps.mine.outputs.names }}
+          build: false
           use-github-cache: false
-      - run: python3 tools/shard.py stage ${{ matrix.part }} 16 out/part
+      - run: /usr/bin/time -f 'largest process %M KB, %e s' lake build $(python3 tools/shard.py names ${{ matrix.part }} 19)
+      - run: python3 tools/shard.py stage ${{ matrix.part }} 19 out/part
       - uses: actions/upload-artifact@v7
         with:
           name: part-${{ matrix.part }}
@@ -56,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     env:
-      LEAN_NUM_THREADS: 2
+      LEAN_NUM_THREADS: 1
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8

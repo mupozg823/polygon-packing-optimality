@@ -1,6 +1,6 @@
 name = "polygon-packing-optimality"
 defaultTargets = ["Optima"]
-moreLeanArgs = ["-j1", "-M6144"]
+moreLeanArgs = ["-j1", "-M14336"]
 
 [[require]]
 name = "mathlib"
