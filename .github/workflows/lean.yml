@@ -23,15 +23,51 @@ jobs:
       - run: python3 tools/check_files.py
       - run: pip install --quiet numpy && python3 tools/check_numbers.py 20000
 
-  build:
-    name: Build every theorem
+  certificates:
+    name: Certificates, part ${{ matrix.part }}
     needs: files
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      LEAN_NUM_THREADS: 2 # one file can need 5.3 GB and the machine has 16
     steps:
       - uses: actions/checkout@v7
+      - id: mine
+        run: echo "names=$(python3 tools/shard.py names ${{ matrix.part }} 16)" >> "$GITHUB_OUTPUT"
       - uses: leanprover/lean-action@v1
         with:
+          build: true
+          build-args: ${{ steps.mine.outputs.names }}
+          use-github-cache: false
+      - run: python3 tools/shard.py stage ${{ matrix.part }} 16 out/part
+      - uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.part }}
+          path: out/part
+          include-hidden-files: true
+          retention-days: 7
+
+  build:
+    name: Build every theorem
+    needs: certificates
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: .lake/build
+      # Lake compares hashes: a part that does not match its sources is built again here.
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
           use-github-cache: false
       - uses: actions/upload-artifact@v7
         with:
