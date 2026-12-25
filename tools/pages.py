@@ -37,13 +37,23 @@ def mathml(t):
             o += f'<mn>{t[i:j]}</mn>'; i = j
         else: o += f'<mo{" stretchy=\"false\"" if t[i] in "()" else ""}>{t[i].replace("-", "−")}</mo>'; i += 1
     return f'<mrow>{o}</mrow>'
+KO = {'dom': ('2:1 직사각형', '*s*는 짧은 변이다.'), 'ell': ('정사각형 셋으로 된 L', '*s*는 정사각형 하나의 변이다.'), '': ('삼각형, 정사각형, 정팔각형', '*s*는 변의 길이다. 직각이등변삼각형에서는 길이가 같은 두 변 가운데 하나다.')}
 def table(k):
-    head = ('| Pieces | Container | Smallest size s, exactly | | Packing found by | Proof |', '| 조각 | 그릇 | 가장 작은 크기 s(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |')[k]
-    o = [head, '|---|---|---|---|---|---|']
-    for r in ALL:
-        p, b, n, _, s = ROWS[r]; name = f'{n} {P[p][0]}' if k == 0 else f'{P[p][1]} {n}개'
-        o.append(f'| [{name}]({url(r)}) | {B[b][k]} | ${TEX[r]}$ | {s:.6f} | {FOUND[r][0]}, {FOUND[r][1]} | [`{r}`]({src(r)}) |')
-    return '\n'.join(o)
+    """One table per kind of container, so that no column has to wrap."""
+    nb, o = '\u00a0', []
+    for box, title, note, rows in GROUPS:
+        if k: title, note = KO[box]
+        else: note = re.sub(r'^s\b', '*s*', note)
+        h = ['Pieces', 'Smallest *s*, exactly', '≈', 'Packing found by', 'Proof'] if k == 0 else ['조각', '가장 작은 *s*(정확한 값)', '소수', '배치를 찾은 사람', '증명']
+        if not box: h.insert(1, ('Container', '그릇')[k])
+        o += [f'### {title}', '', note, '', '| '+' | '.join(h)+' |', '|'+'---|'*len(h)]
+        for r in rows:
+            p, b, n, _, s = ROWS[r]; name = f'{n}{nb}{P[p][0].replace("regular ", "")}' if k == 0 else f'{P[p][1]}{nb}{n}개'
+            c = [f'[{name}]({url(r)})', f'${TEX[r]}$'.replace(r'\frac', r'\dfrac'), f'{s:.6f}', f'{FOUND[r][0]}, {FOUND[r][1]}'.replace(' ', nb), f'[`{r}`]({src(r)})']
+            if not box: c.insert(1, B[b][k])
+            o.append('| '+' | '.join(c)+' |')
+        o.append('')
+    return '\n'.join(o).rstrip()
 def put(path, tag, body):
     t = open(path, encoding='utf-8').read(); a, b = f'<!-- {tag} -->', f'<!-- /{tag} -->'
     i, j = t.index(a)+len(a), t.index(b); open(path, 'w', encoding='utf-8').write(t[:i]+'\n'+body+'\n'+t[j:])

@@ -58,6 +58,7 @@ def load(row):
     m = re.search(r'def p : Prob (Q2T|QP|Q2)\b', text)
     field = {'Q2': r2}.get(m[1], m[1]) if m else S(int(re.search(r'\bd := (\d+)', text)[1]))
     L = int(re.search(r'\bL := (\d+)', text)[1])
+    need = int(re.search(r'need := (\d+)', text)[1])
     D = int(re.search(r'theorem place : place\w+ p2? (\d+) poses', text)[1])
     poses = ast.literal_eval(re.search(r'def poses[^=]*:= (\[.*\])', text)[1].replace('⟨', '(').replace('⟩', ')'))
     sites = ast.literal_eval(re.search(r'\bsites := (\[.*\])', text)[1])
@@ -67,4 +68,4 @@ def load(row):
         c, sn, x, y = (_value(field, C)/_value(field, R), _value(field, Sn)/_value(field, R), _value(field, x)/D, _value(field, y)/D)
         out.append([(x+c*a-sn*b, y+sn*a+c*b) for a, b in PIECE[piece]])
     pts = [(_value(field, q[0])/L, _value(field, q[1])/L, w) for q, w in sites]
-    return dict(row=row, n=n, piece=piece, box=box, s=s, outline=container(box, s), pieces=out, points=pts)
+    return dict(row=row, n=n, piece=piece, box=box, s=s, need=need, outline=container(box, s), pieces=out, points=pts)

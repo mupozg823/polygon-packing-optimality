@@ -7,9 +7,9 @@ It does not read the half-planes stored in the certificates: Lean proves that th
 defined in Optima.lean. A pass is evidence that the files describe the stated problem. It is not a proof; the proof is the Lean theorem.
 Needs numpy.   python3 tools/check_numbers.py [samples per theorem]
 """
-import itertools, math, re, sys
+import itertools, math, sys
 import numpy as np
-from placements import ROWS, PIECE, _files, load
+from placements import ROWS, PIECE, load
 def planes(V):
     V = np.asarray(V, float); E = np.roll(V, -1, 0)-V; N = np.stack([E[:, 1], -E[:, 0]], 1)/np.linalg.norm(E, axis=1)[:, None]
     return N, (N*V).sum(1)
@@ -36,7 +36,7 @@ def main(m):
         if k == 'ell': fit = min([fit]+[notch(s, c) for q in P for c in q])
         sep = min(gap(a, b) for p, q in itertools.combinations(P, 2) for a in p for b in q)
         side = max(side_error(d['piece'], V) for V in d['pieces'])
-        need = int(re.search(r'need := (\d+)', next(t for t in (open(f, encoding='utf-8').read() for f in _files(r)) if 'def poses' in t))[1])
+        need = d['need']
         W = np.array([p[2] for p in d['points']], float)/need; X = np.array([p[:2] for p in d['points']]); base = convex(PIECE[d['piece']]); allv = np.vstack(base)
         th = np.concatenate([rng.uniform(0, 2*math.pi, m), rng.integers(0, 48, m)*math.pi/24+rng.choice([0, 1e-3, -1e-3], m)])
         c, sn = np.cos(th), np.sin(th); Rm = np.stack([np.stack([c, -sn], -1), np.stack([sn, c], -1)], -2)
