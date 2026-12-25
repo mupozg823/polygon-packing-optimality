@@ -111,7 +111,7 @@ You need not trust the certificates or the programs that found them.
 | Check | State on 25 December 2026 |
 |---|---|
 | Lean build | All nineteen pass on the machine where they were written. Seventeen also passed on a second machine; `octinoct3` and `linsqu3` had not been built there yet. |
-| Public build and second kernel | The first full run on GitHub started on 25 December and has not finished. Earlier runs stopped at the build settings, before any proof was checked. The link at the top shows the current state. |
+| Public build and second kernel | No complete run on GitHub yet. The runs of 25 December stopped at build settings: a package name, an unlisted folder, and then a 6 GB memory limit that twelve files exceed on Linux. No proof was rejected. A run with a higher limit is in progress. The link at the top shows the current state. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all nineteen. This is evidence about the statements, not a proof. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
