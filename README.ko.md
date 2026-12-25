@@ -1,0 +1,78 @@
+# 더 작아질 수 없는 상자 열아홉
+
+[English](README.md) · [직접 조각을 움직여 보기](https://mupozg823.github.io/polygon-packing-optimality/)
+
+같은 다각형 *n*개를 겹치지 않게 담는 가장 작은 그릇은 얼마나 작을까? 조각은 마음대로 돌려도 된다. 이 저장소는 그런 문제 열아홉 개에 정확한 답을 준다.
+답은 모두 Lean 4 정리다. 크기 *s*에는 들어가고, 그보다 작은 크기에는 어떤 배치도 들어가지 않는다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/gallery-dark.svg">
+  <img alt="가장 작은 그릇 열아홉 개와 배치, 그리고 어떤 조각도 피할 수 없는 점" src="docs/figures/gallery-light.svg">
+</picture>
+
+## 결과
+
+다각형의 한 변은 1, 도미노는 1 × 2, L 트로미노는 단위 정사각형 셋이다. *s*는 2:1 직사각형에서는 짧은 변, L에서는 정사각형 하나의 변, 직각이등변삼각형에서는 직각을 낀 변,
+나머지에서는 한 변이다.
+
+<!-- table -->
+| 조각 | 그릇 | 가장 작은 크기 s(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
+|---|---|---|---|---|---|
+| [정팔각형 3개](https://erich-friedman.github.io/packing/octindom/) | 2:1 직사각형 | $\frac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2}$ | 3.513670 | Aapo Lipponen, July 2026 | [`octindom3`](Pack2/D_octindom3.lean) |
+| [정팔각형 4개](https://erich-friedman.github.io/packing/octindom/) | 2:1 직사각형 | $\frac{10+7\sqrt2}{5}$ | 3.979899 | Aapo Lipponen, July 2026 | [`octindom4`](Pack2/D_octindom4.lean) |
+| [정팔각형 5개](https://erich-friedman.github.io/packing/octindom/) | 2:1 직사각형 | $\frac{13+9\sqrt2}{6}$ | 4.287987 | Jonathan Viquerat, May 2026 | [`octindom5`](Pack2/D_octindom5.lean) |
+| [정팔각형 6개](https://erich-friedman.github.io/packing/octindom/) | 2:1 직사각형 | $\frac{16+11\sqrt2}{7}$ | 4.508050 | Jonathan Viquerat, May 2026 | [`octindom6`](Pack2/D_octindom6.lean) |
+| [정육각형 3개](https://erich-friedman.github.io/packing/hexindom/) | 2:1 직사각형 | $6-2\sqrt3$ | 2.535898 | Jonathan Viquerat, April 2026 | [`hexindom3`](Pack2/D_hexindom3.lean) |
+| [정육각형 4개](https://erich-friedman.github.io/packing/hexindom/) | 2:1 직사각형 | $22-11\sqrt3$ | 2.947441 | Jonathan Viquerat, April 2026 | [`hexindom4`](Pack2/D_hexindom4.lean) |
+| [정육각형 6개](https://erich-friedman.github.io/packing/hexindom/) | 2:1 직사각형 | $\frac{315-42\sqrt3}{71}$ | 3.412026 | Jonathan Viquerat, April 2026 | [`hexindom6`](Pack2/D_hexindom6.lean) |
+| [정오각형 4개](https://erich-friedman.github.io/packing/penindom/) | 2:1 직사각형 | $\frac{(723+363\sqrt5)\sqrt{10-2\sqrt5}-1220-236\sqrt5}{796}$ | 2.337396 | Jonathan Viquerat, May 2026 | [`penindom4`](Pack2/D_penindom4.lean) |
+| [정오각형 5개](https://erich-friedman.github.io/packing/penindom/) | 2:1 직사각형 | $\frac{(54+32\sqrt5)\sqrt{10-2\sqrt5}-105-\sqrt5}{76}$ | 2.473151 | Jonathan Viquerat, May 2026 | [`penindom5`](Pack2/D_penindom5.lean) |
+| [정팔각형 4개](https://erich-friedman.github.io/packing/octinL/) | 정사각형 셋으로 된 L | $\frac{6+5\sqrt2}{4}$ | 3.267767 | Jonathan Viquerat, June 2026 | [`octinl4`](PackAudit/C_octinl4.lean) |
+| [정팔각형 5개](https://erich-friedman.github.io/packing/octinL/) | 정사각형 셋으로 된 L | $\frac{5+4\sqrt2}{3}$ | 3.552285 | Jonathan Viquerat, June 2026 | [`octinl5`](PackAudit/C_octinl5.lean) |
+| [정팔각형 6개](https://erich-friedman.github.io/packing/octinL/) | 정사각형 셋으로 된 L | $2+\frac{4\sqrt2}{3}$ | 3.885618 | Jonathan Viquerat, June 2026 | [`octinl6`](PackAudit/C_octinl6.lean) |
+| [정팔각형 7개](https://erich-friedman.github.io/packing/octinL/) | 정사각형 셋으로 된 L | $2+\frac{3\sqrt2}{2}$ | 4.121320 | Jonathan Viquerat, June 2026 | [`octinl7`](PackAudit/C_octinl7.lean) |
+| [정육각형 5개](https://erich-friedman.github.io/packing/hexinL/) | 정사각형 셋으로 된 L | $\frac{3\sqrt3}{2}$ | 2.598076 | Jonathan Viquerat, June 2026 | [`hexinl5`](PackAudit/C_hexinl5.lean) |
+| [정팔각형 5개](https://erich-friedman.github.io/packing/octintan/) | 직각이등변삼각형 | $\frac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Pack2/D_octintan5.lean) |
+| [도미노 4개](https://erich-friedman.github.io/packing/domintan/) | 직각이등변삼각형 | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026 | [`domintan4`](PackAudit/C_domintan4.lean) |
+| [도미노 5개](https://erich-friedman.github.io/packing/domintri/) | 정삼각형 | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026 | [`domintri5`](Pack2/D_domintri5.lean) |
+| [L 트로미노 3개](https://erich-friedman.github.io/packing/linsqu/) | 정사각형 | $\frac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
+| [정팔각형 3개](https://erich-friedman.github.io/packing/octinoct/) | 정팔각형 | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
+<!-- /table -->
+
+배치는 표에 적힌 사람들이 찾았고 [Erich Friedman의 Packing Center](https://erich-friedman.github.io/packing/)에 실려 있다. 이 저장소가 더한 것은 그보다 작게는 안 된다는 증명이다.
+
+## 증명의 원리
+
+그림의 흰 점에는 무게가 있다. 두 가지를 증명한다.
+
+1. 크기 *s*인 그릇 안의 조각은 어디에 어떤 각도로 놓아도 무게 합 1 이상의 점을 덮는다.
+2. 모든 점의 무게 합은 *n*보다 작다.
+
+더 작은 그릇에 *n*개가 들어간다고 하자. 그 그림을 크기 *s*로 키우면 조각도 조금 커져서, 조각마다 무게 1 이상을 속에 품는다. 조각끼리 겹치지 않으므로 무게 합은 *n* 이상이어야 한다. 둘째 사실과 어긋난다.
+
+여섯 문제에서는 점이 *n* − 1개뿐이고 어느 조각이든 하나는 덮는다. 비둘기집 원리 그대로다.
+
+## 직접 확인하기
+
+```sh
+lake exe cache get
+lake build                          # 정리 열아홉 개
+tools/second_kernel.sh octindom4    # 정리 하나를 다른 커널로 다시
+python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
+```
+
+사람이 읽고 확인할 파일은 [`Optima.lean`](Optima.lean) 하나다. 정의와 주장이 모두 들어 있다.
+
+## 어디까지 확인했나
+
+- Lean은 정리 열아홉 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다.
+- GitHub의 공개 빌드가 정리마다 Rust로 따로 만든 검사기 `nanoda`로 다시 확인한다. 지금 상태는 [빌드 기록](https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml)에 있다.
+- 외부 수학자의 심사는 아직 받지 않았다.
+- 2026년 12월 25일까지 찾아본 범위에서는 이 열아홉 값의 최소성을 증명한 공개 자료를 찾지 못했다. 찾아본 범위를 말할 뿐이다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.
+- 피할 수 없는 점을 쓰는 방법은 Friedman, Stromquist, Nagamochi 등이 먼저 썼다.
+
+같은 기준(정확한 값의 Lean 정리)에 이른 결과를 차례로 더한다.
+
+## 누가 무엇을 했나
+
+사람이 문제와 접근 방향, 검증 기준을 정하고 작업을 지시했다. AI 에이전트(Claude)가 그 지시에 따라 탐색 프로그램, Lean 코드, 글을 썼다. 다른 모델(Gemini)에게는 주장의 결함을 찾게 했다.

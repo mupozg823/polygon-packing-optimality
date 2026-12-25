@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nineteen containers that cannot get any smaller</title>
+<meta name="description" content="Exact minimum container sizes for nineteen polygon packing problems, each proved in Lean 4.">
+<meta property="og:title" content="Nineteen containers that cannot get any smaller"><meta property="og:description" content="Nineteen polygon packing problems with exact minimum sizes, each proved in Lean 4.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 2h12l8 8v12l-8 8H10l-8-8V10z' fill='%232f6fde'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--page:#fff;--tray:#dfe6f1;--ink:#22304a;--soft:#55627b;--edge:#22304a;--seam:#fff;--link:#1d56bd;--hit:#ffd84d;--field:#eef2f8;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--page:#131b2b;--tray:#24314a;--ink:#eef2fa;--soft:#a9b5cb;--edge:#aebcd6;--seam:#131b2b;--link:#8fb8ff;--field:#1a2438}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.6 "Schibsted Grotesk","Avenir Next","Segoe UI",sans-serif}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem)}
+.hero{background:var(--field);padding:clamp(2.2rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem)}
+.hero h1{font-weight:800;font-size:clamp(2.3rem,6.2vw,4.6rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 1.1rem;max-width:15ch;text-wrap:balance}
+.lead{font-size:1.2rem;line-height:1.5;max-width:38rem;margin:0 0 2.4rem}
+.toy{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:clamp(1.2rem,3vw,2.6rem);align-items:end}
+.toy svg{width:100%;height:auto;display:block;overflow:visible;touch-action:none}
+.toy h2{font-size:1.55rem;margin:0 0 .5rem}
+.toy p{margin:0 0 1rem}
+#said{font-weight:700;min-height:3.2em}
+#piece{cursor:grab}#piece:active{cursor:grabbing}#piece:focus-visible{outline:none}#piece:focus-visible polygon{stroke:var(--link);stroke-width:.09}
+fieldset{border:0;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem}
+legend{padding:0;margin-bottom:.4rem;color:var(--soft)}
+fieldset label{cursor:pointer}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:block;padding:.32rem .75rem;border-radius:2rem;border:1.5px solid var(--edge)}
+fieldset input:checked+span{background:var(--ink);color:var(--page)}
+fieldset input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+input[type=range]{width:100%;accent-color:#2f6fde}
+main section{padding:clamp(2.6rem,6vw,4.6rem) 0 0}
+h2{font-weight:800;font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 1rem}
+h3{font-weight:700;font-size:1.3rem;margin:2.6rem 0 0}
+.text{max-width:42rem}
+.note{color:var(--soft);margin:.1rem 0 1.2rem}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2.2rem 2.4rem}
+figure{margin:0;max-width:100%}
+figure svg{display:block;overflow:visible;max-width:100%;height:auto}
+figcaption{margin-top:.7rem;display:grid;gap:.12rem;line-height:1.4}
+figcaption span{color:var(--soft);font-size:.95rem}
+math{font-family:"STIX Two Math","Cambria Math",math;font-size:1.12rem;justify-self:start;max-width:100%}
+.pins-off .pin{display:none}
+.toggle{display:inline-flex;gap:.55rem;align-items:center;cursor:pointer}
+.toggle input{width:1.15rem;height:1.15rem;accent-color:#2f6fde}
+table{border-collapse:collapse;width:100%;max-width:58rem}
+th,td{text-align:left;vertical-align:top;padding:.75rem 1.4rem .75rem 0;border-top:1.5px solid var(--tray)}
+th{font-weight:700;width:15rem}
+pre{background:var(--field);padding:1rem 1.2rem;overflow-x:auto;border-radius:6px;font-size:.95rem;line-height:1.5;max-width:58rem}
+footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
+@media (max-width:56rem){.toy{grid-template-columns:1fr}#said{min-height:0}table,tbody,tr,th,td{display:block;width:auto}td{border:0;padding-top:0}th{padding-bottom:.2rem}}
+</style>
+</head>
+<body class="">
+<header class="hero"><div class="wrap">
+<h1>Nineteen containers that cannot get any smaller</h1>
+<p class="lead">How small can a container be and still hold a few equal polygons? For the nineteen problems here the exact answer is proved in Lean&nbsp;4. <a href="https://github.com/mupozg823/polygon-packing-optimality">Read the proofs on GitHub</a></p>
+<div class="toy">
+<svg id="toy" role="group" aria-label="A container with pins and one piece you can move"></svg>
+<div>
+<h2>Try to miss every pin</h2>
+<p>Drag the piece and turn it. It has to stay inside the container.</p>
+<fieldset><legend>Problem</legend>
+<label><input type="radio" name="t" value="hexindom6" checked><span>6 hexagons</span></label><label><input type="radio" name="t" value="hexindom4"><span>4 hexagons</span></label><label><input type="radio" name="t" value="octindom6"><span>6 octagons</span></label><label><input type="radio" name="t" value="octindom5"><span>5 octagons</span></label><label><input type="radio" name="t" value="octindom4"><span>4 octagons</span></label></fieldset>
+<label>Turn <input id="turn" type="range" min="0" max="60" step="0.1" value="0"></label>
+<p id="said" role="status"></p>
+</div></div>
+</div></header>
+<main class="wrap">
+<section class="text"><h2>Why no smaller container works</h2>
+<p id="why"></p>
+<p>Now suppose a smaller container held all the pieces. Enlarge that whole picture until the container has the size shown. The pieces have grown a little, so each one has a pin strictly inside it. Pieces do not overlap, so no two can share a pin, and there are not enough pins.</p>
+<p>Six of the nineteen proofs are this simple. The others need pins of different weight. Every piece covers pins with total weight at least 1, and all pins together weigh less than the number of pieces. Lean checks this for every position and every angle, with exact arithmetic.</p>
+</section>
+<section><h2>The nineteen results</h2>
+<p class="text">Each drawing shows a smallest container, a packing that fits it exactly, and the pins that rule out anything smaller. All are drawn at one scale, and every polygon has side&nbsp;1. The packings were found by the people named; the proofs that they cannot be beaten are what this project adds.</p>
+<label class="toggle"><input id="pins" type="checkbox" checked> Show pins</label>
+<!-- gallery -->
+<h3>In a 2:1 rectangle</h3><p class="note">s is the short side.</p><div class="shelf">
+<figure data-row="octindom3"><svg></svg><figcaption><strong>3 octagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>3</mn><mo>+</mo><msqrt><mn>2</mn></msqrt><mo>+</mo><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false">)</mo><msqrt><mrow><mn>2</mn><mo>−</mo><msqrt><mn>2</mn></msqrt></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><span>s = 3.513670</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octindom/">Aapo Lipponen, 2026</a></span></figcaption></figure>
+<figure data-row="octindom4"><svg></svg><figcaption><strong>4 octagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>10</mn><mo>+</mo><mn>7</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></math><span>s = 3.979899</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octindom/">Aapo Lipponen, 2026</a></span></figcaption></figure>
+<figure data-row="octindom5"><svg></svg><figcaption><strong>5 octagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>13</mn><mo>+</mo><mn>9</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math><span>s = 4.287987</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octindom/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="octindom6"><svg></svg><figcaption><strong>6 octagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>16</mn><mo>+</mo><mn>11</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>7</mn></mrow></mfrac></mrow></math><span>s = 4.508050</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octindom/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="hexindom3"><svg></svg><figcaption><strong>3 hexagons</strong><math displaystyle="true"><mrow><mn>6</mn><mo>−</mo><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow></math><span>s = 2.535898</span><span>Packing: <a href="https://erich-friedman.github.io/packing/hexindom/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="hexindom4"><svg></svg><figcaption><strong>4 hexagons</strong><math displaystyle="true"><mrow><mn>22</mn><mo>−</mo><mn>11</mn><msqrt><mn>3</mn></msqrt></mrow></math><span>s = 2.947441</span><span>Packing: <a href="https://erich-friedman.github.io/packing/hexindom/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="hexindom6"><svg></svg><figcaption><strong>6 hexagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>315</mn><mo>−</mo><mn>42</mn><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>71</mn></mrow></mfrac></mrow></math><span>s = 3.412026</span><span>Packing: <a href="https://erich-friedman.github.io/packing/hexindom/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="penindom4"><svg></svg><figcaption><strong>4 pentagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mo stretchy="false">(</mo><mn>723</mn><mo>+</mo><mn>363</mn><msqrt><mn>5</mn></msqrt><mo stretchy="false">)</mo><msqrt><mrow><mn>10</mn><mo>−</mo><mn>2</mn><msqrt><mn>5</mn></msqrt></mrow></msqrt><mo>−</mo><mn>1220</mn><mo>−</mo><mn>236</mn><msqrt><mn>5</mn></msqrt></mrow><mrow><mn>796</mn></mrow></mfrac></mrow></math><span>s = 2.337396</span><span>Packing: <a href="https://erich-friedman.github.io/packing/penindom/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="penindom5"><svg></svg><figcaption><strong>5 pentagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mo stretchy="false">(</mo><mn>54</mn><mo>+</mo><mn>32</mn><msqrt><mn>5</mn></msqrt><mo stretchy="false">)</mo><msqrt><mrow><mn>10</mn><mo>−</mo><mn>2</mn><msqrt><mn>5</mn></msqrt></mrow></msqrt><mo>−</mo><mn>105</mn><mo>−</mo><msqrt><mn>5</mn></msqrt></mrow><mrow><mn>76</mn></mrow></mfrac></mrow></math><span>s = 2.473151</span><span>Packing: <a href="https://erich-friedman.github.io/packing/penindom/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+</div>
+<h3>In an L made of three squares</h3><p class="note">s is the side of one square.</p><div class="shelf">
+<figure data-row="octinl4"><svg></svg><figcaption><strong>4 octagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>6</mn><mo>+</mo><mn>5</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math><span>s = 3.267767</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octinL/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="octinl5"><svg></svg><figcaption><strong>5 octagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>5</mn><mo>+</mo><mn>4</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math><span>s = 3.552285</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octinL/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="octinl6"><svg></svg><figcaption><strong>6 octagons</strong><math displaystyle="true"><mrow><mn>2</mn><mo>+</mo><mfrac><mrow><mn>4</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math><span>s = 3.885618</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octinL/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="octinl7"><svg></svg><figcaption><strong>7 octagons</strong><math displaystyle="true"><mrow><mn>2</mn><mo>+</mo><mfrac><mrow><mn>3</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><span>s = 4.121320</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octinL/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="hexinl5"><svg></svg><figcaption><strong>5 hexagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>3</mn><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><span>s = 2.598076</span><span>Packing: <a href="https://erich-friedman.github.io/packing/hexinL/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+</div>
+<h3>In triangles, a square and an octagon</h3><p class="note">s is the side; for the right triangle, one of the two equal sides.</p><div class="shelf">
+<figure data-row="octintan5"><svg></svg><figcaption><strong>5 octagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>9</mn><mo>+</mo><mn>6</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><span>s = 8.742641</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octintan/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="domintan4"><svg></svg><figcaption><strong>4 dominoes</strong><math displaystyle="true"><mrow><mn>2</mn><mo>+</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow></math><span>s = 4.828427</span><span>Packing: <a href="https://erich-friedman.github.io/packing/domintan/">Erich Friedman, 2026</a></span></figcaption></figure>
+<figure data-row="domintri5"><svg></svg><figcaption><strong>5 dominoes</strong><math displaystyle="true"><mrow><mn>2</mn><mo>+</mo><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow></math><span>s = 5.464102</span><span>Packing: <a href="https://erich-friedman.github.io/packing/domintri/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="linsqu3"><svg></svg><figcaption><strong>3 L-trominoes</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>3</mn><mo>+</mo><mn>3</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><span>s = 3.621320</span><span>Packing: <a href="https://erich-friedman.github.io/packing/linsqu/">Serhiy Grabarchuk, 2005</a></span></figcaption></figure>
+<figure data-row="octinoct3"><svg></svg><figcaption><strong>3 octagons</strong><math displaystyle="true"><mrow><mn>5</mn><mo>−</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow></math><span>s = 2.171573</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octinoct/">Ignacio Vallejo, 2026</a></span></figcaption></figure>
+</div>
+<!-- /gallery -->
+</section>
+<section><h2>What has been checked</h2>
+<table>
+<tr><th>The proofs</th><td>Lean 4 accepts all nineteen. They use only its three standard axioms, with no gaps and no compiled shortcuts. <a href="https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml">See the public build</a></td></tr>
+<tr><th>A second kernel</th><td><!-- kernel -->The same public build passes each proof to nanoda, a separate checker written in Rust. Its page shows the current state of each one.<!-- /kernel --></td></tr>
+<tr><th>The statements</th><td>One file, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Optima.lean">Optima.lean</a>, spells out every definition and all nineteen claims. A separate program also tests the drawings and random placements against them.</td></tr>
+<tr><th>Not yet done</th><td>No mathematician outside the project has reviewed this work.</td></tr>
+</table>
+</section>
+<section class="text"><h2>What is new, and what is not</h2>
+<p>The packings are not ours, and neither is the idea of pins that no piece can avoid. Friedman, Nagamochi and Stromquist used it for squares, and others have used weights and Lean for related problems.</p>
+<p>We looked for earlier proofs of these nineteen minimum sizes up to 25 December 2026 and found none. That describes our search. If you know of one, please <a href="https://github.com/mupozg823/polygon-packing-optimality/issues">open an issue</a> and we will credit it.</p>
+</section>
+<section><h2>Check it yourself</h2>
+<p class="text">Install <a href="https://lean-lang.org/install">Lean</a>, then run:</p>
+<pre>git clone https://github.com/mupozg823/polygon-packing-optimality
+cd polygon-packing-optimality
+lake exe cache get
+lake build</pre>
+</section>
+</main>
+<footer><div class="wrap text"><p>A person chose the problems, the approach and the standard of checking, and directed the work. AI agents (Claude) wrote the search programs, the Lean code and this page under that direction. The problems and packings come from <a href="https://erich-friedman.github.io/packing/">Erich Friedman’s Packing Center</a>.</p></div></footer>
+<script src="data.js"></script>
+<script>
+const INK={octagon:'#2f6fde',hexagon:'#f0a81c',pentagon:'#e0527a',domino:'#1f9d74',tromino:'#8a5be0'},NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e},pts=q=>q.map(p=>p[0].toFixed(5)+','+(-p[1]).toFixed(5)).join(' ');
+const box=q=>{const x=q.map(p=>p[0]),y=q.map(p=>p[1]);return[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]};
+function frame(svg,d,m){const b=box(d.outline);svg.replaceChildren();svg.setAttribute('viewBox',[b[0]-m,-b[3]-m,b[2]-b[0]+2*m,b[3]-b[1]+2*m].join(' '));return b}
+function draw(svg,d){const b=frame(svg,d,.04),k=38;svg.setAttribute('width',(b[2]-b[0]+.08)*k);svg.setAttribute('role','img');svg.setAttribute('aria-label',`${d.n} ${d.piece} pieces in the smallest container`);
+ el('polygon',{points:pts(d.outline),fill:'var(--tray)'},svg);for(const q of d.pieces)el('polygon',{points:pts(q),fill:INK[d.piece],stroke:'var(--seam)','stroke-width':.05,'stroke-linejoin':'round'},svg);
+ el('polygon',{points:pts(d.outline),fill:'none',stroke:'var(--edge)','stroke-width':.08,'stroke-linejoin':'round'},svg);
+ const w=Math.max(...d.points.map(p=>p[2]));for(const[x,y,v]of d.points)el('circle',{class:'pin',cx:x,cy:-y,r:.05+.08*Math.sqrt(v/w),fill:'#fff',stroke:'#131b2b','stroke-width':.045},svg)}
+document.querySelectorAll('figure[data-row]').forEach(f=>draw(f.querySelector('svg'),PACK.rows[f.dataset.row]));
+$('#pins').onchange=e=>document.body.classList.toggle('pins-off',!e.target.checked);
+const WORD=['none','one','two','three','four','five','six'];let S;
+function shape(){const c=Math.cos(S.a),s=Math.sin(S.a);return PACK.piece[S.d.piece].map(([x,y])=>[c*x-s*y,s*x+c*y])}
+function show(){const q=shape(),b=box(q),o=S.b;S.x=Math.min(o[2]-b[2],Math.max(o[0]-b[0],S.x));S.y=Math.min(o[3]-b[3],Math.max(o[1]-b[1],S.y));
+ const v=q.map(p=>[p[0]+S.x,p[1]+S.y]);S.g.firstChild.setAttribute('points',pts(v));let n=0;
+ S.pin.forEach(([e,x,y])=>{const hit=v.every((p,i)=>{const r=v[(i+1)%v.length];return(r[0]-p[0])*(y-p[1])-(r[1]-p[1])*(x-p[0])>=-1e-7});n+=hit;e.setAttribute('fill',hit?'var(--hit)':'#fff');e.setAttribute('r',hit?.15:.1)});
+ const t=`This ${S.d.piece} covers ${WORD[n]} of the ${WORD[S.pin.length]} pins.`;if($('#said').textContent!==t)$('#said').textContent=t}
+function start(k){const d=PACK.rows[k],svg=$('#toy'),b=frame(svg,d,.12),turn=d.piece==='hexagon'?60:45;S={d,b,a:.2,x:(b[0]+b[2])*.3,y:(b[1]+b[3])*.5};
+ el('polygon',{points:pts(d.outline),fill:'var(--tray)',stroke:'var(--edge)','stroke-width':.07,'stroke-linejoin':'round'},svg);
+ S.g=el('g',{id:'piece',tabindex:0,role:'application','aria-label':`${d.piece}. Arrow keys move it, Q and E turn it.`},svg);el('polygon',{fill:INK[d.piece],'fill-opacity':.88},S.g);
+ S.pin=d.points.map(([x,y])=>[el('circle',{cx:x,cy:-y,r:.1,stroke:'#131b2b','stroke-width':.045,'pointer-events':'none'},svg),x,y]);
+ $('#turn').max=turn;$('#turn').value=S.a*180/Math.PI;const m=WORD[S.pin.length];
+ $('#why').textContent=`Take the first picture. The container has ${m} pins, and a ${d.piece} of side 1 always covers at least one of them, wherever it goes and however it is turned. We want to fit ${WORD[d.n]} ${d.piece}s.`;show();
+ S.g.onpointerdown=e=>{e.preventDefault();S.g.setPointerCapture(e.pointerId);S.g.focus({preventScroll:true});const p=at(e);S.o=[S.x-p[0],S.y-p[1]]};
+ S.g.onpointermove=e=>{if(!S.o)return;const p=at(e);S.x=p[0]+S.o[0];S.y=p[1]+S.o[1];show()};S.g.onpointerup=S.g.onpointercancel=()=>S.o=null;
+ S.g.onkeydown=e=>{const m={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.key],r={q:1,e:-1}[e.key.toLowerCase()];if(m){S.x+=m[0];S.y+=m[1]}else if(r){spin((+$('#turn').value+r*2+turn)%turn)}else return;e.preventDefault();show()}}
+function at(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('#toy').getScreenCTM().inverse());return[p.x,-p.y]}
+function spin(v){$('#turn').value=v;S.a=v*Math.PI/180;show()}
+$('#turn').oninput=e=>spin(+e.target.value);$('#toy').addEventListener('wheel',e=>{if(!e.target.closest('#piece'))return;e.preventDefault();const m=+$('#turn').max;spin((+$('#turn').value+e.deltaY*.05+m*9)%m)},{passive:false});
+document.querySelectorAll('[name=t]').forEach(r=>r.onchange=()=>start(r.value));start(document.querySelector('[name=t]:checked').value);
+</script>
+</body></html>

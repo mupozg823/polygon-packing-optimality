@@ -1,0 +1,50 @@
+name: Proofs
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proofs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build all nineteen theorems
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: false
+      - name: Placements and points agree with the statements (floating point)
+        run: pip install --quiet numpy && python3 tools/check_numbers.py 20000
+
+  second-kernel:
+    name: Second kernel, ${{ matrix.theorem }}
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        theorem: [octinl4, octinl5, octinl6, octinl7, octindom3, octindom4, octindom5, octindom6, octintan5, octinoct3,
+                  hexindom3, hexindom4, hexindom6, hexinl5, penindom4, penindom5, domintan4, domintri5, linsqu3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          use-github-cache: false
+      - name: Build this theorem
+        run: |
+          t=${{ matrix.theorem }}
+          if [ -f Pack2/D_$t.lean ]; then lake build +Pack2.D_$t; else lake build +PackAudit.C_$t; fi
+      - name: Check it again with nanoda
+        run: tools/second_kernel.sh ${{ matrix.theorem }}

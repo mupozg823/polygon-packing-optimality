@@ -1,0 +1,20 @@
+id,n,piece,container,minimum_latex,minimum_decimal,points_in_proof,lean_theorem,packing_found_by,found,listing
+octindom3,3,regular octagons,2:1 rectangle,\frac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2},3.513669746063,10,Optima.octindom3,Aapo Lipponen,July 2026,https://erich-friedman.github.io/packing/octindom/
+octindom4,4,regular octagons,2:1 rectangle,\frac{10+7\sqrt2}{5},3.979898987322,3,Optima.octindom4,Aapo Lipponen,July 2026,https://erich-friedman.github.io/packing/octindom/
+octindom5,5,regular octagons,2:1 rectangle,\frac{13+9\sqrt2}{6},4.287987010226,4,Optima.octindom5,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/octindom/
+octindom6,6,regular octagons,2:1 rectangle,\frac{16+11\sqrt2}{7},4.508049883729,5,Optima.octindom6,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/octindom/
+hexindom3,3,regular hexagons,2:1 rectangle,6-2\sqrt3,2.535898384862,12,Optima.hexindom3,Jonathan Viquerat,April 2026,https://erich-friedman.github.io/packing/hexindom/
+hexindom4,4,regular hexagons,2:1 rectangle,22-11\sqrt3,2.947441116742,3,Optima.hexindom4,Jonathan Viquerat,April 2026,https://erich-friedman.github.io/packing/hexindom/
+hexindom6,6,regular hexagons,2:1 rectangle,\frac{315-42\sqrt3}{71},3.412026282847,5,Optima.hexindom6,Jonathan Viquerat,April 2026,https://erich-friedman.github.io/packing/hexindom/
+penindom4,4,regular pentagons,2:1 rectangle,\frac{(723+363\sqrt5)\sqrt{10-2\sqrt5}-1220-236\sqrt5}{796},2.337395532578,13,Optima.penindom4,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/penindom/
+penindom5,5,regular pentagons,2:1 rectangle,\frac{(54+32\sqrt5)\sqrt{10-2\sqrt5}-105-\sqrt5}{76},2.473151347313,12,Optima.penindom5,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/penindom/
+octinl4,4,regular octagons,L of three squares,\frac{6+5\sqrt2}{4},3.267766952966,3,Optima.octinl4,Jonathan Viquerat,June 2026,https://erich-friedman.github.io/packing/octinL/
+octinl5,5,regular octagons,L of three squares,\frac{5+4\sqrt2}{3},3.552284749831,11,Optima.octinl5,Jonathan Viquerat,June 2026,https://erich-friedman.github.io/packing/octinL/
+octinl6,6,regular octagons,L of three squares,2+\frac{4\sqrt2}{3},3.885618083164,14,Optima.octinl6,Jonathan Viquerat,June 2026,https://erich-friedman.github.io/packing/octinL/
+octinl7,7,regular octagons,L of three squares,2+\frac{3\sqrt2}{2},4.121320343560,11,Optima.octinl7,Jonathan Viquerat,June 2026,https://erich-friedman.github.io/packing/octinL/
+hexinl5,5,regular hexagons,L of three squares,\frac{3\sqrt3}{2},2.598076211353,21,Optima.hexinl5,Jonathan Viquerat,June 2026,https://erich-friedman.github.io/packing/hexinL/
+octintan5,5,regular octagons,right isosceles triangle,\frac{9+6\sqrt2}{2},8.742640687119,17,Optima.octintan5,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/octintan/
+domintan4,4,dominoes,right isosceles triangle,2+2\sqrt2,4.828427124746,29,Optima.domintan4,Erich Friedman,May 2026,https://erich-friedman.github.io/packing/domintan/
+domintri5,5,dominoes,equilateral triangle,2+2\sqrt3,5.464101615138,9,Optima.domintri5,Jonathan Viquerat,April 2026,https://erich-friedman.github.io/packing/domintri/
+linsqu3,3,L-trominoes,square,\frac{3+3\sqrt2}{2},3.621320343560,20,Optima.linsqu3,Serhiy Grabarchuk,July 2005,https://erich-friedman.github.io/packing/linsqu/
+octinoct3,3,regular octagons,regular octagon,5-2\sqrt2,2.171572875254,32,Optima.octinoct3,Ignacio Vallejo,March 2026,https://erich-friedman.github.io/packing/octinoct/

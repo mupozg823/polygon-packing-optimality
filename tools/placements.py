@@ -1,0 +1,70 @@
+"""Read the exact packings and the weighted points out of the Lean files.
+
+Every number is an integer combination of 1, sqrt(2), sqrt(3), ... stored in the certificate
+that Lean checks. This script only evaluates them in floating point, for the pictures and for
+an elementary sanity check. It is not part of the proof.
+"""
+import ast, glob, math, os, re
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+S = math.sqrt
+r2, r3, r5 = S(2), S(3), S(5)
+# id: (piece, container, n, exact value as text, value)
+ROWS = {
+ 'octinl4':  ('octagon', 'ell', 4, '(6+5√2)/4', (6+5*r2)/4),
+ 'octinl5':  ('octagon', 'ell', 5, '(5+4√2)/3', (5+4*r2)/3),
+ 'octinl6':  ('octagon', 'ell', 6, '2+4√2/3', 2+4*r2/3),
+ 'octinl7':  ('octagon', 'ell', 7, '2+3√2/2', 2+3*r2/2),
+ 'octindom3':('octagon', 'dom', 3, '(3+√2+(2+√2)√(2−√2))/2', (3+r2+(2+r2)*S(2-r2))/2),
+ 'octindom4':('octagon', 'dom', 4, '(10+7√2)/5', (10+7*r2)/5),
+ 'octindom5':('octagon', 'dom', 5, '(13+9√2)/6', (13+9*r2)/6),
+ 'octindom6':('octagon', 'dom', 6, '(16+11√2)/7', (16+11*r2)/7),
+ 'octintan5':('octagon', 'tan', 5, '(9+6√2)/2', (9+6*r2)/2),
+ 'octinoct3':('octagon', 'oct', 3, '5−2√2', 5-2*r2),
+ 'hexindom3':('hexagon', 'dom', 3, '6−2√3', 6-2*r3),
+ 'hexindom4':('hexagon', 'dom', 4, '22−11√3', 22-11*r3),
+ 'hexindom6':('hexagon', 'dom', 6, '(315−42√3)/71', (315-42*r3)/71),
+ 'hexinl5':  ('hexagon', 'ell', 5, '3√3/2', 3*r3/2),
+ 'penindom4':('pentagon', 'dom', 4, '(−1220−236√5+(723+363√5)√(10−2√5))/796', (-1220-236*r5+(723+363*r5)*S(10-2*r5))/796),
+ 'penindom5':('pentagon', 'dom', 5, '(−105−√5+(54+32√5)√(10−2√5))/76', (-105-r5+(54+32*r5)*S(10-2*r5))/76),
+ 'domintan4':('domino', 'tan', 4, '2+2√2', 2+2*r2),
+ 'domintri5':('domino', 'tri', 5, '2+2√3', 2+2*r3),
+ 'linsqu3':  ('tromino', 'squ', 3, '(3+3√2)/2', (3+3*r2)/2),
+}
+def regular(m, turn=0.):
+    R = 1/(2*math.sin(math.pi/m))
+    return [(R*math.cos(2*math.pi*k/m+turn), R*math.sin(2*math.pi*k/m+turn)) for k in range(m)]
+_u = lambda u, v: ((u-v)/r2, (u+v)/r2)
+PIECE = {
+ 'octagon': regular(8, math.pi/8), 'hexagon': regular(6), 'pentagon': regular(5, math.pi/2),
+ 'domino': [(-1, -.5), (1, -.5), (1, .5), (-1, .5)],
+ 'tromino': [_u(*p) for p in [(-.5, -.5), (1.5, -.5), (1.5, .5), (.5, .5), (.5, 1.5), (-.5, 1.5)]],
+}
+def container(kind, s):
+    return {'ell': [(-s, -s), (s, -s), (s, 0), (0, 0), (0, s), (-s, s)], 'dom': [(0, 0), (2*s, 0), (2*s, s), (0, s)],
+            'tan': [(0, 0), (s, 0), (0, s)], 'tri': [(0, 0), (s, 0), (s/2, s*r3/2)], 'squ': [(0, 0), (s, 0), (s, s), (0, s)],
+            'oct': [(x*s, y*s) for x, y in regular(8, math.pi/8)]}[kind]
+def _files(row):
+    for d, p in (('Pack2', 'D_'), ('PackAudit', 'C_')):
+        f = [x for x in (f'{ROOT}/{d}/{p}{row}_0.lean', f'{ROOT}/{d}/{p}{row}.lean') if os.path.exists(x)]
+        if f: return f
+    raise FileNotFoundError(row)
+def _value(field, x):
+    if isinstance(x[0], tuple):
+        b, w = (r5, S(10-2*r5)) if field == 'QP' else (r2, S(2-r2))
+        return x[0][0]+x[0][1]*b+(x[1][0]+x[1][1]*b)*w
+    return x[0]+x[1]*field
+def load(row):
+    text = next(t for t in (open(f, encoding='utf-8').read() for f in _files(row)) if 'def poses' in t)
+    m = re.search(r'def p : Prob (Q2T|QP|Q2)\b', text)
+    field = {'Q2': r2}.get(m[1], m[1]) if m else S(int(re.search(r'\bd := (\d+)', text)[1]))
+    L = int(re.search(r'\bL := (\d+)', text)[1])
+    D = int(re.search(r'theorem place : place\w+ p2? (\d+) poses', text)[1])
+    poses = ast.literal_eval(re.search(r'def poses[^=]*:= (\[.*\])', text)[1].replace('⟨', '(').replace('⟩', ')'))
+    sites = ast.literal_eval(re.search(r'\bsites := (\[.*\])', text)[1])
+    piece, box, n, _, s = ROWS[row]
+    out = []
+    for C, Sn, R, x, y in poses:
+        c, sn, x, y = (_value(field, C)/_value(field, R), _value(field, Sn)/_value(field, R), _value(field, x)/D, _value(field, y)/D)
+        out.append([(x+c*a-sn*b, y+sn*a+c*b) for a, b in PIECE[piece]])
+    pts = [(_value(field, q[0])/L, _value(field, q[1])/L, w) for q, w in sites]
+    return dict(row=row, n=n, piece=piece, box=box, s=s, outline=container(box, s), pieces=out, points=pts)
