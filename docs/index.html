@@ -16,22 +16,31 @@ body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.6 "Sc
 a{color:var(--link);text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
 .wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem)}
-.hero{background:var(--field);padding:clamp(2.2rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem)}
-.hero h1{font-weight:800;font-size:clamp(2.3rem,6.2vw,4.6rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 1.1rem;max-width:15ch;text-wrap:balance}
-.lead{font-size:1.2rem;line-height:1.5;max-width:38rem;margin:0 0 2.4rem}
-.toy{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:clamp(1.2rem,3vw,2.6rem);align-items:end}
-.toy svg{width:100%;height:auto;display:block;overflow:visible;touch-action:none}
+.hero{background:var(--field);padding:clamp(1.8rem,3.4vw,2.8rem) 0 clamp(2rem,4vw,3rem)}
+.hero h1{font-weight:800;font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 .9rem;max-width:24ch;text-wrap:balance}
+.lead{font-size:1.2rem;line-height:1.5;max-width:44rem;margin:0 0 1.2rem}
+.toy{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:clamp(1.2rem,3vw,2.8rem);align-items:center;scroll-margin-top:1rem}
+.stage{padding:1rem 0}
+.toy svg{width:100%;height:auto;max-height:min(74vh,36rem);display:block;overflow:visible}
 .toy h2{font-size:1.55rem;margin:0 0 .5rem}
-.toy p{margin:0 0 1rem}
-#said{font-weight:700;min-height:3.2em}
-#piece{cursor:grab}#piece:active{cursor:grabbing}#piece:focus-visible{outline:none}#piece:focus-visible polygon{stroke:var(--link);stroke-width:.09}
-fieldset{border:0;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem}
-legend{padding:0;margin-bottom:.4rem;color:var(--soft)}
-fieldset label{cursor:pointer}
-fieldset input{position:absolute;opacity:0}
-fieldset span{display:block;padding:.32rem .75rem;border-radius:2rem;border:1.5px solid var(--edge)}
-fieldset input:checked+span{background:var(--ink);color:var(--page)}
-fieldset input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+.toy p{margin:0 0 .8rem}
+.toy .small{font-size:.95rem;line-height:1.45;color:var(--soft)}
+.toy .small:empty{display:none}
+#said{font-weight:700;margin:1rem 0 .5rem}
+.field{display:block;color:var(--soft);font-size:.95rem;margin-bottom:.25rem}
+select,button{font:inherit;color:inherit}
+select{width:100%;padding:.5rem .6rem;border:1.5px solid var(--edge);border-radius:6px;background:var(--page)}
+#hunt{padding:.55rem 1rem;border:0;border-radius:6px;background:var(--ink);color:var(--page);font-weight:700;cursor:pointer;margin-bottom:.8rem}
+.try{justify-self:start;padding:.35rem 0;border:0;background:none;color:var(--link);text-decoration:underline;text-underline-offset:.18em;cursor:pointer;font-size:.95rem}
+.budget{position:relative;height:.9rem;border:1.5px solid var(--edge);border-radius:3px;overflow:hidden;margin-bottom:.5rem;background:var(--page)}
+.budget i{position:absolute;inset:0 auto 0 0}
+#total{background:var(--tray)}#have{background:var(--hit);border-right:1.5px solid var(--edge)}
+.panel .toggle{display:flex;margin-top:.7rem}
+.key{display:none}.panel:has(#map:checked) .key{display:block;margin:.4rem 0 0}
+.key i{display:block;height:.55rem;border-radius:3px;margin-bottom:.35rem;background:linear-gradient(90deg,rgb(255,196,40),rgb(37,95,205))}
+.pack,.centre{display:none}.with-pack .pack{display:block}.stage:has(+.panel #map:checked) .centre{display:block}
+#handle{cursor:grab}#piece,#handle{touch-action:none}
+#piece{cursor:grab;outline:none}#piece:active,#handle:active{cursor:grabbing}#piece:focus-visible polygon{stroke:var(--ink);stroke-width:.09}
 input[type=range]{width:100%;accent-color:#2f6fde}
 main section{padding:clamp(2.6rem,6vw,4.6rem) 0 0}
 h2{font-weight:800;font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 1rem}
@@ -52,22 +61,29 @@ th,td{text-align:left;vertical-align:top;padding:.75rem 1.4rem .75rem 0;border-t
 th{font-weight:700;width:15rem}
 pre{background:var(--field);padding:1rem 1.2rem;overflow-x:auto;border-radius:6px;font-size:.95rem;line-height:1.5;max-width:58rem}
 footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
-@media (max-width:56rem){.toy{grid-template-columns:1fr}#said{min-height:0}table,tbody,tr,th,td{display:block;width:auto}td{border:0;padding-top:0}th{padding-bottom:.2rem}}
+@media (max-width:56rem){.toy{grid-template-columns:1fr}table,tbody,tr,th,td{display:block;width:auto}td{border:0;padding-top:0}th{padding-bottom:.2rem}}
 </style>
 </head>
 <body class="">
 <header class="hero"><div class="wrap">
 <h1>Nineteen containers that cannot get any smaller</h1>
 <p class="lead">How small can a container be and still hold a few equal polygons? For the nineteen problems here the exact answer is proved in Lean&nbsp;4. <a href="https://github.com/mupozg823/polygon-packing-optimality">Read the proofs on GitHub</a></p>
-<div class="toy">
-<svg id="toy" role="group" aria-label="A container with pins and one piece you can move"></svg>
-<div>
-<h2>Try to miss every pin</h2>
-<p>Drag the piece and turn it. It has to stay inside the container.</p>
-<fieldset><legend>Problem</legend>
-<label><input type="radio" name="t" value="hexindom6" checked><span>6 hexagons</span></label><label><input type="radio" name="t" value="hexindom4"><span>4 hexagons</span></label><label><input type="radio" name="t" value="octindom6"><span>6 octagons</span></label><label><input type="radio" name="t" value="octindom5"><span>5 octagons</span></label><label><input type="radio" name="t" value="octindom4"><span>4 octagons</span></label></fieldset>
-<label>Turn <input id="turn" type="range" min="0" max="60" step="0.1" value="0"></label>
+<div class="toy" id="tool">
+<div class="stage"><svg id="toy" role="group" aria-label="A container with pins and one piece you can move"></svg></div>
+<div class="panel">
+<h2>Try to miss the pins</h2>
+<p>Drag the piece, and turn it by the round handle. It has to stay inside the container.</p>
+<label class="field" for="problem">Problem</label><select id="problem"></select>
 <p id="said" role="status"></p>
+<div class="budget" aria-hidden="true"><i id="total"></i><i id="have"></i></div>
+<p class="small"><span id="sum"></span> <span id="rule"></span></p>
+<button type="button" id="hunt">Find the lightest place</button>
+<p class="small" id="found" role="status"></p>
+<p class="small" id="low"></p>
+<label class="field" for="turn">Turn</label><input id="turn" type="range" min="0" max="60" step="0.1" value="0">
+<label class="toggle"><input type="checkbox" id="map"><span>Colour every place at this angle</span></label>
+<p class="key small"><i></i>Each colour is the weight the piece covers with its centre there: gold is 1, blue is more.</p>
+<label class="toggle"><input type="checkbox" id="best"><span>Outline the best packing</span></label>
 </div></div>
 </div></header>
 <main class="wrap">
@@ -129,35 +145,5 @@ lake build</pre>
 </main>
 <footer><div class="wrap text"><p>A person chose the problems, the approach and the standard of checking, and directed the work. AI agents (Claude) wrote the search programs, the Lean code and this page under that direction. The problems and packings come from <a href="https://erich-friedman.github.io/packing/">Erich Friedman’s Packing Center</a>.</p></div></footer>
 <script src="data.js"></script>
-<script>
-const INK={octagon:'#2f6fde',hexagon:'#f0a81c',pentagon:'#e0527a',domino:'#1f9d74',tromino:'#8a5be0'},NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
-const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e},pts=q=>q.map(p=>p[0].toFixed(5)+','+(-p[1]).toFixed(5)).join(' ');
-const box=q=>{const x=q.map(p=>p[0]),y=q.map(p=>p[1]);return[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]};
-function frame(svg,d,m){const b=box(d.outline);svg.replaceChildren();svg.setAttribute('viewBox',[b[0]-m,-b[3]-m,b[2]-b[0]+2*m,b[3]-b[1]+2*m].join(' '));return b}
-function draw(svg,d){const b=frame(svg,d,.04),k=38;svg.setAttribute('width',(b[2]-b[0]+.08)*k);svg.setAttribute('role','img');svg.setAttribute('aria-label',`${d.n} ${d.piece} pieces in the smallest container`);
- el('polygon',{points:pts(d.outline),fill:'var(--tray)'},svg);for(const q of d.pieces)el('polygon',{points:pts(q),fill:INK[d.piece],stroke:'var(--seam)','stroke-width':.05,'stroke-linejoin':'round'},svg);
- el('polygon',{points:pts(d.outline),fill:'none',stroke:'var(--edge)','stroke-width':.08,'stroke-linejoin':'round'},svg);
- const w=Math.max(...d.points.map(p=>p[2]));for(const[x,y,v]of d.points)el('circle',{class:'pin',cx:x,cy:-y,r:.05+.08*Math.sqrt(v/w),fill:'#fff',stroke:'#131b2b','stroke-width':.045},svg)}
-document.querySelectorAll('figure[data-row]').forEach(f=>draw(f.querySelector('svg'),PACK.rows[f.dataset.row]));
-$('#pins').onchange=e=>document.body.classList.toggle('pins-off',!e.target.checked);
-const WORD=['none','one','two','three','four','five','six'];let S;
-function shape(){const c=Math.cos(S.a),s=Math.sin(S.a);return PACK.piece[S.d.piece].map(([x,y])=>[c*x-s*y,s*x+c*y])}
-function show(){const q=shape(),b=box(q),o=S.b;S.x=Math.min(o[2]-b[2],Math.max(o[0]-b[0],S.x));S.y=Math.min(o[3]-b[3],Math.max(o[1]-b[1],S.y));
- const v=q.map(p=>[p[0]+S.x,p[1]+S.y]);S.g.firstChild.setAttribute('points',pts(v));let n=0;
- S.pin.forEach(([e,x,y])=>{const hit=v.every((p,i)=>{const r=v[(i+1)%v.length];return(r[0]-p[0])*(y-p[1])-(r[1]-p[1])*(x-p[0])>=-1e-7});n+=hit;e.setAttribute('fill',hit?'var(--hit)':'#fff');e.setAttribute('r',hit?.15:.1)});
- const t=`This ${S.d.piece} covers ${WORD[n]} of the ${WORD[S.pin.length]} pins.`;if($('#said').textContent!==t)$('#said').textContent=t}
-function start(k){const d=PACK.rows[k],svg=$('#toy'),b=frame(svg,d,.12),turn=d.piece==='hexagon'?60:45;S={d,b,a:.2,x:(b[0]+b[2])*.3,y:(b[1]+b[3])*.5};
- el('polygon',{points:pts(d.outline),fill:'var(--tray)',stroke:'var(--edge)','stroke-width':.07,'stroke-linejoin':'round'},svg);
- S.g=el('g',{id:'piece',tabindex:0,role:'application','aria-label':`${d.piece}. Arrow keys move it, Q and E turn it.`},svg);el('polygon',{fill:INK[d.piece],'fill-opacity':.88},S.g);
- S.pin=d.points.map(([x,y])=>[el('circle',{cx:x,cy:-y,r:.1,stroke:'#131b2b','stroke-width':.045,'pointer-events':'none'},svg),x,y]);
- $('#turn').max=turn;$('#turn').value=S.a*180/Math.PI;const m=WORD[S.pin.length];
- $('#why').textContent=`Take the first picture. The container has ${m} pins, and a ${d.piece} of side 1 always covers at least one of them, wherever it goes and however it is turned. We want to fit ${WORD[d.n]} ${d.piece}s.`;show();
- S.g.onpointerdown=e=>{e.preventDefault();S.g.setPointerCapture(e.pointerId);S.g.focus({preventScroll:true});const p=at(e);S.o=[S.x-p[0],S.y-p[1]]};
- S.g.onpointermove=e=>{if(!S.o)return;const p=at(e);S.x=p[0]+S.o[0];S.y=p[1]+S.o[1];show()};S.g.onpointerup=S.g.onpointercancel=()=>S.o=null;
- S.g.onkeydown=e=>{const m={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.key],r={q:1,e:-1}[e.key.toLowerCase()];if(m){S.x+=m[0];S.y+=m[1]}else if(r){spin((+$('#turn').value+r*2+turn)%turn)}else return;e.preventDefault();show()}}
-function at(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('#toy').getScreenCTM().inverse());return[p.x,-p.y]}
-function spin(v){$('#turn').value=v;S.a=v*Math.PI/180;show()}
-$('#turn').oninput=e=>spin(+e.target.value);$('#toy').addEventListener('wheel',e=>{if(!e.target.closest('#piece'))return;e.preventDefault();const m=+$('#turn').max;spin((+$('#turn').value+e.deltaY*.05+m*9)%m)},{passive:false});
-document.querySelectorAll('[name=t]').forEach(r=>r.onchange=()=>start(r.value));start(document.querySelector('[name=t]:checked').value);
-</script>
+<script src="play.js"></script>
 </body></html>

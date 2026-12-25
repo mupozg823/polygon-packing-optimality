@@ -1,0 +1,164 @@
+// The interactive picture. Everything here is ordinary floating-point geometry for looking at; the proof is the Lean code.
+const INK = {octagon: '#2f6fde', hexagon: '#f0a81c', pentagon: '#e0527a', domino: '#1f9d74', tromino: '#8a5be0'};
+const MANY = {octagon: 'octagons', hexagon: 'hexagons', pentagon: 'pentagons', domino: 'dominoes', tromino: 'L-trominoes'};
+const ONE = {tromino: 'L-tromino'}, PERIOD = {octagon: 45, hexagon: 60, pentagon: 72, domino: 180, tromino: 360};
+const WORD = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+const NS = 'http://www.w3.org/2000/svg', $ = s => document.querySelector(s), EPS = 1e-7;
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+const pts = q => q.map(p => p[0].toFixed(5) + ',' + (-p[1]).toFixed(5)).join(' ');
+const box = q => { const x = q.map(p => p[0]), y = q.map(p => p[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---------- drawings ----------
+function frame(svg, d, m) { const b = box(d.outline); svg.replaceChildren(); svg.setAttribute('viewBox', [b[0]-m, -b[3]-m, b[2]-b[0]+2*m, b[3]-b[1]+2*m].join(' ')); return b; }
+function draw(svg, d) {
+  const b = frame(svg, d, .04), k = 38, w = Math.max(...d.points.map(p => p[2]));
+  svg.setAttribute('width', (b[2]-b[0]+.08)*k); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', `${d.n} ${MANY[d.piece]} in the smallest container`);
+  el('polygon', {points: pts(d.outline), fill: 'var(--tray)'}, svg);
+  for (const q of d.pieces) el('polygon', {points: pts(q), fill: INK[d.piece], stroke: 'var(--seam)', 'stroke-width': .05, 'stroke-linejoin': 'round'}, svg);
+  el('polygon', {points: pts(d.outline), fill: 'none', stroke: 'var(--edge)', 'stroke-width': .08, 'stroke-linejoin': 'round'}, svg);
+  for (const [x, y, v] of d.points) el('circle', {class: 'pin', cx: x, cy: -y, r: .05+.08*Math.sqrt(v/w), fill: '#fff', stroke: '#131b2b', 'stroke-width': .045}, svg);
+}
+
+// ---------- geometry ----------
+const planes = V => V.map((p, i) => { const q = V[(i+1)%V.length], x = q[1]-p[1], y = p[0]-q[0], l = Math.hypot(x, y); return [x/l, y/l, (x*p[0]+y*p[1])/l]; }); // x·N <= h, counterclockwise
+const turned = (V, a) => { const c = Math.cos(a), s = Math.sin(a); return V.map(([x, y]) => [c*x-s*y, s*x+c*y]); };
+function parts(name, V) { // the L-tromino is two rectangles; the other pieces are convex
+  if (name !== 'tromino') return [V];
+  const o = V[0], a = [(V[1][0]-o[0])/2, (V[1][1]-o[1])/2], b = [(V[5][0]-o[0])/2, (V[5][1]-o[1])/2], at = (i, j) => [o[0]+i*a[0]+j*b[0], o[1]+i*a[1]+j*b[1]];
+  return [[at(0, 0), at(2, 0), at(2, 1), at(0, 1)], [at(0, 0), at(1, 0), at(1, 2), at(0, 2)]];
+}
+// Where may the centre of the turned piece V be? A union of convex regions, each a list of half-planes.
+function regions(d, V) {
+  const sup = ([x, y]) => Math.max(...V.map(p => x*p[0]+y*p[1]));
+  if (d.box !== 'ell') return [planes(d.outline).map(([x, y, h]) => [x, y, h-sup([x, y])])];
+  const s = d.s, wall = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => [x, y, s-sup([x, y])]);
+  const cut = planes(V).filter(([x, y]) => x > -EPS && y > -EPS).map(([x, y, h]) => [x, y, -h]); // an edge of the piece faces the missing corner
+  return [[1, 0, -sup([1, 0])], [0, 1, -sup([0, 1])], ...cut].map(c => [...wall, c]);
+}
+const within = (R, x, y, e = EPS) => R.every(([a, b, h]) => a*x+b*y <= h+e);
+function nearest(Rs, x, y) {
+  let best = null, far = Infinity;
+  const take = (R, u, v) => { const r = (u-x)**2+(v-y)**2; if (r < far && within(R, u, v)) { far = r; best = [u, v]; } };
+  for (const R of Rs) {
+    if (within(R, x, y, 0)) return [x, y];
+    R.forEach(([a, b, h], i) => {
+      const o = a*x+b*y-h; if (o > 0) take(R, x-o*a, y-o*b);
+      for (let j = 0; j < i; j++) { const [c, d, k] = R[j], t = a*d-b*c; if (Math.abs(t) > 1e-9) take(R, (h*d-b*k)/t, (a*k-h*c)/t); }
+    });
+  }
+  return best;
+}
+const covers = (H, x, y) => H.some(P => P.every(([a, b, h]) => a*x+b*y <= h+EPS)); // point given relative to the piece
+const setup = (d, a) => { const V = turned(PACK.piece[d.piece], a); return {V, H: parts(d.piece, V).map(planes), R: regions(d, V)}; };
+const weigh = (d, g, x, y) => { let t = 0; for (const [u, v, w] of d.points) if (covers(g.H, u-x, v-y)) t += w; return t/d.need; };
+
+// ---------- the tool ----------
+let S, run = 0;
+const plain = d => d.points.every(p => p[2] === d.points[0][2] && p[2] >= d.need); // one pin is enough
+const num = x => (Math.round(x*1000)/1000).toFixed(3);
+function map() { // colour every place the centre can be, at this angle
+  if (!$('#map').checked) { S.img.setAttribute('visibility', 'hidden'); return; }
+  const {d, b, g} = S, W = 150, H = Math.round(W*(b[3]-b[1])/(b[2]-b[0])), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const q = c.getContext('2d'), I = q.createImageData(W, H), top = Math.max(1.6, S.peak);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const x = b[0]+(i+.5)*(b[2]-b[0])/W, y = b[3]-(j+.5)*(b[3]-b[1])/H; if (!g.R.some(R => within(R, x, y))) continue;
+    const t = Math.min(1, Math.max(0, (weigh(d, g, x, y)-1)/(top-1))), k = 4*(j*W+i); // gold at weight 1, blue when heavier
+    I.data[k] = 255-218*t; I.data[k+1] = 196-101*t; I.data[k+2] = 40+165*t; I.data[k+3] = 205;
+  }
+  q.putImageData(I, 0, 0); S.img.setAttribute('href', c.toDataURL()); S.img.setAttribute('visibility', 'visible');
+}
+function show() {
+  const {d, g} = S, v = g.V.map(p => [p[0]+S.x, p[1]+S.y]); let t = 0, n = 0;
+  S.body.setAttribute('points', pts(v)); S.dot.setAttribute('cx', S.x); S.dot.setAttribute('cy', -S.y);
+  const r = S.reach, kx = S.x+r*Math.sin(-S.a), ky = S.y+r*Math.cos(S.a);
+  for (const [k, x] of Object.entries({x1: S.x, y1: -S.y, x2: kx, y2: -ky})) S.arm.setAttribute(k, x);
+  S.knob.setAttribute('cx', kx); S.knob.setAttribute('cy', -ky); S.grip.setAttribute('cx', kx); S.grip.setAttribute('cy', -ky);
+  for (const p of S.pin) { const hit = covers(g.H, p.x-S.x, p.y-S.y); if (hit) { t += p.w; n++; } p.e.setAttribute('fill', hit ? 'var(--hit)' : '#fff'); p.e.setAttribute('r', hit ? p.r*1.35 : p.r); }
+  t /= d.need; S.low = Math.min(S.low, t);
+  const name = ONE[d.piece] || d.piece;
+  const say = plain(d) ? `This ${name} covers ${WORD[n]} of the ${WORD[d.points.length]} pins.` : `This ${name} covers weight ${num(t)}.`;
+  if ($('#said').textContent !== say) $('#said').textContent = say;
+  $('#low').textContent = plain(d) ? '' : `Your lowest so far: ${num(S.low)}. The proof says never below 1.`;
+  $('#have').style.width = 100*Math.min(1, t/d.n)+'%';
+}
+function place(x, y) { const p = nearest(S.g.R, x, y); if (p) [S.x, S.y] = p; }
+let queued = false;
+function angle(deg) {
+  const m = PERIOD[S.d.piece]; deg = ((deg%m)+m)%m; $('#turn').value = deg; S.a = deg*Math.PI/180; S.g = setup(S.d, S.a); place(S.x, S.y); show();
+  if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; map(); }); }
+}
+const degrees = () => S.a*180/Math.PI;
+function start(k) {
+  const d = PACK.rows[k], svg = $('#toy'), b = frame(svg, d, .14), most = Math.max(...d.points.map(p => p[2])), name = ONE[d.piece] || d.piece; run++;
+  const size = Math.max(b[2]-b[0], (b[3]-b[1])*1.5)/7; // strokes keep the same look in small and large containers
+  S = {k, d, b, a: .2, x: b[0]+(b[2]-b[0])*.3, y: b[1]+(b[3]-b[1])*.35, low: Infinity, reach: Math.max(...PACK.piece[d.piece].map(p => Math.hypot(...p)))+.32*size};
+  S.g = setup(d, S.a); S.peak = 0; for (let i = 0; i < 400; i++) { const p = nearest(S.g.R, b[0]+Math.random()*(b[2]-b[0]), b[1]+Math.random()*(b[3]-b[1])); S.peak = Math.max(S.peak, weigh(d, S.g, ...p)); }
+  el('polygon', {points: pts(d.outline), fill: 'var(--tray)'}, svg);
+  S.img = el('image', {x: b[0], y: -b[3], width: b[2]-b[0], height: b[3]-b[1], preserveAspectRatio: 'none', visibility: 'hidden'}, svg);
+  S.pack = el('g', {class: 'pack'}, svg); for (const q of d.pieces) el('polygon', {points: pts(q), fill: 'none', stroke: 'var(--ink)', 'stroke-width': .05*size, 'stroke-dasharray': `${.16*size} ${.1*size}`, 'stroke-linejoin': 'round'}, S.pack);
+  el('polygon', {points: pts(d.outline), fill: 'none', stroke: 'var(--edge)', 'stroke-width': .07*size, 'stroke-linejoin': 'round'}, svg);
+  S.piece = el('g', {id: 'piece', tabindex: 0, role: 'application', 'aria-label': `${name}. Arrow keys move it, Q and E turn it. Hold Shift for small steps.`}, svg);
+  S.body = el('polygon', {fill: INK[d.piece], 'fill-opacity': .72, stroke: INK[d.piece], 'stroke-width': .03*size, 'stroke-linejoin': 'round'}, S.piece);
+  S.pin = d.points.map(([x, y, w]) => { const r = size*(.055+.075*Math.sqrt(w/most)); return {x, y, w, r, e: el('circle', {cx: x, cy: -y, r, stroke: '#131b2b', 'stroke-width': .045*size, 'pointer-events': 'none'}, svg)}; });
+  S.dot = el('circle', {class: 'centre', r: .05*size, fill: '#131b2b', 'pointer-events': 'none'}, svg);
+  const h = el('g', {id: 'handle', 'aria-hidden': 'true'}, svg);
+  S.arm = el('line', {stroke: 'var(--ink)', 'stroke-width': .035*size, 'stroke-dasharray': `${.08*size} ${.06*size}`, 'pointer-events': 'none'}, h);
+  S.knob = el('circle', {r: .13*size, fill: 'var(--page)', stroke: 'var(--ink)', 'stroke-width': .05*size}, h); S.grip = el('circle', {r: .34*size, fill: 'transparent'}, h);
+  drag(S.piece, p => { const o = [S.x-p[0], S.y-p[1]]; return q => { place(q[0]+o[0], q[1]+o[1]); show(); }; });
+  drag(h, p => { const o = degrees()-Math.atan2(p[1]-S.y, p[0]-S.x)*180/Math.PI; return q => angle(o+Math.atan2(q[1]-S.y, q[0]-S.x)*180/Math.PI); });
+  S.piece.onkeydown = keys;
+  $('#turn').max = PERIOD[d.piece]; $('#problem').value = k; $('#found').textContent = '';
+  const T = d.points.reduce((s, p) => s+p[2], 0)/d.need; $('#total').style.width = 100*T/d.n+'%';
+  $('#sum').textContent = `All ${d.points.length} pins together: ${num(Math.floor(T*1000)/1000)}. ${WORD[d.n][0].toUpperCase()+WORD[d.n].slice(1)} ${MANY[d.piece]} would need ${d.n}.`;
+  $('#rule').textContent = plain(d) ? `Every pin weighs ${num(d.points[0][2]/d.need)}, so one is enough.` : 'A larger pin weighs more. Every piece needs weight at least 1.';
+  $('#why').textContent = plain(d) ? `Take the picture above. The container has ${WORD[d.points.length]} pins, and a ${name} of side 1 always covers at least one of them, wherever it goes and however it is turned. We want to fit ${WORD[d.n]} ${MANY[d.piece]}.`
+    : `Take the picture above. Wherever the ${name} goes and however it is turned, the pins it covers weigh at least 1 together. All pins weigh less than ${WORD[d.n]}, and we want to fit ${WORD[d.n]} ${MANY[d.piece]}.`;
+  angle(degrees());
+}
+function drag(node, begin) {
+  let move = null; const end = () => { move = null; };
+  node.onpointerdown = e => { e.preventDefault(); run++; node.setPointerCapture(e.pointerId); S.piece.focus({preventScroll: true}); move = begin(at(e)); };
+  node.onpointermove = e => { if (move) move(at(e)); }; node.onpointerup = node.onpointercancel = end;
+}
+function keys(e) {
+  const f = e.shiftKey ? .1 : 1, m = {ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, .05], ArrowDown: [0, -.05]}[e.key], r = {q: 2, e: -2}[e.key.toLowerCase()];
+  if (e.ctrlKey || e.metaKey || e.altKey || !(m || r)) return; e.preventDefault(); run++;
+  if (m) { place(S.x+f*m[0], S.y+f*m[1]); show(); } else angle(degrees()+f*r);
+}
+function at(e) { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('#toy').getScreenCTM().inverse()); return [p.x, -p.y]; }
+function hunt() { // try many places and angles, then carry the piece to the lightest one
+  const {d, b} = S, m = PERIOD[d.piece], me = ++run; let best = null, tries = 0; const end = performance.now()+350;
+  while (performance.now() < end || tries < 2000) {
+    const deg = Math.random()*m, g = setup(d, deg*Math.PI/180);
+    for (let i = 0; i < 60; i++) { const p = nearest(g.R, b[0]+Math.random()*(b[2]-b[0]), b[1]+Math.random()*(b[3]-b[1])), w = weigh(d, g, ...p); tries++; if (!best || w < best.w-1e-9) best = {w, deg, p}; }
+  }
+  const from = [S.x, S.y, degrees()], turn = ((best.deg-from[2]+m*1.5)%m)-m/2, t0 = performance.now(), T = still.matches ? 1 : 700;
+  const done = () => { $('#found').textContent = `${tries.toLocaleString('en')} random places tried. The lightest one weighs ${num(best.w)}${best.w < 1-1e-9 ? '.' : ', still not below 1.'}`; };
+  requestAnimationFrame(function step(now) {
+    if (me !== run) return; const u = Math.min(1, Math.max(0, (now-t0)/T)), s = u*u*(3-2*u);
+    S.x = from[0]+s*(best.p[0]-from[0]); S.y = from[1]+s*(best.p[1]-from[1]); angle(from[2]+s*turn);
+    if (u < 1) requestAnimationFrame(step); else { [S.x, S.y] = best.p; angle(best.deg); done(); }
+  });
+}
+
+// ---------- wiring ----------
+document.querySelectorAll('figure[data-row]').forEach(f => {
+  const k = f.dataset.row, d = PACK.rows[k]; draw(f.querySelector('svg'), d);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'try'; b.textContent = 'Move a piece in this one'; b.setAttribute('aria-label', `Move a piece in this one: ${f.querySelector('strong').textContent}, s = ${d.s.toFixed(3)}`);
+  b.onclick = () => { history.replaceState(null, '', '#'+k); start(k); $('#tool').scrollIntoView({behavior: still.matches ? 'auto' : 'smooth', block: 'start'}); S.piece.focus({preventScroll: true}); };
+  f.querySelector('figcaption').append(b);
+});
+const IN = {dom: 'In a 2:1 rectangle', ell: 'In an L made of three squares'};
+for (const f of document.querySelectorAll('figure[data-row]')) {
+  const k = f.dataset.row, d = PACK.rows[k], t = IN[d.box] || 'In other containers'; let g = [...$('#problem').children].find(x => x.label === t);
+  if (!g) { g = document.createElement('optgroup'); g.label = t; $('#problem').append(g); }
+  g.append(new Option(`${d.n} ${MANY[d.piece]}${' in '+{dom: 'a 2:1 rectangle', ell: 'an L', tan: 'a right triangle', tri: 'an equilateral triangle', squ: 'a square', oct: 'an octagon'}[d.box]}`, k));
+}
+$('#pins').onchange = e => document.body.classList.toggle('pins-off', !e.target.checked);
+$('#problem').onchange = e => { history.replaceState(null, '', '#'+e.target.value); start(e.target.value); };
+$('#turn').oninput = e => { run++; angle(Math.min(+e.target.value, PERIOD[S.d.piece]-1e-6)); };
+$('#map').onchange = map; $('#best').onchange = e => $('#toy').classList.toggle('with-pack', e.target.checked); $('#hunt').onclick = hunt;
+const asked = () => { const k = location.hash.slice(1); return Object.hasOwn(PACK.rows, k) ? k : null; };
+addEventListener('hashchange', () => { if (asked()) start(asked()); });
+start(asked() || 'hexindom6');
