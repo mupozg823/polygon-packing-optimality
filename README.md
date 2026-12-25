@@ -1,6 +1,6 @@
 # Nineteen containers that cannot get any smaller
 
-[Public build: the first complete run is in progress](https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml)
+[Public build: all nineteen theorems passed, each with two independent kernels](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51780647827)
 
 How small can a container be and still hold *n* equal polygons, turned as you like and without overlap? This repository answers nineteen such
 questions exactly. Each answer is a theorem in Lean 4: the packing fits at size *s*, and at no smaller size does any packing fit.
@@ -108,22 +108,27 @@ tools/second_kernel.sh octindom4    # one theorem again, with a separate kernel
 python3 tools/check_numbers.py      # elementary numerical test (needs numpy)
 ```
 
+The proofs differ a lot in size. On GitHub's machines fourteen of them take Lean less than two minutes each, once Mathlib is there. The largest, `octinoct3`, has
+305 files and takes about three hours in each kernel. [`data/costs.csv`](data/costs.csv) lists files, size and time for every theorem. Compiling the
+certificates needs up to 7 GB of memory for one process.
+
 ## What you have to trust
 
 - **The statements.** [`Optima.lean`](Optima.lean) is the one file to read. It spells out every definition and all nineteen claims.
 - **A proof checker.** Lean's kernel, and the axioms `propext`, `Classical.choice` and `Quot.sound`. The build fails if a proof uses any other axiom.
-  There is no `sorry` and no `native_decide`. The public build is set up to give every theorem, with the definitions, to `nanoda` as well, a checker written in Rust that shares no code with
-  Lean's kernel.
+  There is no `sorry` and no `native_decide`. The public build also gives every theorem, with the definitions, to `nanoda`, a checker written in Rust that shares no code
+  with Lean's kernel.
 
 You need not trust the certificates or the programs that found them.
 
 ## State of the work
 
 <!-- state -->
-| Check | State on 25 December 2026 |
+| Check | State on 26 December 2026 |
 |---|---|
-| Lean build | All nineteen pass on the machine where they were written. Seventeen also passed on a second machine; `octinoct3` and `linsqu3` had not been built there yet. |
-| Public build and second kernel | No complete run on GitHub yet. The runs of 25 December stopped at build settings: a package name, an unlisted folder, and then a 6 GB memory limit that twelve files exceed on Linux. No proof was rejected. A run with a higher limit is in progress. The link at the top shows the current state. |
+| Lean build | All nineteen pass on the machine where they were written and on GitHub's machines. |
+| Second kernel | `nanoda` accepts all nineteen in the same [public run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51780647827). |
+| General theorems | All five pass Lean and `nanoda` on the machine where they were written. They were added after that public run. The next one includes them. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all nineteen. This is evidence about the statements, not a proof. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
