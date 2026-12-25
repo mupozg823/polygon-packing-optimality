@@ -87,9 +87,9 @@ python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
 ## 어디까지 확인했나
 
 - Lean은 정리 열아홉 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. 증명을 만든 기기와 GitHub의 기기에서 모두 통과했다.
-- Rust로 따로 만든 검사기 `nanoda`도 열아홉 개를 모두 받아들였다. 두 검사가 모두 통과한 [공개 실행](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51780647827)을 볼 수 있다. 정리마다 걸린 시간과 파일 크기는 [`data/costs.csv`](data/costs.csv)에 있다.
+- Rust로 따로 만든 검사기 `nanoda`도 열아홉 개를 모두 받아들였다. 두 검사가 모두 통과한 [공개 실행](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51808180297)을 볼 수 있다. 정리마다 걸린 시간과 파일 크기는 [`data/costs.csv`](data/costs.csv)에 있다.
 - 높이 *H*가 11/3 이상 (5 + 3√2)/2 이하인 직사각형에서는 정팔각형이 몇 개든 가장 작은 너비가 (*n* − 1)(3 + 2√2 − *H*) + 1 + √2임을 정리 하나로 증명했다. 인증서를 쓰지 않으며, 표의 2:1 직사각형 속 4·5·6개가 여기서도 나온다.
-- [`THEORY.md`](THEORY.md)의 일반 정리 아홉 개는 만든 기기에서 두 검사를 통과했다. 그 공개 실행 뒤에 더했고, 다음 실행부터 함께 검사한다.
+- [`THEORY.md`](THEORY.md)의 일반 정리 가운데 다섯 개도 같은 공개 실행에서 두 검사를 통과했다. 점 한 줄과 팔각형에 관한 네 개는 그 뒤에 더했다. 만든 기기에서는 두 검사를 통과했고, 다음 공개 실행부터 함께 검사한다.
 - 외부 수학자의 심사는 아직 받지 않았다.
 - 조사일인 2026년 12월 26일 기준으로 이 열아홉 값의 앞선 증명을 찾지 못했다. Packing Center, GitHub, arXiv, Zenodo, Crossref, zbMATH 일부, Stack Exchange, MinMax Arena를 찾아보았다. MathSciNet, 종이책, 퍼즐 잡지, Lean Zulip은 보지 못했다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.
 - 피할 수 없는 점을 쓰는 방법은 정사각형 문제에서 오래 쓰인 것으로, 여기서 만든 것이 아니다. Friedman의 개관 논문 *Packing Unit Squares in Squares*(DS7)와 그 참고 문헌(Stromquist 2003, Nagamochi 2005 등)에 있다.

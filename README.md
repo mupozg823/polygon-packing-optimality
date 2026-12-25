@@ -1,6 +1,6 @@
 # Nineteen containers that cannot get any smaller
 
-[Public build: all nineteen theorems passed, each with two independent kernels](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51780647827)
+[Public build: all nineteen values and five general theorems passed, each with two independent kernels](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51808180297)
 
 How small can a container be and still hold *n* equal polygons, turned as you like and without overlap? This repository answers nineteen such
 questions exactly. Each answer is a theorem in Lean 4: the packing fits at size *s*, and at no smaller size does any packing fit.
@@ -130,8 +130,8 @@ You need not trust the certificates or the programs that found them.
 | Check | State on 26 December 2026 |
 |---|---|
 | Lean build | All nineteen pass on the machine where they were written and on GitHub's machines. |
-| Second kernel | `nanoda` accepts all nineteen in the same [public run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51780647827). |
-| General theorems | All nine statements in `Theory.lean` pass Lean and `nanoda` on the machine where they were written. They were added after that public run. The next one includes them. |
+| Second kernel | `nanoda` accepts all nineteen in the same [public run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51808180297). |
+| General theorems | The same run accepts the first five in `THEORY.md` with both kernels. The four about rows of points and octagons came later. They pass both on the machine where they were written, and the next public run includes them. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all nineteen. This is evidence about the statements, not a proof. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
