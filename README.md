@@ -14,31 +14,49 @@ questions exactly. Each answer is a theorem in Lean 4: the packing fits at size 
 
 ## Results
 
-Every polygon has side 1, a domino is 1 × 2, and an L-tromino is three unit squares. For the 2:1 rectangle *s* is the short side, for the L the side
-of one of its three squares, for the right triangle one of the two equal sides, and for the others the side.
+Octagons, hexagons and pentagons are regular with side 1, a domino is 1 × 2, and an L-tromino is three unit squares. The white points in the pictures
+are the ones the proofs use.
 
 <!-- table -->
-| Pieces | Container | Smallest size s, exactly | | Packing found by | Proof |
+### In a 2:1 rectangle
+
+*s* is the short side.
+
+| Pieces | Smallest *s*, exactly | ≈ | Packing found by | Proof |
+|---|---|---|---|---|
+| [3 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2}$ | 3.513670 | Aapo Lipponen, July 2026 | [`octindom3`](Pack2/D_octindom3.lean) |
+| [4 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{10+7\sqrt2}{5}$ | 3.979899 | Aapo Lipponen, July 2026 | [`octindom4`](Pack2/D_octindom4.lean) |
+| [5 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{13+9\sqrt2}{6}$ | 4.287987 | Jonathan Viquerat, May 2026 | [`octindom5`](Pack2/D_octindom5.lean) |
+| [6 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{16+11\sqrt2}{7}$ | 4.508050 | Jonathan Viquerat, May 2026 | [`octindom6`](Pack2/D_octindom6.lean) |
+| [3 hexagons](https://erich-friedman.github.io/packing/hexindom/) | $6-2\sqrt3$ | 2.535898 | Jonathan Viquerat, April 2026 | [`hexindom3`](Pack2/D_hexindom3.lean) |
+| [4 hexagons](https://erich-friedman.github.io/packing/hexindom/) | $22-11\sqrt3$ | 2.947441 | Jonathan Viquerat, April 2026 | [`hexindom4`](Pack2/D_hexindom4.lean) |
+| [6 hexagons](https://erich-friedman.github.io/packing/hexindom/) | $\dfrac{315-42\sqrt3}{71}$ | 3.412026 | Jonathan Viquerat, April 2026 | [`hexindom6`](Pack2/D_hexindom6.lean) |
+| [4 pentagons](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(723+363\sqrt5)\sqrt{10-2\sqrt5}-1220-236\sqrt5}{796}$ | 2.337396 | Jonathan Viquerat, May 2026 | [`penindom4`](Pack2/D_penindom4.lean) |
+| [5 pentagons](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(54+32\sqrt5)\sqrt{10-2\sqrt5}-105-\sqrt5}{76}$ | 2.473151 | Jonathan Viquerat, May 2026 | [`penindom5`](Pack2/D_penindom5.lean) |
+
+### In an L made of three squares
+
+*s* is the side of one square.
+
+| Pieces | Smallest *s*, exactly | ≈ | Packing found by | Proof |
+|---|---|---|---|---|
+| [4 octagons](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{6+5\sqrt2}{4}$ | 3.267767 | Jonathan Viquerat, June 2026 | [`octinl4`](PackAudit/C_octinl4.lean) |
+| [5 octagons](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{5+4\sqrt2}{3}$ | 3.552285 | Jonathan Viquerat, June 2026 | [`octinl5`](PackAudit/C_octinl5.lean) |
+| [6 octagons](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{4\sqrt2}{3}$ | 3.885618 | Jonathan Viquerat, June 2026 | [`octinl6`](PackAudit/C_octinl6.lean) |
+| [7 octagons](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{3\sqrt2}{2}$ | 4.121320 | Jonathan Viquerat, June 2026 | [`octinl7`](PackAudit/C_octinl7.lean) |
+| [5 hexagons](https://erich-friedman.github.io/packing/hexinL/) | $\dfrac{3\sqrt3}{2}$ | 2.598076 | Jonathan Viquerat, June 2026 | [`hexinl5`](PackAudit/C_hexinl5.lean) |
+
+### In triangles, a square and an octagon
+
+*s* is the side; for the right triangle, one of the two equal sides.
+
+| Pieces | Container | Smallest *s*, exactly | ≈ | Packing found by | Proof |
 |---|---|---|---|---|---|
-| [3 regular octagons](https://erich-friedman.github.io/packing/octindom/) | 2:1 rectangle | $\frac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2}$ | 3.513670 | Aapo Lipponen, July 2026 | [`octindom3`](Pack2/D_octindom3.lean) |
-| [4 regular octagons](https://erich-friedman.github.io/packing/octindom/) | 2:1 rectangle | $\frac{10+7\sqrt2}{5}$ | 3.979899 | Aapo Lipponen, July 2026 | [`octindom4`](Pack2/D_octindom4.lean) |
-| [5 regular octagons](https://erich-friedman.github.io/packing/octindom/) | 2:1 rectangle | $\frac{13+9\sqrt2}{6}$ | 4.287987 | Jonathan Viquerat, May 2026 | [`octindom5`](Pack2/D_octindom5.lean) |
-| [6 regular octagons](https://erich-friedman.github.io/packing/octindom/) | 2:1 rectangle | $\frac{16+11\sqrt2}{7}$ | 4.508050 | Jonathan Viquerat, May 2026 | [`octindom6`](Pack2/D_octindom6.lean) |
-| [3 regular hexagons](https://erich-friedman.github.io/packing/hexindom/) | 2:1 rectangle | $6-2\sqrt3$ | 2.535898 | Jonathan Viquerat, April 2026 | [`hexindom3`](Pack2/D_hexindom3.lean) |
-| [4 regular hexagons](https://erich-friedman.github.io/packing/hexindom/) | 2:1 rectangle | $22-11\sqrt3$ | 2.947441 | Jonathan Viquerat, April 2026 | [`hexindom4`](Pack2/D_hexindom4.lean) |
-| [6 regular hexagons](https://erich-friedman.github.io/packing/hexindom/) | 2:1 rectangle | $\frac{315-42\sqrt3}{71}$ | 3.412026 | Jonathan Viquerat, April 2026 | [`hexindom6`](Pack2/D_hexindom6.lean) |
-| [4 regular pentagons](https://erich-friedman.github.io/packing/penindom/) | 2:1 rectangle | $\frac{(723+363\sqrt5)\sqrt{10-2\sqrt5}-1220-236\sqrt5}{796}$ | 2.337396 | Jonathan Viquerat, May 2026 | [`penindom4`](Pack2/D_penindom4.lean) |
-| [5 regular pentagons](https://erich-friedman.github.io/packing/penindom/) | 2:1 rectangle | $\frac{(54+32\sqrt5)\sqrt{10-2\sqrt5}-105-\sqrt5}{76}$ | 2.473151 | Jonathan Viquerat, May 2026 | [`penindom5`](Pack2/D_penindom5.lean) |
-| [4 regular octagons](https://erich-friedman.github.io/packing/octinL/) | L of three squares | $\frac{6+5\sqrt2}{4}$ | 3.267767 | Jonathan Viquerat, June 2026 | [`octinl4`](PackAudit/C_octinl4.lean) |
-| [5 regular octagons](https://erich-friedman.github.io/packing/octinL/) | L of three squares | $\frac{5+4\sqrt2}{3}$ | 3.552285 | Jonathan Viquerat, June 2026 | [`octinl5`](PackAudit/C_octinl5.lean) |
-| [6 regular octagons](https://erich-friedman.github.io/packing/octinL/) | L of three squares | $2+\frac{4\sqrt2}{3}$ | 3.885618 | Jonathan Viquerat, June 2026 | [`octinl6`](PackAudit/C_octinl6.lean) |
-| [7 regular octagons](https://erich-friedman.github.io/packing/octinL/) | L of three squares | $2+\frac{3\sqrt2}{2}$ | 4.121320 | Jonathan Viquerat, June 2026 | [`octinl7`](PackAudit/C_octinl7.lean) |
-| [5 regular hexagons](https://erich-friedman.github.io/packing/hexinL/) | L of three squares | $\frac{3\sqrt3}{2}$ | 2.598076 | Jonathan Viquerat, June 2026 | [`hexinl5`](PackAudit/C_hexinl5.lean) |
-| [5 regular octagons](https://erich-friedman.github.io/packing/octintan/) | right isosceles triangle | $\frac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Pack2/D_octintan5.lean) |
-| [4 dominoes](https://erich-friedman.github.io/packing/domintan/) | right isosceles triangle | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026 | [`domintan4`](PackAudit/C_domintan4.lean) |
-| [5 dominoes](https://erich-friedman.github.io/packing/domintri/) | equilateral triangle | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026 | [`domintri5`](Pack2/D_domintri5.lean) |
-| [3 L-trominoes](https://erich-friedman.github.io/packing/linsqu/) | square | $\frac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
-| [3 regular octagons](https://erich-friedman.github.io/packing/octinoct/) | regular octagon | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
+| [5 octagons](https://erich-friedman.github.io/packing/octintan/) | right isosceles triangle | $\dfrac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Pack2/D_octintan5.lean) |
+| [4 dominoes](https://erich-friedman.github.io/packing/domintan/) | right isosceles triangle | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026 | [`domintan4`](PackAudit/C_domintan4.lean) |
+| [5 dominoes](https://erich-friedman.github.io/packing/domintri/) | equilateral triangle | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026 | [`domintri5`](Pack2/D_domintri5.lean) |
+| [3 L-trominoes](https://erich-friedman.github.io/packing/linsqu/) | square | $\dfrac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
+| [3 octagons](https://erich-friedman.github.io/packing/octinoct/) | regular octagon | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
 <!-- /table -->
 
 The packings were found by the people named and are listed at [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/). What this
@@ -82,7 +100,7 @@ python3 tools/check_numbers.py      # elementary numerical test (needs numpy)
 
 - **The statements.** [`Optima.lean`](Optima.lean) is the one file to read. It spells out every definition and all nineteen claims.
 - **A proof checker.** Lean's kernel, and the axioms `propext`, `Classical.choice` and `Quot.sound`. The build fails if a proof uses any other axiom.
-  There is no `sorry` and no `native_decide`. The public build also gives every theorem, with the definitions, to `nanoda`, a checker written in Rust that shares no code with
+  There is no `sorry` and no `native_decide`. The public build is set up to give every theorem, with the definitions, to `nanoda` as well, a checker written in Rust that shares no code with
   Lean's kernel.
 
 You need not trust the certificates or the programs that found them.
@@ -93,7 +111,7 @@ You need not trust the certificates or the programs that found them.
 | Check | State on 25 December 2026 |
 |---|---|
 | Lean build | All nineteen pass on the machine where they were written. Seventeen also passed on a second machine; `octinoct3` and `linsqu3` had not been built there yet. |
-| Public build and second kernel | Runs on GitHub for every change. See the badge above. |
+| Public build and second kernel | The first full run on GitHub started on 25 December and has not finished. Earlier runs stopped at the build settings, before any proof was checked. The badge above shows the current state. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all nineteen. This is evidence about the statements, not a proof. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->

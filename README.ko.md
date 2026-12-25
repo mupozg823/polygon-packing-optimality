@@ -12,31 +12,48 @@
 
 ## 결과
 
-다각형의 한 변은 1, 도미노는 1 × 2, L 트로미노는 단위 정사각형 셋이다. *s*는 2:1 직사각형에서는 짧은 변, L에서는 정사각형 하나의 변, 직각이등변삼각형에서는 직각을 낀 변,
-나머지에서는 한 변이다.
+정다각형의 한 변은 1, 도미노는 1 × 2, L 트로미노는 단위 정사각형 셋이다. 그림의 흰 점이 증명에 쓰는 점이다.
 
 <!-- table -->
-| 조각 | 그릇 | 가장 작은 크기 s(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
+### 2:1 직사각형
+
+*s*는 짧은 변이다.
+
+| 조각 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
+|---|---|---|---|---|
+| [정팔각형 3개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2}$ | 3.513670 | Aapo Lipponen, July 2026 | [`octindom3`](Pack2/D_octindom3.lean) |
+| [정팔각형 4개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{10+7\sqrt2}{5}$ | 3.979899 | Aapo Lipponen, July 2026 | [`octindom4`](Pack2/D_octindom4.lean) |
+| [정팔각형 5개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{13+9\sqrt2}{6}$ | 4.287987 | Jonathan Viquerat, May 2026 | [`octindom5`](Pack2/D_octindom5.lean) |
+| [정팔각형 6개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{16+11\sqrt2}{7}$ | 4.508050 | Jonathan Viquerat, May 2026 | [`octindom6`](Pack2/D_octindom6.lean) |
+| [정육각형 3개](https://erich-friedman.github.io/packing/hexindom/) | $6-2\sqrt3$ | 2.535898 | Jonathan Viquerat, April 2026 | [`hexindom3`](Pack2/D_hexindom3.lean) |
+| [정육각형 4개](https://erich-friedman.github.io/packing/hexindom/) | $22-11\sqrt3$ | 2.947441 | Jonathan Viquerat, April 2026 | [`hexindom4`](Pack2/D_hexindom4.lean) |
+| [정육각형 6개](https://erich-friedman.github.io/packing/hexindom/) | $\dfrac{315-42\sqrt3}{71}$ | 3.412026 | Jonathan Viquerat, April 2026 | [`hexindom6`](Pack2/D_hexindom6.lean) |
+| [정오각형 4개](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(723+363\sqrt5)\sqrt{10-2\sqrt5}-1220-236\sqrt5}{796}$ | 2.337396 | Jonathan Viquerat, May 2026 | [`penindom4`](Pack2/D_penindom4.lean) |
+| [정오각형 5개](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(54+32\sqrt5)\sqrt{10-2\sqrt5}-105-\sqrt5}{76}$ | 2.473151 | Jonathan Viquerat, May 2026 | [`penindom5`](Pack2/D_penindom5.lean) |
+
+### 정사각형 셋으로 된 L
+
+*s*는 정사각형 하나의 변이다.
+
+| 조각 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
+|---|---|---|---|---|
+| [정팔각형 4개](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{6+5\sqrt2}{4}$ | 3.267767 | Jonathan Viquerat, June 2026 | [`octinl4`](PackAudit/C_octinl4.lean) |
+| [정팔각형 5개](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{5+4\sqrt2}{3}$ | 3.552285 | Jonathan Viquerat, June 2026 | [`octinl5`](PackAudit/C_octinl5.lean) |
+| [정팔각형 6개](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{4\sqrt2}{3}$ | 3.885618 | Jonathan Viquerat, June 2026 | [`octinl6`](PackAudit/C_octinl6.lean) |
+| [정팔각형 7개](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{3\sqrt2}{2}$ | 4.121320 | Jonathan Viquerat, June 2026 | [`octinl7`](PackAudit/C_octinl7.lean) |
+| [정육각형 5개](https://erich-friedman.github.io/packing/hexinL/) | $\dfrac{3\sqrt3}{2}$ | 2.598076 | Jonathan Viquerat, June 2026 | [`hexinl5`](PackAudit/C_hexinl5.lean) |
+
+### 삼각형, 정사각형, 정팔각형
+
+*s*는 변의 길이다. 직각이등변삼각형에서는 길이가 같은 두 변 가운데 하나다.
+
+| 조각 | 그릇 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
 |---|---|---|---|---|---|
-| [정팔각형 3개](https://erich-friedman.github.io/packing/octindom/) | 2:1 직사각형 | $\frac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2}$ | 3.513670 | Aapo Lipponen, July 2026 | [`octindom3`](Pack2/D_octindom3.lean) |
-| [정팔각형 4개](https://erich-friedman.github.io/packing/octindom/) | 2:1 직사각형 | $\frac{10+7\sqrt2}{5}$ | 3.979899 | Aapo Lipponen, July 2026 | [`octindom4`](Pack2/D_octindom4.lean) |
-| [정팔각형 5개](https://erich-friedman.github.io/packing/octindom/) | 2:1 직사각형 | $\frac{13+9\sqrt2}{6}$ | 4.287987 | Jonathan Viquerat, May 2026 | [`octindom5`](Pack2/D_octindom5.lean) |
-| [정팔각형 6개](https://erich-friedman.github.io/packing/octindom/) | 2:1 직사각형 | $\frac{16+11\sqrt2}{7}$ | 4.508050 | Jonathan Viquerat, May 2026 | [`octindom6`](Pack2/D_octindom6.lean) |
-| [정육각형 3개](https://erich-friedman.github.io/packing/hexindom/) | 2:1 직사각형 | $6-2\sqrt3$ | 2.535898 | Jonathan Viquerat, April 2026 | [`hexindom3`](Pack2/D_hexindom3.lean) |
-| [정육각형 4개](https://erich-friedman.github.io/packing/hexindom/) | 2:1 직사각형 | $22-11\sqrt3$ | 2.947441 | Jonathan Viquerat, April 2026 | [`hexindom4`](Pack2/D_hexindom4.lean) |
-| [정육각형 6개](https://erich-friedman.github.io/packing/hexindom/) | 2:1 직사각형 | $\frac{315-42\sqrt3}{71}$ | 3.412026 | Jonathan Viquerat, April 2026 | [`hexindom6`](Pack2/D_hexindom6.lean) |
-| [정오각형 4개](https://erich-friedman.github.io/packing/penindom/) | 2:1 직사각형 | $\frac{(723+363\sqrt5)\sqrt{10-2\sqrt5}-1220-236\sqrt5}{796}$ | 2.337396 | Jonathan Viquerat, May 2026 | [`penindom4`](Pack2/D_penindom4.lean) |
-| [정오각형 5개](https://erich-friedman.github.io/packing/penindom/) | 2:1 직사각형 | $\frac{(54+32\sqrt5)\sqrt{10-2\sqrt5}-105-\sqrt5}{76}$ | 2.473151 | Jonathan Viquerat, May 2026 | [`penindom5`](Pack2/D_penindom5.lean) |
-| [정팔각형 4개](https://erich-friedman.github.io/packing/octinL/) | 정사각형 셋으로 된 L | $\frac{6+5\sqrt2}{4}$ | 3.267767 | Jonathan Viquerat, June 2026 | [`octinl4`](PackAudit/C_octinl4.lean) |
-| [정팔각형 5개](https://erich-friedman.github.io/packing/octinL/) | 정사각형 셋으로 된 L | $\frac{5+4\sqrt2}{3}$ | 3.552285 | Jonathan Viquerat, June 2026 | [`octinl5`](PackAudit/C_octinl5.lean) |
-| [정팔각형 6개](https://erich-friedman.github.io/packing/octinL/) | 정사각형 셋으로 된 L | $2+\frac{4\sqrt2}{3}$ | 3.885618 | Jonathan Viquerat, June 2026 | [`octinl6`](PackAudit/C_octinl6.lean) |
-| [정팔각형 7개](https://erich-friedman.github.io/packing/octinL/) | 정사각형 셋으로 된 L | $2+\frac{3\sqrt2}{2}$ | 4.121320 | Jonathan Viquerat, June 2026 | [`octinl7`](PackAudit/C_octinl7.lean) |
-| [정육각형 5개](https://erich-friedman.github.io/packing/hexinL/) | 정사각형 셋으로 된 L | $\frac{3\sqrt3}{2}$ | 2.598076 | Jonathan Viquerat, June 2026 | [`hexinl5`](PackAudit/C_hexinl5.lean) |
-| [정팔각형 5개](https://erich-friedman.github.io/packing/octintan/) | 직각이등변삼각형 | $\frac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Pack2/D_octintan5.lean) |
-| [도미노 4개](https://erich-friedman.github.io/packing/domintan/) | 직각이등변삼각형 | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026 | [`domintan4`](PackAudit/C_domintan4.lean) |
-| [도미노 5개](https://erich-friedman.github.io/packing/domintri/) | 정삼각형 | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026 | [`domintri5`](Pack2/D_domintri5.lean) |
-| [L 트로미노 3개](https://erich-friedman.github.io/packing/linsqu/) | 정사각형 | $\frac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
-| [정팔각형 3개](https://erich-friedman.github.io/packing/octinoct/) | 정팔각형 | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
+| [정팔각형 5개](https://erich-friedman.github.io/packing/octintan/) | 직각이등변삼각형 | $\dfrac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Pack2/D_octintan5.lean) |
+| [도미노 4개](https://erich-friedman.github.io/packing/domintan/) | 직각이등변삼각형 | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026 | [`domintan4`](PackAudit/C_domintan4.lean) |
+| [도미노 5개](https://erich-friedman.github.io/packing/domintri/) | 정삼각형 | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026 | [`domintri5`](Pack2/D_domintri5.lean) |
+| [L 트로미노 3개](https://erich-friedman.github.io/packing/linsqu/) | 정사각형 | $\dfrac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
+| [정팔각형 3개](https://erich-friedman.github.io/packing/octinoct/) | 정팔각형 | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
 <!-- /table -->
 
 배치는 표에 적힌 사람들이 찾았고 [Erich Friedman의 Packing Center](https://erich-friedman.github.io/packing/)에 실려 있다. 이 저장소가 더한 것은 그보다 작게는 안 된다는 증명이다.
@@ -70,7 +87,7 @@ python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
 ## 어디까지 확인했나
 
 - Lean은 정리 열아홉 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. 열일곱 개는 다른 기기에서도 통과했고, `octinoct3`와 `linsqu3`는 12월 25일까지 그 기기에서 돌리지 않았다.
-- GitHub의 공개 빌드가 정리마다 Rust로 따로 만든 검사기 `nanoda`로 다시 확인한다. 지금 상태는 [빌드 기록](https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml)에 있다.
+- GitHub의 공개 빌드는 정리마다 Rust로 따로 만든 검사기 `nanoda`로 다시 확인하도록 돼 있다. 첫 전체 실행은 12월 25일에 시작했고 아직 끝나지 않았다. 앞선 실행은 증명을 검사하기 전에 빌드 설정에서 멈췄다. 지금 상태는 [빌드 기록](https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml)에 있다.
 - 외부 수학자의 심사는 아직 받지 않았다.
 - 2026년 12월 25일까지 찾아본 범위에서는 이 열아홉 값의 최소성을 증명한 공개 자료를 찾지 못했다. 찾아본 범위를 말할 뿐이다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.
 - 피할 수 없는 점을 쓰는 방법은 정사각형 문제에서 오래 쓰인 것으로, 여기서 만든 것이 아니다. Friedman의 개관 논문 *Packing Unit Squares in Squares*(DS7)와 그 참고 문헌(Stromquist 2003, Nagamochi 2005 등)에 있다.
