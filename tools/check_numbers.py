@@ -1,9 +1,10 @@
 """Elementary floating-point check, written without using the Lean checker's logic.
 
-1. The pieces have side 1, lie in the container of size s, and do not overlap.
+1. The placed pieces have the stated side lengths, lie in the container of size s, and do not overlap.
 2. Random placements of one piece in that container always cover weight >= need,
    and the total weight is < n * need.
-A pass is evidence that the files describe the stated problem. It is not a proof; the proof is the Lean theorem.
+It does not read the half-planes stored in the certificates: Lean proves that those are the pieces and containers
+defined in Optima.lean. A pass is evidence that the files describe the stated problem. It is not a proof; the proof is the Lean theorem.
 Needs numpy.   python3 tools/check_numbers.py [samples per theorem]
 """
 import itertools, math, re, sys
@@ -24,6 +25,9 @@ def inside(kind, s, V): # signed margin of a vertex set (..., k, 2) in the conta
     N, h = planes(container(kind, s)); return (h-(V@N.T).max(-2)).min(-1)
 def notch(s, C): # piece (convex) against the open quadrant x>0, y>0
     big = np.array([[0, 0], [9*s, 0], [9*s, 9*s], [0, 9*s]]); return gap(C, big)
+SIDES = {'octagon': [1]*8, 'hexagon': [1]*6, 'pentagon': [1]*5, 'domino': [2, 1, 2, 1], 'tromino': [2, 1, 1, 1, 1, 2]}
+def side_error(piece, V): # a wrong stored rotation (cos² + sin² ≠ 1) shows up here as well
+    V = np.asarray(V, float); return np.abs(np.linalg.norm(np.roll(V, -1, 0)-V, axis=1)-SIDES[piece]).max()
 def main(m):
     rng = np.random.default_rng(1); ok = True
     for r in ROWS:
@@ -31,6 +35,7 @@ def main(m):
         fit = min(inside(k, s, np.asarray(V)) for V in d['pieces'])
         if k == 'ell': fit = min([fit]+[notch(s, c) for q in P for c in q])
         sep = min(gap(a, b) for p, q in itertools.combinations(P, 2) for a in p for b in q)
+        side = max(side_error(d['piece'], V) for V in d['pieces'])
         need = int(re.search(r'need := (\d+)', next(t for t in (open(f, encoding='utf-8').read() for f in _files(r)) if 'def poses' in t))[1])
         W = np.array([p[2] for p in d['points']], float)/need; X = np.array([p[:2] for p in d['points']]); base = convex(PIECE[d['piece']]); allv = np.vstack(base)
         th = np.concatenate([rng.uniform(0, 2*math.pi, m), rng.integers(0, 48, m)*math.pi/24+rng.choice([0, 1e-3, -1e-3], m)])
@@ -46,8 +51,8 @@ def main(m):
         Q = np.einsum('mji,mkj->mki', Rm[good], X[None]-t[good][:, None]); cov = np.zeros(Q.shape[:2], bool)
         for part in base:
             N, h = planes(part); cov |= (Q@N.T <= h+1e-9).all(-1)
-        low = (cov*W).sum(1).min() if good.any() else float('nan'); good_row = fit > -1e-9 and sep > -1e-9 and low >= 1-1e-12 and W.sum() < d['n']
+        low = (cov*W).sum(1).min() if good.any() else float('nan'); good_row = len(P) == d['n'] and side < 1e-9 and fit > -1e-9 and sep > -1e-9 and low >= 1-1e-12 and W.sum() < d['n']
         ok &= bool(good_row)
-        print(f"{r:10} fit {fit:+.1e} gap {sep:+.1e} | total weight {W.sum():.6f} < {d['n']} | {good.sum():7d} placements, least weight {low:.6f} | {'ok' if good_row else 'FAIL'}")
+        print(f"{r:10} sides {side:.0e} fit {fit:+.1e} gap {sep:+.1e} | total weight {W.sum():.6f} < {d['n']} | {good.sum():7d} placements, least weight {low:.6f} | {'ok' if good_row else 'FAIL'}")
     print('all ok' if ok else 'FAILED'); return 0 if ok else 1
 if __name__ == '__main__': sys.exit(main(int(sys.argv[1]) if len(sys.argv) > 1 else 20000))

@@ -28,38 +28,38 @@ The plane is `ℂ`, with `z.re` across and `z.im` up. All pieces have side 1; th
 L-tromino is three unit squares. `IsLeast A v` is Mathlib's: `v ∈ A`, and `v ≤ s` for every `s ∈ A`.
 -/
 open Real Packing
+namespace Optima
 
 /-! ## 1. Definitions -/
 
 /-- `Fits n K B`: there are `n` copies of `K`, each moved by a distance-preserving map of the plane (so turning,
 shifting and flipping are allowed), all inside `B`, whose interiors are pairwise disjoint. Touching is allowed. -/
-example (n : ℕ) (K B : Set ℂ) : Fits n K B = ∃ f : Fin n → (ℂ ≃ᵢ ℂ), (∀ i, f i '' K ⊆ B) ∧
+theorem def_fits (n : ℕ) (K B : Set ℂ) : Fits n K B = ∃ f : Fin n → (ℂ ≃ᵢ ℂ), (∀ i, f i '' K ⊆ B) ∧
     ∀ i j, i ≠ j → Disjoint (interior (f i '' K)) (interior (f j '' K)) := rfl
 
 /-- Regular octagon of side 1: the hull of the points (±1/2, ±(1+√2)/2) and (±(1+√2)/2, ±1/2). -/
-example : octagon = convexHull ℝ {z : ℂ | (|z.re| = 1/2 ∧ |z.im| = (1+√2)/2) ∨ (|z.re| = (1+√2)/2 ∧ |z.im| = 1/2)} := rfl
+theorem def_octagon : octagon = convexHull ℝ {z : ℂ | (|z.re| = 1/2 ∧ |z.im| = (1+√2)/2) ∨ (|z.re| = (1+√2)/2 ∧ |z.im| = 1/2)} := rfl
 /-- Regular hexagon of side 1: three strips of width √3. -/
-example : hexagon = {z : ℂ | |z.im| ≤ √3/2 ∧ |√3*z.re + z.im| ≤ √3 ∧ |√3*z.re - z.im| ≤ √3} := rfl
+theorem def_hexagon : hexagon = {z : ℂ | |z.im| ≤ √3/2 ∧ |√3*z.re + z.im| ≤ √3 ∧ |√3*z.re - z.im| ≤ √3} := rfl
 /-- Regular pentagon of side 1: five half-planes at distance 1/(2 tan 36°) from the centre. -/
-example : pentagon = {z : ℂ | ∀ k : Fin 5, z.re*cos (2*π*k/5 - π/2) + z.im*sin (2*π*k/5 - π/2) ≤ 1/(2*tan (π/5))} := rfl
+theorem def_pentagon : pentagon = {z : ℂ | ∀ k : Fin 5, z.re*cos (2*π*k/5 - π/2) + z.im*sin (2*π*k/5 - π/2) ≤ 1/(2*Real.tan (π / 5))} := rfl
 /-- An a × b rectangle; `box 2 1` is the domino. -/
-example (a b : ℝ) : box a b = {z : ℂ | |z.re| ≤ a/2 ∧ |z.im| ≤ b/2} := rfl
+theorem def_box (a b : ℝ) : box a b = {z : ℂ | |z.re| ≤ a/2 ∧ |z.im| ≤ b/2} := rfl
 /-- The L made of three s × s squares: the square [-s,s]² without its open upper right quarter.
-As a container its size is the short side `s`; as a piece, `ell 1` is the L-tromino. -/
-example (s : ℝ) : ell s = {z : ℂ | |z.re| ≤ s ∧ |z.im| ≤ s ∧ ¬ (0 < z.re ∧ 0 < z.im)} := rfl
+As a container its size `s` is the side of one of the three squares; as a piece, `ell 1` is the L-tromino. -/
+theorem def_ell (s : ℝ) : ell s = {z : ℂ | |z.re| ≤ s ∧ |z.im| ≤ s ∧ ¬ (0 < z.re ∧ 0 < z.im)} := rfl
 /-- The 2s × s rectangle. Its size is the short side `s`. -/
-example (s : ℝ) : dom s = {z : ℂ | 0 ≤ z.re ∧ z.re ≤ 2*s ∧ 0 ≤ z.im ∧ z.im ≤ s} := rfl
+theorem def_dom (s : ℝ) : dom s = {z : ℂ | 0 ≤ z.re ∧ z.re ≤ 2*s ∧ 0 ≤ z.im ∧ z.im ≤ s} := rfl
 /-- The right isosceles triangle whose two equal sides have length `s`. -/
-example (s : ℝ) : Packing.tan s = {z : ℂ | 0 ≤ z.re ∧ 0 ≤ z.im ∧ z.re + z.im ≤ s} := rfl
+theorem def_tan (s : ℝ) : Packing.tan s = {z : ℂ | 0 ≤ z.re ∧ 0 ≤ z.im ∧ z.re + z.im ≤ s} := rfl
 /-- The equilateral triangle of side `s`, with corners 0, s and s·e^{iπ/3}. -/
-example (s : ℝ) : tri s = {z : ℂ | 0 ≤ z.im ∧ z.im ≤ √3*z.re ∧ z.im ≤ √3*(s - z.re)} := rfl
+theorem def_tri (s : ℝ) : tri s = {z : ℂ | 0 ≤ z.im ∧ z.im ≤ √3*z.re ∧ z.im ≤ √3*(s - z.re)} := rfl
 /-- The square of side `s`. -/
-example (s : ℝ) : squ s = {z : ℂ | 0 ≤ z.re ∧ z.re ≤ s ∧ 0 ≤ z.im ∧ z.im ≤ s} := rfl
+theorem def_squ (s : ℝ) : squ s = {z : ℂ | 0 ≤ z.re ∧ z.re ≤ s ∧ 0 ≤ z.im ∧ z.im ≤ s} := rfl
 /-- The regular octagon of side `s`. -/
-example (s : ℝ) : oct s = {z : ℂ | |z.re| ≤ (1+√2)/2*s ∧ |z.im| ≤ (1+√2)/2*s ∧ |z.re + z.im| ≤ (2+√2)/2*s ∧ |z.re - z.im| ≤ (2+√2)/2*s} := rfl
+theorem def_oct (s : ℝ) : oct s = {z : ℂ | |z.re| ≤ (1+√2)/2*s ∧ |z.im| ≤ (1+√2)/2*s ∧ |z.re + z.im| ≤ (2+√2)/2*s ∧ |z.re - z.im| ≤ (2+√2)/2*s} := rfl
 
 /-! ## 2. The nineteen theorems -/
-namespace Optima
 theorem octinl4 : IsLeast {s : ℝ | Fits 4 octagon (ell s)} ((6+5*√2)/4) := Packing.C_octinl4.main
 theorem octinl5 : IsLeast {s : ℝ | Fits 5 octagon (ell s)} ((5+4*√2)/3) := Packing.C_octinl5.main
 theorem octinl6 : IsLeast {s : ℝ | Fits 6 octagon (ell s)} (2+4*√2/3) := Packing.C_octinl6.main

@@ -48,14 +48,19 @@ repository adds is the proof that they are optimal. The same table is in [`data/
 
 The white points in the pictures carry weights. Two facts are proved about them:
 
-1. Every copy of the piece inside the container of size *s*, at any position and angle, covers points of total weight at least 1.
+1. Every copy of the piece that lies inside the container of size *s* with a little room to spare, at any position and angle, covers points of total
+   weight at least 1. (Room to spare: the copy could be enlarged slightly about its centre and still be inside.)
 2. All the points together weigh less than *n*.
 
-Suppose *n* pieces fitted in a smaller container. Enlarge the picture to size *s*. The pieces are now slightly larger than needed, so each has weight
-at least 1 strictly inside it. They do not overlap, so together they hold weight at least *n*, which contradicts the second fact.
+Suppose *n* pieces fitted in a smaller container. Enlarge the whole picture until the container has size *s*. Every piece is now slightly too large, and
+around its own centre it contains a copy of the right size. That copy has room to spare, so it covers weight at least 1, and all of it lies strictly
+inside the enlarged piece. The enlarged pieces do not overlap, so together they hold weight at least *n*. This contradicts the second fact.
+
+The step from an enlarged piece to a smaller copy strictly inside it holds for every convex piece. The L-tromino is not convex. It is star-shaped about
+the centre of its corner square, which is enough, and [`Pack2/KL.lean`](Pack2/KL.lean) proves that case separately.
 
 Six of the proofs are a plain pigeonhole argument: *n* − 1 points, and every piece covers one of them. These are 4, 5 and 6 octagons and 4 and 6
-hexagons in a 2:1 rectangle, and 4 octagons in the L.
+hexagons in a 2:1 rectangle, and 4 octagons in the L. (Their certificates still carry whole-number weights, but each single point is heavy enough.)
 
 The first fact is about infinitely many placements. A certificate divides the angles into arcs and, for each arc, covers all positions by regions in
 which a known set of points is hit. The checker for these certificates is written in Lean and proved correct, and Lean's kernel runs it with exact
@@ -63,7 +68,8 @@ arithmetic in ℚ(√2), ℚ(√3), ℚ(√2, √(2−√2)) and ℚ(√5, √(1
 
 ## Check it yourself
 
-You need [Lean's installer](https://lean-lang.org/install) and about 11 GB of disk.
+You need [Lean's installer](https://lean-lang.org/install) and about 11 GB of disk. The second kernel, `nanoda`, comes with the Lean version named in
+[`lean-toolchain`](lean-toolchain), so there is nothing else to install for it.
 
 ```sh
 lake exe cache get
@@ -76,7 +82,7 @@ python3 tools/check_numbers.py      # elementary numerical test (needs numpy)
 
 - **The statements.** [`Optima.lean`](Optima.lean) is the one file to read. It spells out every definition and all nineteen claims.
 - **A proof checker.** Lean's kernel, and the axioms `propext`, `Classical.choice` and `Quot.sound`. The build fails if a proof uses any other axiom.
-  There is no `sorry` and no `native_decide`. The public build also gives every theorem to `nanoda`, a checker written in Rust that shares no code with
+  There is no `sorry` and no `native_decide`. The public build also gives every theorem, with the definitions, to `nanoda`, a checker written in Rust that shares no code with
   Lean's kernel.
 
 You need not trust the certificates or the programs that found them.
@@ -98,8 +104,8 @@ and found none. That describes our search and nothing more. If you know of an ea
 ## Earlier work
 
 - **The problems and packings:** Erich Friedman's Packing Center and the finders in the table.
-- **Points that no piece can avoid:** used for squares by Friedman (*Packing Unit Squares in Squares*, Electronic Journal of Combinatorics, Dynamic
-  Survey DS7), Stromquist (2003) and Nagamochi (2005). The idea is theirs.
+- **Points that no piece can avoid:** an established method for squares, not ours. See Friedman's survey *Packing Unit Squares in Squares* (Electronic
+  Journal of Combinatorics, DS7) and the papers it cites, among them Stromquist (2003) and Nagamochi (2005).
 - **Weighted points and Lean proofs for related problems:** [wand125/square-packing](https://github.com/wand125/square-packing) for squares in several
   containers, and [PolyPack](https://github.com/sinkomr/PolyPack), which proves among others 2 and 5 octagons in a square.
 

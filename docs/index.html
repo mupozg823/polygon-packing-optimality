@@ -73,8 +73,8 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <main class="wrap">
 <section class="text"><h2>Why no smaller container works</h2>
 <p id="why"></p>
-<p>Now suppose a smaller container held all the pieces. Enlarge that whole picture until the container has the size shown. The pieces have grown a little, so each one has a pin strictly inside it. Pieces do not overlap, so no two can share a pin, and there are not enough pins.</p>
-<p>Six of the nineteen proofs are this simple. The others need pins of different weight. Every piece covers pins with total weight at least 1, and all pins together weigh less than the number of pieces. Lean checks this for every position and every angle, with exact arithmetic.</p>
+<p>Now suppose a smaller container held all the pieces. Enlarge that whole picture until the container has the size shown. Every piece has grown a little, so it contains a copy of the right size, and the pin under that copy is strictly inside the larger piece. Pieces do not overlap, so no two can share a pin, and there are not enough pins.</p>
+<p>Six of the nineteen proofs are this simple. The others need pins of different weight. Every piece that has a little room to spare in the container covers pins with total weight at least 1, and all pins together weigh less than the number of pieces. Lean checks this for every position and every angle, with exact arithmetic.</p>
 </section>
 <section><h2>The nineteen results</h2>
 <p class="text">Each drawing shows a smallest container, a packing that fits it exactly, and the pins that rule out anything smaller. All are drawn at one scale, and every polygon has side&nbsp;1. The packings were found by the people named; the proofs that they cannot be beaten are what this project adds.</p>
@@ -116,7 +116,7 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 </table>
 </section>
 <section class="text"><h2>What is new, and what is not</h2>
-<p>The packings are not ours, and neither is the idea of pins that no piece can avoid. Friedman, Nagamochi and Stromquist used it for squares, and others have used weights and Lean for related problems.</p>
+<p>The packings are not ours, and neither is the idea of pins that no piece can avoid. It has long been used for squares, as <a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7">Friedman’s survey</a> describes. <a href="https://github.com/wand125/square-packing">wand125/square-packing</a> and <a href="https://github.com/sinkomr/PolyPack">PolyPack</a> use weights and Lean for related problems.</p>
 <p>We looked for earlier proofs of these nineteen minimum sizes up to 25 December 2026 and found none. That describes our search. If you know of one, please <a href="https://github.com/mupozg823/polygon-packing-optimality/issues">open an issue</a> and we will credit it.</p>
 </section>
 <section><h2>Check it yourself</h2>
