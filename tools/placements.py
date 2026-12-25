@@ -3,6 +3,7 @@
 Every number is an integer combination of 1, sqrt(2), sqrt(3), ... stored in the certificate
 that Lean checks. This script only evaluates them in floating point, for the pictures and for
 an elementary sanity check. It is not part of the proof.
+Three proofs also store zones: a piece that covers less than `need` has its centre and angle in one of them, and still covers `low`.
 A theorem whose proof does not store its packing has a file data/placements/<id>.json instead:
 each piece starts as in its Lean definition, is flipped (x, y) -> (x, -y) if `flip`, turned `angle` degrees
 counterclockwise about 0, then moved by (x, y).
@@ -32,6 +33,12 @@ ROWS = {
  'domintan4':('domino', 'tan', 4, '2+2√2', 2+2*r2),
  'domintri5':('domino', 'tri', 5, '2+2√3', 2+2*r3),
  'linsqu3':  ('tromino', 'squ', 3, '(3+3√2)/2', (3+3*r2)/2),
+ 'hexinsqu3':('hexagon', 'squ', 3, '(54−9√3)/11', (54-9*r3)/11),
+ 'hexinsqu4':('hexagon', 'squ', 4, '(7√2−√6)/2', (7*r2-S(6))/2),
+ 'hexinsqu5':('hexagon', 'squ', 5, '(21−7√3)/2', (21-7*r3)/2),
+ 'hexinhex5':('hexagon', 'hex', 5, '8/3', 8/3),
+ 'hexinoct4':('hexagon', 'oct', 4, '(22−√2−8√3+√6)√(2−√2)/4', (22-r2-8*r3+S(6))*S(2-r2)/4),
+ 'octinhex4':('octagon', 'hex', 4, '(33+24√2−16√3−12√6)/3', (33+24*r2-16*r3-12*S(6))/3),
 }
 def regular(m, turn=0.):
     R = 1/(2*math.sin(math.pi/m))
@@ -62,8 +69,9 @@ def _files(row):
         if f: return f
     raise FileNotFoundError(row)
 def _value(field, x):
+    if field == 'Q2T3': return _value('Q2T', x[0])+_value('Q2T', x[1])*r3
     if isinstance(x[0], tuple):
-        b, w = (r5, S(10-2*r5)) if field == 'QP' else (r2, S(2-r2))
+        b, w = {'QP': (r5, S(10-2*r5)), 'Q23': (r2, r3)}.get(field, (r2, S(2-r2)))
         return x[0][0]+x[0][1]*b+(x[1][0]+x[1][1]*b)*w
     return x[0]+x[1]*field
 def load(row):
@@ -72,8 +80,8 @@ def load(row):
         return dict(row=row, n=d['n'], piece=d['piece'], box=d['container'], s=d['s'], need=d.get('need', 1), outline=container(d['container'], d['s']),
                     pieces=[moved(LEAN[d['piece']], p) for p in d['pieces']], points=pts)
     text = next(t for t in (open(f, encoding='utf-8').read() for f in _files(row)) if 'def poses' in t)
-    m = re.search(r'def p : Prob (Q2T|QP|Q2)\b', text)
-    field = {'Q2': r2}.get(m[1], m[1]) if m else S(int(re.search(r'\bd := (\d+)', text)[1]))
+    m = re.search(r'def p2? : Prob (Q2T3|Q2T|QP|Q23|Q2|Q3)\b', text)
+    field = {'Q2': r2, 'Q3': r3}.get(m[1], m[1]) if m else S(int(re.search(r'\bd := (\d+)', text)[1]))
     L = int(re.search(r'\bL := (\d+)', text)[1])
     need = int(re.search(r'need := (\d+)', text)[1])
     D = int(re.search(r'theorem place : place\w+ p2? (\d+) poses', text)[1])
@@ -85,4 +93,10 @@ def load(row):
         c, sn, x, y = (_value(field, C)/_value(field, R), _value(field, Sn)/_value(field, R), _value(field, x)/D, _value(field, y)/D)
         out.append([(x+c*a-sn*b, y+sn*a+c*b) for a, b in PIECE[piece]])
     pts = [(_value(field, q[0])/L, _value(field, q[1])/L, w) for q, w in sites]
-    return dict(row=row, n=n, piece=piece, box=box, s=s, need=need, outline=container(box, s), pieces=out, points=pts)
+    d = dict(row=row, n=n, piece=piece, box=box, s=s, need=need, outline=container(box, s), pieces=out, points=pts)
+    c = re.search(r'def cv : CV := ⟨at! "\d+ ([^"]*)", bx! "\d+ ([^"]*)", (\d+), (\d+), \d+⟩', open(_files(row)[0], encoding='utf-8').read())
+    if c: # points in units of 2^-41, zones in units of 2^-40, with the centre of the container at 0
+        o = s/2 if box == 'squ' else 0.; a, b = ([int(x) for x in g.split()] for g in c.groups()[:2]); u = 2.**-40
+        d.update(need=int(c[3]), low=int(c[4]), points=[(a[i]*u/2+o, a[i+1]*u/2+o, a[i+2]) for i in range(0, len(a), 3)],
+                 zones=[tuple(v*u+o*(j < 4) for j, v in enumerate(b[i:i+6])) for i in range(0, len(b), 6)]) # x0 x1 y0 y1, then the angle from t0 to t1
+    return d

@@ -27,7 +27,7 @@ jobs:
     name: Certificates, part ${{ matrix.part }}
     needs: files
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 200
     strategy:
       fail-fast: false
       matrix:
@@ -85,6 +85,7 @@ jobs:
       matrix:
         theorem: [octinl4, octinl5, octinl6, octinl7, octindom3, octindom4, octindom5, octindom6, octintan5, octinoct3,
                   hexindom3, hexindom4, hexindom6, hexinl5, penindom4, penindom5, domintan4, domintri5, linsqu3,
+                  hexinsqu3, hexinsqu4, hexinsqu5, hexinhex5, hexinoct4, octinhex4,
                   Theory.two_pieces, Theory.weights_cannot, Theory.no_weight_proof, Theory.measure_cannot, Theory.two_rectangles_in_disc,
                   Theory.one_row, Theory.octagons_in_rectangle, Theory.octagons_in_shape, Theory.octagons_in_domino]
     steps:

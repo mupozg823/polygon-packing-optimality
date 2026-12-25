@@ -1,15 +1,15 @@
-# Nineteen containers that cannot get any smaller
+# Twenty-five containers that cannot get any smaller
 
-[Public build: all nineteen values and five general theorems passed, each with two independent kernels](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51808180297)
+[Public build: the first nineteen values and five general theorems passed, each with two independent kernels](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51808180297). Six more values were added on 26 December 2026; [what has been checked so far](#state-of-the-work)
 
-How small can a container be and still hold *n* equal polygons, turned as you like and without overlap? This repository answers nineteen such
+How small can a container be and still hold *n* equal polygons, turned as you like and without overlap? This repository answers twenty-five such
 questions exactly. Each answer is a theorem in Lean 4: the packing fits at size *s*, and at no smaller size does any packing fit.
 
 **[Move a piece and try to miss the pins](https://mupozg823.github.io/polygon-packing-optimality/)** · [한국어](README.ko.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/gallery-dark.svg">
-  <img alt="The nineteen smallest containers with their packings, drawn at one scale, and the points that no piece can avoid" src="docs/figures/gallery-light.svg">
+  <img alt="The twenty-five smallest containers with their packings, drawn at one scale, and the weighted points used in the proofs" src="docs/figures/gallery-light.svg">
 </picture>
 
 ## Results
@@ -46,7 +46,29 @@ are the ones the proofs use.
 | [7 octagons](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{3\sqrt2}{2}$ | 4.121320 | Jonathan Viquerat, June 2026 | [`octinl7`](PackAudit/C_octinl7.lean) |
 | [5 hexagons](https://erich-friedman.github.io/packing/hexinL/) | $\dfrac{3\sqrt3}{2}$ | 2.598076 | Jonathan Viquerat, June 2026 | [`hexinl5`](PackAudit/C_hexinl5.lean) |
 
-### In triangles, a square and an octagon
+### In a square
+
+*s* is the side.
+
+| Pieces | Smallest *s*, exactly | ≈ | Packing found by | Proof |
+|---|---|---|---|---|
+| [3 hexagons](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{54-9\sqrt3}{11}$ | 3.491958 | Maurizio Morandi, March 2026 | [`hexinsqu3`](Pack2/D_hexinsqu3.lean) |
+| [4 hexagons](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{7\sqrt2-\sqrt6}{2}$ | 3.725003 | Maurizio Morandi, March 2026 | [`hexinsqu4`](Pack2/D_hexinsqu4.lean) |
+| [5 hexagons](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{21-7\sqrt3}{2}$ | 4.437822 | Maurizio Morandi, March 2026 | [`hexinsqu5`](Pack2/D_hexinsqu5.lean) |
+| [3 L-trominoes](https://erich-friedman.github.io/packing/linsqu/) | $\dfrac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
+
+### In a regular hexagon or octagon
+
+*s* is the side of the container.
+
+| Pieces | Container | Smallest *s*, exactly | ≈ | Packing found by | Proof |
+|---|---|---|---|---|---|
+| [5 hexagons](https://erich-friedman.github.io/packing/hexinhex/) | regular hexagon | $\dfrac{8}{3}$ | 2.666667 | Erich Friedman, March 2015 | [`hexinhex5`](Pack2/D_hexinhex5.lean) |
+| [4 octagons](https://erich-friedman.github.io/packing/octinhex/) | regular hexagon | $\dfrac{33+24\sqrt2-16\sqrt3-12\sqrt6}{3}$ | 3.278145 | Mohamed Metwalli, June 2026 | [`octinhex4`](Pack2/D_octinhex4.lean) |
+| [4 hexagons](https://erich-friedman.github.io/packing/hexinoct/) | regular octagon | $\dfrac{(22-\sqrt2-8\sqrt3+\sqrt6)\sqrt{2-\sqrt2}}{4}$ | 1.756301 | Jonathan Viquerat, May 2026 | [`hexinoct4`](Pack2/D_hexinoct4.lean) |
+| [3 octagons](https://erich-friedman.github.io/packing/octinoct/) | regular octagon | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
+
+### In triangles
 
 *s* is the side; for the right triangle, one of the two equal sides.
 
@@ -55,8 +77,6 @@ are the ones the proofs use.
 | [5 octagons](https://erich-friedman.github.io/packing/octintan/) | right isosceles triangle | $\dfrac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Pack2/D_octintan5.lean) |
 | [4 dominoes](https://erich-friedman.github.io/packing/domintan/) | right isosceles triangle | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026. Same value listed earlier for [8 unit squares](https://erich-friedman.github.io/packing/squintan/): Erich Friedman, March 2005 | [`domintan4`](PackAudit/C_domintan4.lean) |
 | [5 dominoes](https://erich-friedman.github.io/packing/domintri/) | equilateral triangle | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026. Same value listed earlier for [10 unit squares](https://erich-friedman.github.io/packing/squintri/): Erich Friedman, 1997 | [`domintri5`](Pack2/D_domintri5.lean) |
-| [3 L-trominoes](https://erich-friedman.github.io/packing/linsqu/) | square | $\dfrac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
-| [3 octagons](https://erich-friedman.github.io/packing/octinoct/) | regular octagon | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
 <!-- /table -->
 
 The packings were found by the people named and are listed at [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/). What this
@@ -95,6 +115,12 @@ the centre of its corner square, which is enough, and [`Pack2/KL.lean`](Pack2/KL
 Six of the proofs are a plain pigeonhole argument: *n* − 1 points, and every piece covers one of them. These are 4, 5 and 6 octagons and 4 and 6
 hexagons in a 2:1 rectangle, and 4 octagons in the L. (Their certificates still carry whole-number weights, but each single point is heavy enough.)
 
+Three proofs need a further step: [4 hexagons in a square](Pack2/D_hexinsqu4.lean), [4 hexagons in an octagon](Pack2/D_hexinoct4.lean) and
+[4 octagons in a hexagon](Pack2/D_octinhex4.lean). We found no weights that settle these by the two facts alone. There a piece may cover less than 1, but only
+if its centre and angle lie in one of a few small zones, and even then it covers at least some *w* < 1. The points together weigh less than 1 + 3*w*. If one of the
+four pieces were outside the zones, the four would cover at least 1 + 3*w*, so all four are in zones. For every way to choose the zones, Lean then splits them into smaller boxes until in each box
+two pieces must overlap or a piece must leave the container. [The web page](https://mupozg823.github.io/polygon-packing-optimality/#hexinoct4) draws the zones.
+
 The first fact is about infinitely many placements. A certificate divides the angles into arcs and, for each arc, covers all positions by regions in
 which a known set of points is hit. The checker for these certificates is written in Lean and proved correct, and Lean's kernel runs it with exact
 arithmetic in ℚ(√2), ℚ(√3), ℚ(√2, √(2−√2)) and ℚ(√5, √(10−2√5)).
@@ -106,18 +132,18 @@ You need [Lean's installer](https://lean-lang.org/install) and about 11 GB of di
 
 ```sh
 lake exe cache get
-lake build                          # all nineteen theorems
+lake build                          # all twenty-five theorems
 tools/second_kernel.sh octindom4    # one theorem again, with a separate kernel
 python3 tools/check_numbers.py      # elementary numerical test (needs numpy)
 ```
 
-The proofs differ a lot in size. On GitHub's machines fourteen of them take Lean less than two minutes each, once Mathlib is there. The largest, `octinoct3`, has
-305 files and takes about three hours in each kernel. [`data/costs.csv`](data/costs.csv) lists files, size and time for every theorem. Compiling the
+The proofs differ a lot in size. On GitHub's machines fourteen of the first nineteen take Lean less than two minutes each, once Mathlib is there. The largest, `octinoct3`, has
+305 files and takes about three hours in each kernel. [`data/costs.csv`](data/costs.csv) lists files, size and time for the first nineteen. Of the six newer ones, `hexinsqu5` and `octinhex4` have about 250 files each and took over two hours of Lean time each on the machine where they were written. Compiling the
 certificates needs up to 7 GB of memory for one process.
 
 ## What you have to trust
 
-- **The statements.** [`Optima.lean`](Optima.lean) is the one file to read. It spells out every definition and all nineteen claims.
+- **The statements.** [`Optima.lean`](Optima.lean) is the one file to read. It spells out every definition and all twenty-five claims.
 - **A proof checker.** Lean's kernel, and the axioms `propext`, `Classical.choice` and `Quot.sound`. The build fails if a proof uses any other axiom.
   There is no `sorry` and no `native_decide`. The public build also gives every theorem, with the definitions, to `nanoda`, a checker written in Rust that shares no code
   with Lean's kernel.
@@ -129,15 +155,19 @@ You need not trust the certificates or the programs that found them.
 <!-- state -->
 | Check | State on 26 December 2026 |
 |---|---|
-| Lean build | All nineteen pass on the machine where they were written and on GitHub's machines. |
-| Second kernel | `nanoda` accepts all nineteen in the same [public run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51808180297). |
+| Lean build | All twenty-five pass on the machine where they were written. The first nineteen also pass on GitHub's machines. The six added on 26 December (`hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`, `hexinoct4`, `octinhex4`) are part of the next public run. |
+| Second kernel | `nanoda` accepts the first nineteen in the same [public run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51808180297). It has not yet checked the six new ones. |
 | General theorems | The same run accepts the first five in `THEORY.md` with both kernels. The four about rows of points and octagons came later. They pass both on the machine where they were written, and the next public run includes them. |
-| Numerical test | Packings, side lengths and random placements agree with the statements for all nineteen. This is evidence about the statements, not a proof. |
+| Numerical test | Packings, side lengths and random placements agree with the statements for all twenty-five. This is evidence about the statements, not a proof. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
 
-As of 26 December 2026 we have not found an earlier proof of any of these nineteen minimum sizes. We searched the Packing Center, GitHub, arXiv, Zenodo,
+As of 26 December 2026 we have not found an earlier proof of any of these twenty-five minimum sizes, with one caution below. We searched the Packing Center, GitHub, arXiv, Zenodo,
 Crossref, part of zbMATH, Stack Exchange and MinMax Arena. We did not search MathSciNet, printed books, puzzle magazines or the Lean Zulip. If you know of an earlier proof, please open an issue and we will credit it.
+
+The caution: [Berthold, Kamp, Mexi, Pokutta and Pólik](https://arxiv.org/abs/2605.04850) (2026) report that global solvers in floating-point arithmetic proved optimality for one and two pieces and
+for several cases with at most five, where pieces and containers are regular polygons with three to seven sides. They do not say which cases. `hexinsqu3`, `hexinsqu4`, `hexinsqu5` and
+`hexinhex5` may be among them. The proofs here are exact and checked by Lean.
 
 ## Earlier work
 
@@ -156,7 +186,7 @@ Crossref, part of zbMATH, Stack Exchange and MinMax Arena. We did not search Mat
 
 | Path | Contents |
 |---|---|
-| `Optima.lean` | Definitions, the nineteen statements, axiom check |
+| `Optima.lean` | Definitions, the twenty-five statements, axiom check |
 | `Theory.lean`, `Rows.lean`, `THEORY.md` | General theorems, and the method in words |
 | `references.bib` | Earlier work, with identifiers |
 | `Pack2/`, `PackAudit/` | The checker, its proof of correctness, and the certificates (`D_*`, `C_*`). Comments are in Korean. |

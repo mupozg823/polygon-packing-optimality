@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this work, please cite it as below.
-title: "Nineteen containers that cannot get any smaller: exact optima for polygon packings in Lean 4"
+title: "Twenty-five containers that cannot get any smaller: exact optima for polygon packings in Lean 4"
 type: software
 authors:
   - alias: mupozg823
@@ -9,7 +9,7 @@ license: Apache-2.0
 url: https://mupozg823.github.io/polygon-packing-optimality/
 repository-code: https://github.com/mupozg823/polygon-packing-optimality
 abstract: >-
-  Exact minimum container sizes for nineteen polygon packing problems, each stated and proved in Lean 4 with Mathlib,
+  Exact minimum container sizes for twenty-five polygon packing problems, each stated and proved in Lean 4 with Mathlib,
   together with general theorems on packings of two convex pieces and on the limits of weighted-point lower bounds.
 keywords: [packing, discrete geometry, formal verification, Lean 4, computer-assisted proof, unavoidable points]
 references:

@@ -13,8 +13,14 @@ octinl5,5,regular octagons,L of three squares,\frac{5+4\sqrt2}{3},3.552284749831
 octinl6,6,regular octagons,L of three squares,2+\frac{4\sqrt2}{3},3.885618083164,14,Optima.octinl6,Jonathan Viquerat,June 2026,https://erich-friedman.github.io/packing/octinL/
 octinl7,7,regular octagons,L of three squares,2+\frac{3\sqrt2}{2},4.121320343560,11,Optima.octinl7,Jonathan Viquerat,June 2026,https://erich-friedman.github.io/packing/octinL/
 hexinl5,5,regular hexagons,L of three squares,\frac{3\sqrt3}{2},2.598076211353,21,Optima.hexinl5,Jonathan Viquerat,June 2026,https://erich-friedman.github.io/packing/hexinL/
+hexinsqu3,3,regular hexagons,square,\frac{54-9\sqrt3}{11},3.491958430171,8,Optima.hexinsqu3,Maurizio Morandi,March 2026,https://erich-friedman.github.io/packing/hexinsqu/
+hexinsqu4,4,regular hexagons,square,\frac{7\sqrt2-\sqrt6}{2},3.725002596914,16,Optima.hexinsqu4,Maurizio Morandi,March 2026,https://erich-friedman.github.io/packing/hexinsqu/
+hexinsqu5,5,regular hexagons,square,\frac{21-7\sqrt3}{2},4.437822173509,36,Optima.hexinsqu5,Maurizio Morandi,March 2026,https://erich-friedman.github.io/packing/hexinsqu/
+linsqu3,3,L-trominoes,square,\frac{3+3\sqrt2}{2},3.621320343560,20,Optima.linsqu3,Serhiy Grabarchuk,July 2005,https://erich-friedman.github.io/packing/linsqu/
+hexinhex5,5,regular hexagons,regular hexagon,\frac{8}{3},2.666666666667,24,Optima.hexinhex5,Erich Friedman,March 2015,https://erich-friedman.github.io/packing/hexinhex/
+octinhex4,4,regular octagons,regular hexagon,\frac{33+24\sqrt2-16\sqrt3-12\sqrt6}{3},3.278145220818,126,Optima.octinhex4,Mohamed Metwalli,June 2026,https://erich-friedman.github.io/packing/octinhex/
+hexinoct4,4,regular hexagons,regular octagon,\frac{(22-\sqrt2-8\sqrt3+\sqrt6)\sqrt{2-\sqrt2}}{4},1.756300684814,176,Optima.hexinoct4,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/hexinoct/
+octinoct3,3,regular octagons,regular octagon,5-2\sqrt2,2.171572875254,32,Optima.octinoct3,Ignacio Vallejo,March 2026,https://erich-friedman.github.io/packing/octinoct/
 octintan5,5,regular octagons,right isosceles triangle,\frac{9+6\sqrt2}{2},8.742640687119,17,Optima.octintan5,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/octintan/
 domintan4,4,dominoes,right isosceles triangle,2+2\sqrt2,4.828427124746,29,Optima.domintan4,Erich Friedman,May 2026,https://erich-friedman.github.io/packing/domintan/
 domintri5,5,dominoes,equilateral triangle,2+2\sqrt3,5.464101615138,9,Optima.domintri5,Jonathan Viquerat,April 2026,https://erich-friedman.github.io/packing/domintri/
-linsqu3,3,L-trominoes,square,\frac{3+3\sqrt2}{2},3.621320343560,20,Optima.linsqu3,Serhiy Grabarchuk,July 2005,https://erich-friedman.github.io/packing/linsqu/
-octinoct3,3,regular octagons,regular octagon,5-2\sqrt2,2.171572875254,32,Optima.octinoct3,Ignacio Vallejo,March 2026,https://erich-friedman.github.io/packing/octinoct/

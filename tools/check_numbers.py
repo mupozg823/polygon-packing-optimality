@@ -3,6 +3,8 @@
 1. The placed pieces have the stated side lengths, lie in the container of size s, and do not overlap.
 2. Random placements of one piece in that container always cover weight >= need,
    and the total weight is < n * need.
+   For three theorems a lighter placement is allowed if its centre and angle lie in a stored zone; it still covers >= low,
+   and the total weight is < need + (n - 1) * low, so every piece of a packing would have to be in a zone.
 It does not read the half-planes stored in the certificates: Lean proves that those are the pieces and containers
 defined in Optima.lean. A pass is evidence that the files describe the stated problem. It is not a proof; the proof is the Lean theorem.
 Needs numpy.   python3 tools/check_numbers.py [samples per theorem]
@@ -56,8 +58,14 @@ def main(m):
         Q = np.einsum('mji,mkj->mki', Rm[good], X[None]-t[good][:, None]); cov = np.zeros(Q.shape[:2], bool)
         for part in base:
             N, h = planes(part); cov |= (Q@N.T <= h+1e-9).all(-1)
-        low = (cov*W).sum(1).min() if good.any() else float('nan'); good_row = len(P) == d['n'] and side < 1e-9 and fit > -1e-9 and sep > -1e-9 and low >= 1-1e-12 and W.sum() < d['n']
+        wt = (cov*W).sum(1); low = wt.min() if good.any() else float('nan'); part, note = 1., ''
+        if 'zones' in d:
+            part = d['low']/need; per = {'octagon': math.pi/4, 'hexagon': math.pi/3}[d['piece']]; light = wt < 1-1e-12; held = np.zeros(light.sum(), bool); tl, al = t[good][light], th[good][light]
+            for x0, x1, y0, y1, t0, t1 in d['zones']:
+                held |= (tl[:, 0] >= x0-1e-9) & (tl[:, 0] <= x1+1e-9) & (tl[:, 1] >= y0-1e-9) & (tl[:, 1] <= y1+1e-9) & ((al-t0+1e-9) % per <= t1-t0+2e-9)
+            note = f', {light.sum()} below 1, all in zones' if held.all() else f', {(~held).sum()} below 1 OUTSIDE the zones'; low = low if held.all() else -1.
+        good_row = len(P) == d['n'] and side < 1e-9 and fit > -1e-9 and sep > -1e-9 and low >= part-1e-12 and W.sum() < 1+(d['n']-1)*part
         ok &= bool(good_row)
-        print(f"{r:10} sides {side:.0e} fit {fit:+.1e} gap {sep:+.1e} | total weight {W.sum():.6f} < {d['n']} | {good.sum():7d} placements, least weight {low:.6f} | {'ok' if good_row else 'FAIL'}")
+        print(f"{r:10} sides {side:.0e} fit {fit:+.1e} gap {sep:+.1e} | total weight {W.sum():.6f} < {1+(d['n']-1)*part:.4g} | {good.sum():7d} placements, least weight {low:.6f}{note} | {'ok' if good_row else 'FAIL'}")
     print('all ok' if ok else 'FAILED'); return 0 if ok else 1
 if __name__ == '__main__': sys.exit(main(int(sys.argv[1]) if len(sys.argv) > 1 else 20000))

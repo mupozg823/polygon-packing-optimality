@@ -17,13 +17,19 @@ import Pack2.D_penindom4
 import Pack2.D_penindom5
 import Pack2.D_domintri5
 import Pack2.D_linsqu3
+import Pack2.D_hexinsqu3
+import Pack2.D_hexinsqu4
+import Pack2.D_hexinsqu5
+import Pack2.D_hexinhex5
+import Pack2.D_hexinoct4
+import Pack2.D_octinhex4
 import Pack2.Defs3
 /-!
 # What is claimed
 
 This is the one file to read. Part 1 repeats every definition that the statements use, in full;
 `rfl` makes Lean confirm that each copy is the definition the proofs use. Part 2 states the
-nineteen theorems. Part 3 makes the build fail if a proof uses an axiom beyond Lean's standard three.
+twenty-five theorems. Part 3 makes the build fail if a proof uses an axiom beyond Lean's standard three.
 
 The plane is `ℂ`, with `z.re` across and `z.im` up. All pieces have side 1; the domino is 1 × 2 and the
 L-tromino is three unit squares. `IsLeast A v` is Mathlib's: `v ∈ A`, and `v ≤ s` for every `s ∈ A`.
@@ -66,7 +72,7 @@ theorem def_pen (s : ℝ) : pen s = {z : ℂ | ∀ k : Fin 5, z.re*cos (2*π*k/5
 /-- The closed disc of radius `r`. -/
 theorem def_cir (r : ℝ) : cir r = Metric.closedBall (0 : ℂ) r := rfl
 
-/-! ## 2. The nineteen theorems -/
+/-! ## 2. The twenty-five theorems -/
 theorem octinl4 : IsLeast {s : ℝ | Fits 4 octagon (ell s)} ((6+5*√2)/4) := Packing.C_octinl4.main
 theorem octinl5 : IsLeast {s : ℝ | Fits 5 octagon (ell s)} ((5+4*√2)/3) := Packing.C_octinl5.main
 theorem octinl6 : IsLeast {s : ℝ | Fits 6 octagon (ell s)} (2+4*√2/3) := Packing.C_octinl6.main
@@ -86,6 +92,12 @@ theorem penindom5 : IsLeast {s : ℝ | Fits 5 pentagon (dom s)} ((-105-√5+(54+
 theorem domintan4 : IsLeast {s : ℝ | Fits 4 (box 2 1) (Packing.tan s)} (2+2*√2) := Packing.C_domintan4.main
 theorem domintri5 : IsLeast {s : ℝ | Fits 5 (box 2 1) (tri s)} (2+2*√3) := Packing.D_domintri5.main
 theorem linsqu3 : IsLeast {s : ℝ | Fits 3 (ell 1) (squ s)} ((3+3*√2)/2) := Packing.D_linsqu3.main
+theorem hexinsqu3 : IsLeast {s : ℝ | Fits 3 hexagon (squ s)} ((54-9*√3)/11) := Packing.D_hexinsqu3.main
+theorem hexinsqu4 : IsLeast {s : ℝ | Fits 4 hexagon (squ s)} ((7*√2-√2*√3)/2) := Packing.D_hexinsqu4.main
+theorem hexinsqu5 : IsLeast {s : ℝ | Fits 5 hexagon (squ s)} ((21-7*√3)/2) := Packing.D_hexinsqu5.main
+theorem hexinhex5 : IsLeast {s : ℝ | Fits 5 hexagon (hex s)} (8/3) := Packing.D_hexinhex5.main
+theorem hexinoct4 : IsLeast {s : ℝ | Fits 4 hexagon (oct s)} (((22-√2-8*√3+√2*√3)*√(2-√2))/4) := Packing.D_hexinoct4.main
+theorem octinhex4 : IsLeast {s : ℝ | Fits 4 octagon (hex s)} ((33+24*√2-16*√3-12*√2*√3)/3) := Packing.D_octinhex4.main
 end Optima
 
 /-! ## 3. Axioms -/
@@ -127,3 +139,15 @@ end Optima
 #guard_msgs in #print axioms Optima.domintri5
 /-- info: 'Optima.linsqu3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Optima.linsqu3
+/-- info: 'Optima.hexinsqu3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Optima.hexinsqu3
+/-- info: 'Optima.hexinsqu4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Optima.hexinsqu4
+/-- info: 'Optima.hexinsqu5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Optima.hexinsqu5
+/-- info: 'Optima.hexinhex5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Optima.hexinhex5
+/-- info: 'Optima.hexinoct4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Optima.hexinoct4
+/-- info: 'Optima.octinhex4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Optima.octinhex4
