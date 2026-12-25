@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twenty-five containers that cannot get any smaller</title>
-<meta name="description" content="Exact minimum container sizes for twenty-five polygon packing problems, each proved in Lean 4.">
-<meta property="og:image" content="https://mupozg823.github.io/polygon-packing-optimality/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="Twenty-five containers that cannot get any smaller"><meta property="og:description" content="Twenty-five polygon packing problems with exact minimum sizes, each proved in Lean 4.">
+<title>Twenty-seven containers that cannot get any smaller</title>
+<meta name="description" content="Exact minimum container sizes for twenty-seven polygon packing problems, each proved in Lean 4.">
+<meta property="og:image" content="https://mupozg823.github.io/polygon-packing-optimality/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="Twenty-seven containers that cannot get any smaller"><meta property="og:description" content="Twenty-seven polygon packing problems with exact minimum sizes, each proved in Lean 4.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 2h12l8 8v12l-8 8H10l-8-8V10z' fill='%232f6fde'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -68,8 +68,8 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 </head>
 <body class="">
 <header class="hero"><div class="wrap">
-<h1>Twenty-five containers that cannot get any smaller</h1>
-<p class="lead">How small can a container be and still hold a few equal polygons? For the twenty-five problems here the exact answer is proved in Lean&nbsp;4. <a href="https://github.com/mupozg823/polygon-packing-optimality">Read the proofs on GitHub</a></p>
+<h1>Twenty-seven containers that cannot get any smaller</h1>
+<p class="lead">How small can a container be and still hold a few equal polygons? For the twenty-seven problems here the exact answer is proved in Lean&nbsp;4. <a href="https://github.com/mupozg823/polygon-packing-optimality">Read the proofs on GitHub</a></p>
 <div class="toy" id="tool">
 <div class="stage"><svg id="toy" role="group" aria-label="A container with pins and one piece you can move"></svg></div>
 <div class="panel">
@@ -93,10 +93,10 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <section class="text"><h2>Why no smaller container works</h2>
 <p id="why"></p>
 <p>Now suppose a smaller container held all the pieces. Enlarge that whole picture until the container has the size shown. Every piece has grown a little, so it contains a copy of the right size, and the pin under that copy is strictly inside the larger piece. Pieces do not overlap, so no two can share a pin, and there are not enough pins.</p>
-<p>Six of the twenty-five proofs are this simple. The others need pins of different weight. In sixteen of them, every piece that has a little room to spare in the container covers pins with total weight at least 1, and all pins together weigh less than the number of pieces. Lean checks this for every position and every angle, with exact arithmetic.</p>
-<p>The last three are harder: 4 hexagons in a square, 4 hexagons in an octagon and 4 octagons in a hexagon. We found no weights that settle these alone. The pins still leave each piece only a few small zones for its centre. For every way to put the four centres into zones, Lean splits the zones further and shows that two pieces would overlap or one would stick out. <a href="#hexinoct4">See the zones for 4 hexagons in an octagon</a></p>
+<p>Six of the twenty-seven proofs are this simple. The others need pins of different weight. In seventeen of them, every piece that has a little room to spare in the container covers pins with total weight at least 1, and all pins together weigh less than the number of pieces. Lean checks this for every position and every angle, with exact arithmetic.</p>
+<p>The last four are harder: 4 hexagons in a square, 4 hexagons in an octagon, and 4 octagons in a hexagon or in an equilateral triangle. We found no weights that settle these alone. The pins still leave each piece only a few small zones for its centre. For every way to put the four centres into zones, Lean splits the zones further and shows that two pieces would overlap or one would stick out. <a href="#hexinoct4">See the zones for 4 hexagons in an octagon</a></p>
 </section>
-<section><h2>The twenty-five results</h2>
+<section><h2>The twenty-seven results</h2>
 <p class="text">Each drawing shows a smallest container, a packing that fits it exactly, and the pins used in the proof. All are drawn at one scale, and every polygon has side&nbsp;1. The packings were found by the people named; the proofs that they cannot be beaten are what this project adds.</p>
 <label class="toggle"><input id="pins" type="checkbox" checked> Show pins</label>
 <!-- gallery -->
@@ -131,7 +131,9 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <figure data-row="octinoct3"><svg></svg><figcaption><strong>3 octagons</strong><math displaystyle="true"><mrow><mn>5</mn><mo>−</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow></math><span>s = 2.171573</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octinoct/">Ignacio Vallejo, 2026</a></span></figcaption></figure>
 </div>
 <h3>In triangles</h3><p class="note">s is the side; for the right triangle, one of the two equal sides.</p><div class="shelf">
+<figure data-row="octintri4"><svg></svg><figcaption><strong>4 octagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>11</mn><msqrt><mn>3</mn></msqrt><mo>+</mo><mn>7</mn><msqrt><mn>6</mn></msqrt><mo>−</mo><mn>3</mn><msqrt><mn>2</mn></msqrt><mo>−</mo><mn>6</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math><span>s = 8.652115</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octintri/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
 <figure data-row="octintan5"><svg></svg><figcaption><strong>5 octagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>9</mn><mo>+</mo><mn>6</mn><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><span>s = 8.742641</span><span>Packing: <a href="https://erich-friedman.github.io/packing/octintan/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
+<figure data-row="penintan4"><svg></svg><figcaption><strong>4 pentagons</strong><math displaystyle="true"><mrow><mfrac><mrow><mn>3</mn><msqrt><mn>5</mn></msqrt><mo>−</mo><mn>11</mn><mo>+</mo><mo stretchy="false">(</mo><mn>3</mn><mo>+</mo><mn>3</mn><msqrt><mn>5</mn></msqrt><mo stretchy="false">)</mo><msqrt><mrow><mn>10</mn><mo>−</mo><mn>2</mn><msqrt><mn>5</mn></msqrt></mrow></msqrt></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math><span>s = 4.633390</span><span>Packing: <a href="https://erich-friedman.github.io/packing/penintan/">Jonathan Viquerat, 2026</a></span></figcaption></figure>
 <figure data-row="domintan4"><svg></svg><figcaption><strong>4 dominoes</strong><math displaystyle="true"><mrow><mn>2</mn><mo>+</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow></math><span>s = 4.828427</span><span>Packing: <a href="https://erich-friedman.github.io/packing/domintan/">Erich Friedman, 2026</a></span><span>Same value: <a href="https://erich-friedman.github.io/packing/squintan/">8 squares, Friedman, 2005</a></span></figcaption></figure>
 <figure data-row="domintri5"><svg></svg><figcaption><strong>5 dominoes</strong><math displaystyle="true"><mrow><mn>2</mn><mo>+</mo><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow></math><span>s = 5.464102</span><span>Packing: <a href="https://erich-friedman.github.io/packing/domintri/">Jonathan Viquerat, 2026</a></span><span>Same value: <a href="https://erich-friedman.github.io/packing/squintri/">10 squares, Friedman, 1997</a></span></figcaption></figure>
 </div>
@@ -154,15 +156,15 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <p id="rowsay" role="status"></p></section>
 <section><h2>What has been checked</h2>
 <table>
-<tr><th>The proofs</th><td>Lean 4 accepts all twenty-five. They use only its three standard axioms, with no gaps and no compiled shortcuts. <a href="https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml">See the public build</a></td></tr>
-<tr><th>A second kernel</th><td><!-- kernel -->nanoda, a separate checker written in Rust, accepts the first nineteen as well. The six added on 26 December are part of the next public run: hexagons in squares, 5 hexagons in a hexagon, 4 hexagons in an octagon and 4 octagons in a hexagon. <a href="https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51808180297">See the run</a><!-- /kernel --></td></tr>
-<tr><th>The statements</th><td>One file, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Optima.lean">Optima.lean</a>, spells out every definition and all twenty-five claims. A separate program also tests the drawings and random placements against them.</td></tr>
+<tr><th>The proofs</th><td>Lean 4 accepts all twenty-seven. They use only its three standard axioms, with no gaps and no compiled shortcuts. <a href="https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml">See the public build</a></td></tr>
+<tr><th>A second kernel</th><td><!-- kernel -->nanoda, a separate checker written in Rust, accepts the first nineteen as well. The eight added on 26 December are part of the next public run: hexagons in squares, 5 hexagons in a hexagon, 4 hexagons in an octagon, 4 octagons in a hexagon, 4 octagons in an equilateral triangle and 4 pentagons in a right triangle. <a href="https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51808180297">See the run</a><!-- /kernel --></td></tr>
+<tr><th>The statements</th><td>One file, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Optima.lean">Optima.lean</a>, spells out every definition and all twenty-seven claims. A separate program also tests the drawings and random placements against them.</td></tr>
 <tr><th>Not yet done</th><td>No mathematician outside the project has reviewed this work.</td></tr>
 </table>
 </section>
 <section class="text"><h2>Earlier work</h2>
 <p>The packings are not ours, and neither is the idea of pins that no piece can avoid. It has long been used for squares, as <a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7">Friedman’s survey</a> describes. Giving the pins weights is not ours either: <a href="https://doi.org/10.37236/1934">Nagamochi</a> did so in 2005, and <a href="https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/">Burns</a> and <a href="https://gus-massa.blogspot.com/2026/08/linear-programing-for-square-packing.html">Massaccesi</a> in August 2026. <a href="https://github.com/wand125/square-packing">wand125/square-packing</a> and <a href="https://github.com/sinkomr/PolyPack">PolyPack</a> have Lean proofs for related problems. <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/THEORY.md">The theory page</a> lists more.</p>
-<p>As of 26 December 2026 we have not found an earlier proof of any of these twenty-five minimum sizes in the places we searched, with one caution. <a href="https://arxiv.org/abs/2605.04850">Berthold and others</a> report that global solvers in floating-point arithmetic proved some packings of at most five regular polygons optimal, for pieces and containers with three to seven sides. They do not say which. The results here for hexagons in squares and for 5 hexagons in a hexagon may be among them. We searched the Packing Center, GitHub, arXiv, Zenodo, Crossref, part of zbMATH, Stack Exchange and MinMax Arena. We did not search MathSciNet, printed books, puzzle magazines or the Lean Zulip. If you know of one, please <a href="https://github.com/mupozg823/polygon-packing-optimality/issues">open an issue</a> and we will credit it.</p>
+<p>As of 26 December 2026 we have not found an earlier proof of any of these twenty-seven minimum sizes in the places we searched, with one caution. <a href="https://arxiv.org/abs/2605.04850">Berthold and others</a> report that global solvers in floating-point arithmetic proved some packings of at most five regular polygons optimal, for pieces and containers with three to seven sides. They do not say which. The results here for hexagons in squares and for 5 hexagons in a hexagon may be among them. We searched the Packing Center, GitHub, arXiv, Zenodo, Crossref, part of zbMATH, Stack Exchange and MinMax Arena. We did not search MathSciNet, printed books, puzzle magazines or the Lean Zulip. If you know of one, please <a href="https://github.com/mupozg823/polygon-packing-optimality/issues">open an issue</a> and we will credit it.</p>
 </section>
 <section><h2>Check it yourself</h2>
 <p class="text">Install <a href="https://lean-lang.org/install">Lean</a>, then run:</p>

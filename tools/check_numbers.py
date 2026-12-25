@@ -3,7 +3,7 @@
 1. The placed pieces have the stated side lengths, lie in the container of size s, and do not overlap.
 2. Random placements of one piece in that container always cover weight >= need,
    and the total weight is < n * need.
-   For three theorems a lighter placement is allowed if its centre and angle lie in a stored zone; it still covers >= low,
+   For four theorems a lighter placement is allowed if its centre and angle lie in a stored zone; it still covers >= low,
    and the total weight is < need + (n - 1) * low, so every piece of a packing would have to be in a zone.
 It does not read the half-planes stored in the certificates: Lean proves that those are the pieces and containers
 defined in Optima.lean. A pass is evidence that the files describe the stated problem. It is not a proof; the proof is the Lean theorem.

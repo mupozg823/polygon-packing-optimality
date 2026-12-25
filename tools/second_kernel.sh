@@ -17,7 +17,7 @@ n, full, defs = sys.argv[1], sys.argv[2], sys.argv[3:]
 assert defs
 json.dump({"export_file_path": os.path.abspath(f"out/{n}.export"), "use_stdin": False,
  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"], "unpermitted_axiom_hard_error": True,
- "num_threads": 1, "nat_extension": True, "string_extension": True, "pp_declars": [full]+defs,
+ "num_threads": int(os.environ.get("KERNEL_THREADS", "1")), "nat_extension": True, "string_extension": True, "pp_declars": [full]+defs,
  "print_success_message": True, "pp_to_stdout": True}, open(f"out/{n}.json", "w"))
 P
   "$bin/nanoda_bin" "out/$n.json" | tee "out/$n.txt"

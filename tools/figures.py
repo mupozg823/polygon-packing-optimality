@@ -22,7 +22,7 @@ def tray(d, t, k, x0, y0, pins=True):
 def gallery(name, t):
     rows = [['octindom3', 'octindom4', 'octindom5', 'octindom6'], ['hexindom3', 'hexindom4', 'hexindom6', 'penindom4', 'penindom5'],
             ['octinl4', 'octinl5', 'octinl6', 'octinl7', 'hexinl5'], ['hexinsqu3', 'hexinsqu4', 'hexinsqu5', 'linsqu3', 'hexinoct4'],
-            ['hexinhex5', 'octinhex4', 'octinoct3'], ['octintan5', 'domintan4', 'domintri5']]
+            ['hexinhex5', 'octinhex4', 'octinoct3', 'octintri4'], ['octintan5', 'penintan4', 'domintan4', 'domintri5']]
     W, k, y, o = 1200, 27, 26, []
     for r in rows:
         D = [load(x) for x in r]; w = [(max(p[0] for p in d['outline'])-min(p[0] for p in d['outline']))*k for d in D]
@@ -33,7 +33,7 @@ def gallery(name, t):
             o.append(f'<text x="{f(x)}" y="{f(y+H+23)}" font-size="15.5" font-weight="600" fill="{t["text"]}">{d["n"]} {LABEL[d["piece"]]}</text><text x="{f(x)}" y="{f(y+H+42)}" font-size="14" fill="{t["soft"]}">s = {d["s"]:.5f}</text>')
             x += a+sp
         y += H+76
-    alt = 'Twenty-five smallest containers with their packings, drawn at one scale, and the weighted points used in the proofs.'
+    alt = 'Twenty-seven smallest containers with their packings, drawn at one scale, and the weighted points used in the proofs.'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {f(y-20)}" role="img" aria-label="{alt}" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">{"".join(o)}</svg>'
 if __name__ == '__main__':
     os.makedirs(f'{ROOT}/docs/figures', exist_ok=True)

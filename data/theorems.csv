@@ -21,6 +21,8 @@ hexinhex5,5,regular hexagons,regular hexagon,\frac{8}{3},2.666666666667,24,Optim
 octinhex4,4,regular octagons,regular hexagon,\frac{33+24\sqrt2-16\sqrt3-12\sqrt6}{3},3.278145220818,126,Optima.octinhex4,Mohamed Metwalli,June 2026,https://erich-friedman.github.io/packing/octinhex/
 hexinoct4,4,regular hexagons,regular octagon,\frac{(22-\sqrt2-8\sqrt3+\sqrt6)\sqrt{2-\sqrt2}}{4},1.756300684814,176,Optima.hexinoct4,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/hexinoct/
 octinoct3,3,regular octagons,regular octagon,5-2\sqrt2,2.171572875254,32,Optima.octinoct3,Ignacio Vallejo,March 2026,https://erich-friedman.github.io/packing/octinoct/
+octintri4,4,regular octagons,equilateral triangle,\frac{11\sqrt3+7\sqrt6-3\sqrt2-6}{3},8.652115465207,54,Optima.octintri4,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/octintri/
 octintan5,5,regular octagons,right isosceles triangle,\frac{9+6\sqrt2}{2},8.742640687119,17,Optima.octintan5,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/octintan/
+penintan4,4,regular pentagons,right isosceles triangle,\frac{3\sqrt5-11+(3+3\sqrt5)\sqrt{10-2\sqrt5}}{4},4.633390080896,22,Optima.penintan4,Jonathan Viquerat,May 2026,https://erich-friedman.github.io/packing/penintan/
 domintan4,4,dominoes,right isosceles triangle,2+2\sqrt2,4.828427124746,29,Optima.domintan4,Erich Friedman,May 2026,https://erich-friedman.github.io/packing/domintan/
 domintri5,5,dominoes,equilateral triangle,2+2\sqrt3,5.464101615138,9,Optima.domintri5,Jonathan Viquerat,April 2026,https://erich-friedman.github.io/packing/domintri/
