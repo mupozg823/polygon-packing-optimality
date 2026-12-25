@@ -21,11 +21,13 @@ def convex(V):
     return [np.asarray(V, float)]
 def inside(kind, s, V): # signed margin of a vertex set (..., k, 2) in the container; for the L the caller also tests the notch
     if kind == 'ell': return s-np.abs(V).max((-1, -2))
+    if kind == 'cir': return s-np.linalg.norm(V, axis=-1).max(-1)
     from placements import container
     N, h = planes(container(kind, s)); return (h-(V@N.T).max(-2)).min(-1)
 def notch(s, C): # piece (convex) against the open quadrant x>0, y>0
     big = np.array([[0, 0], [9*s, 0], [9*s, 9*s], [0, 9*s]]); return gap(C, big)
-SIDES = {'octagon': [1]*8, 'hexagon': [1]*6, 'pentagon': [1]*5, 'domino': [2, 1, 2, 1], 'tromino': [2, 1, 1, 1, 1, 2]}
+SIDES = {'octagon': [1]*8, 'hexagon': [1]*6, 'pentagon': [1]*5, 'domino': [2, 1, 2, 1], 'tromino': [2, 1, 1, 1, 1, 2],
+         'square': [1]*4, 'tan': [1, math.sqrt(2), 1], 'tri': [1]*3}
 def side_error(piece, V): # a wrong stored rotation (cos² + sin² ≠ 1) shows up here as well
     V = np.asarray(V, float); return np.abs(np.linalg.norm(np.roll(V, -1, 0)-V, axis=1)-SIDES[piece]).max()
 def main(m):
@@ -34,8 +36,11 @@ def main(m):
         d = load(r); s, k = d['s'], d['box']; P = [convex(V) for V in d['pieces']]
         fit = min(inside(k, s, np.asarray(V)) for V in d['pieces'])
         if k == 'ell': fit = min([fit]+[notch(s, c) for q in P for c in q])
-        sep = min(gap(a, b) for p, q in itertools.combinations(P, 2) for a in p for b in q)
+        sep = min(gap(a, b) for p, q in itertools.combinations(P, 2) for a in p for b in q) if len(P) > 1 else 0.
         side = max(side_error(d['piece'], V) for V in d['pieces'])
+        if not d['points']: # the proof uses no weighted points, so only the packing is tested
+            good_row = len(P) == d['n'] and side < 1e-9 and fit > -1e-9 and sep > -1e-9; ok &= bool(good_row)
+            print(f"{r:10} sides {side:.0e} fit {fit:+.1e} gap {sep:+.1e} | packing only | {'ok' if good_row else 'FAIL'}"); continue
         need = d['need']
         W = np.array([p[2] for p in d['points']], float)/need; X = np.array([p[:2] for p in d['points']]); base = convex(PIECE[d['piece']]); allv = np.vstack(base)
         th = np.concatenate([rng.uniform(0, 2*math.pi, m), rng.integers(0, 48, m)*math.pi/24+rng.choice([0, 1e-3, -1e-3], m)])

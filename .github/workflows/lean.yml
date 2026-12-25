@@ -14,8 +14,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  files:
+    name: Files, imports and pictures fit together
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/check_files.py
+      - run: pip install --quiet numpy && python3 tools/check_numbers.py 20000
+
   build:
-    name: Build all nineteen theorems
+    name: Build every theorem
+    needs: files
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -23,8 +33,6 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           use-github-cache: false
-      - name: Placements and points agree with the statements (floating point)
-        run: pip install --quiet numpy && python3 tools/check_numbers.py 20000
       - uses: actions/upload-artifact@v7
         with:
           name: build

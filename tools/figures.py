@@ -43,5 +43,5 @@ if __name__ == '__main__':
         out[r] = dict(n=d['n'], piece=d['piece'], box=d['box'], s=d['s'], need=d['need'], outline=g(d['outline']), pieces=[g(q) for q in d['pieces']], points=[[round(a, 9), round(b, 9), w] for a, b, w in d['points']])
         body, w, h = tray(d, THEME['light'], 60, 4, 4)
         open(f'{ROOT}/docs/figures/{r}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(w+8)} {f(h+8)}" role="img" aria-label="{d["n"]} {LABEL[d["piece"]]} in the smallest {BOX[d["box"]]}">{body}</svg>')
-    out = {'rows': out, 'piece': {k: [[round(a, 9), round(b, 9)] for a, b in v] for k, v in PIECE.items()}}
+    out = {'rows': out, 'piece': {k: [[round(a, 9), round(b, 9)] for a, b in v] for k, v in PIECE.items() if k in {r[0] for r in ROWS.values()}}}
     open(f'{ROOT}/docs/data.js', 'w').write('window.PACK = '+json.dumps(out, separators=(',', ':'))+';\n')

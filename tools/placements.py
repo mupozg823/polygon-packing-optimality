@@ -3,8 +3,11 @@
 Every number is an integer combination of 1, sqrt(2), sqrt(3), ... stored in the certificate
 that Lean checks. This script only evaluates them in floating point, for the pictures and for
 an elementary sanity check. It is not part of the proof.
+A theorem whose proof does not store its packing has a file data/placements/<id>.json instead:
+each piece starts as in its Lean definition, is flipped (x, y) -> (x, -y) if `flip`, turned `angle` degrees
+counterclockwise about 0, then moved by (x, y).
 """
-import ast, glob, math, os, re
+import ast, glob, json, math, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = math.sqrt
 r2, r3, r5 = S(2), S(3), S(5)
@@ -39,10 +42,20 @@ PIECE = {
  'domino': [(-1, -.5), (1, -.5), (1, .5), (-1, .5)],
  'tromino': [_u(*p) for p in [(-.5, -.5), (1.5, -.5), (1.5, .5), (.5, .5), (.5, 1.5), (-.5, 1.5)]],
 }
+PIECE['square'] = [(-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5)]; PIECE['tan'] = [(0, 0), (1, 0), (0, 1)]; PIECE['tri'] = [(0, 0), (1, 0), (.5, r3/2)]
+LEAN = dict(PIECE, tromino=[(-1, -1), (1, -1), (1, 0), (0, 0), (0, 1), (-1, 1)]) # `ell 1`, before it is moved
+JSON = {}
+def add(d):
+    JSON[d['row']] = d; ROWS[d['row']] = (d['piece'], d['container'], d['n'], d['tex'], d['s'])
+for _f in sorted(glob.glob(f'{ROOT}/data/placements/*.json')): add(json.load(open(_f, encoding='utf-8')))
+def moved(V, p): # keeps the corners counterclockwise, starting from the same corner
+    if p.get('flip'): V = [(a, -b) for a, b in [V[0], *V[:0:-1]]]
+    t = math.radians(p['angle']); c, s = math.cos(t), math.sin(t); return [(p['x']+c*a-s*b, p['y']+s*a+c*b) for a, b in V]
 def container(kind, s):
     return {'ell': [(-s, -s), (s, -s), (s, 0), (0, 0), (0, s), (-s, s)], 'dom': [(0, 0), (2*s, 0), (2*s, s), (0, s)],
             'tan': [(0, 0), (s, 0), (0, s)], 'tri': [(0, 0), (s, 0), (s/2, s*r3/2)], 'squ': [(0, 0), (s, 0), (s, s), (0, s)],
-            'oct': [(x*s, y*s) for x, y in regular(8, math.pi/8)]}[kind]
+            'oct': [(x*s, y*s) for x, y in regular(8, math.pi/8)], 'hex': [(x*s, y*s) for x, y in regular(6)],
+            'pen': [(x*s, y*s) for x, y in regular(5, math.pi/2)], 'cir': [(s*math.cos(k*math.pi/90), s*math.sin(k*math.pi/90)) for k in range(180)]}[kind]
 def _files(row):
     for d, p in (('Pack2', 'D_'), ('PackAudit', 'C_')):
         f = [x for x in (f'{ROOT}/{d}/{p}{row}_0.lean', f'{ROOT}/{d}/{p}{row}.lean') if os.path.exists(x)]
@@ -54,6 +67,10 @@ def _value(field, x):
         return x[0][0]+x[0][1]*b+(x[1][0]+x[1][1]*b)*w
     return x[0]+x[1]*field
 def load(row):
+    if row in JSON:
+        d = JSON[row]; pts = [tuple(p) for p in d.get('points', [])]
+        return dict(row=row, n=d['n'], piece=d['piece'], box=d['container'], s=d['s'], need=d.get('need', 1), outline=container(d['container'], d['s']),
+                    pieces=[moved(LEAN[d['piece']], p) for p in d['pieces']], points=pts)
     text = next(t for t in (open(f, encoding='utf-8').read() for f in _files(row)) if 'def poses' in t)
     m = re.search(r'def p : Prob (Q2T|QP|Q2)\b', text)
     field = {'Q2': r2}.get(m[1], m[1]) if m else S(int(re.search(r'\bd := (\d+)', text)[1]))

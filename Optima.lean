@@ -17,6 +17,7 @@ import Pack2.D_penindom4
 import Pack2.D_penindom5
 import Pack2.D_domintri5
 import Pack2.D_linsqu3
+import Pack2.Defs3
 /-!
 # What is claimed
 
@@ -58,6 +59,12 @@ theorem def_tri (s : ℝ) : tri s = {z : ℂ | 0 ≤ z.im ∧ z.im ≤ √3*z.re
 theorem def_squ (s : ℝ) : squ s = {z : ℂ | 0 ≤ z.re ∧ z.re ≤ s ∧ 0 ≤ z.im ∧ z.im ≤ s} := rfl
 /-- The regular octagon of side `s`. -/
 theorem def_oct (s : ℝ) : oct s = {z : ℂ | |z.re| ≤ (1+√2)/2*s ∧ |z.im| ≤ (1+√2)/2*s ∧ |z.re + z.im| ≤ (2+√2)/2*s ∧ |z.re - z.im| ≤ (2+√2)/2*s} := rfl
+/-- The regular hexagon of side `s`; `hex 1` is `hexagon`. -/
+theorem def_hex (s : ℝ) : hex s = {z : ℂ | |z.im| ≤ √3/2*s ∧ |√3*z.re + z.im| ≤ √3*s ∧ |√3*z.re - z.im| ≤ √3*s} := rfl
+/-- The regular pentagon of side `s`; `pen 1` is `pentagon`. -/
+theorem def_pen (s : ℝ) : pen s = {z : ℂ | ∀ k : Fin 5, z.re*cos (2*π*k/5 - π/2) + z.im*sin (2*π*k/5 - π/2) ≤ s/(2*Real.tan (π / 5))} := rfl
+/-- The closed disc of radius `r`. -/
+theorem def_cir (r : ℝ) : cir r = Metric.closedBall (0 : ℂ) r := rfl
 
 /-! ## 2. The nineteen theorems -/
 theorem octinl4 : IsLeast {s : ℝ | Fits 4 octagon (ell s)} ((6+5*√2)/4) := Packing.C_octinl4.main
