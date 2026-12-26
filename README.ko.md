@@ -5,12 +5,36 @@
 같은 다각형 *n*개를 겹치지 않게 담는 가장 작은 그릇은 얼마나 작을까? 조각은 마음대로 돌려도 된다. 이 저장소는 그런 문제 스물일곱 개에 정확한 답을 준다.
 답은 모두 Lean 4 정리다. 크기 *s*에는 들어가고, 그보다 작은 크기에는 어떤 배치도 들어가지 않는다.
 
+## 결과 하나를 끝까지 따라가 보기
+
+너비가 높이의 두 배인 직사각형에 정팔각형 네 개를 넣는 문제를 보자.
+
+<img alt="가장 작은 2:1 직사각형 속 정팔각형 네 개와 가운데 높이에 놓인 흰 점 세 개" src="docs/figures/octindom4.svg" width="360">
+
+1. **주장.** 한 변이 1인 정팔각형 네 개가 높이 *s*, 너비 2*s*인 직사각형에 들어가는 가장 작은 *s*는 $\dfrac{10+7\sqrt2}{5}$ ≈ 3.979899이다.
+   조각은 돌리거나 뒤집어도 되고, 서로 닿거나 벽에 닿아도 된다. 겹치면 안 된다.
+2. **그림.** 그 높이에 들어가는 배치를 그렸으므로 *s*로 충분하다. 더 작게는 안 되는 까닭은 흰 점 세 개에 있다. 이 직사각형 안에 조금이라도 여유를 두고 놓인 팔각형은 셋 가운데 하나를 꼭 덮는데, 네 개가 들어가려면 점도 네 개가 있어야 한다.
+   [점을 피해 놓아 보기](https://mupozg823.github.io/polygon-packing-optimality/#octindom4) · [증명의 원리](#증명의-원리)
+3. **Lean으로 적은 주장.** [`octindom4`](Optima.lean#L83)는 `IsLeast {s : ℝ | Fits 4 octagon (dom s)} ((10+7*√2)/5)`이다. `Fits`, `octagon`, `dom`의 정의도 같은 파일에 있다.
+4. **인증서.** [`Pack2/D_octindom4.lean`](Pack2/D_octindom4.lean)에 배치와 점 세 개, 모든 각도와 위치를 나눈 경우의 목록이 있다. 목록을 검사하는 프로그램이 옳다는 것도 [`Pack2/K5.lean`](Pack2/K5.lean)에서 증명한다.
+5. **직접 확인.** [Lean 설치 도구](https://lean-lang.org/install)가 있으면 아래 명령이 이 인증서 하나를 검사하고, 증명한 문장과 쓰인 공리를 보여 준다.
+
+   ```sh
+   git clone https://github.com/mupozg823/polygon-packing-optimality
+   cd polygon-packing-optimality
+   lake exe cache get              # 미리 컴파일된 Mathlib
+   lake build Pack2.D_octindom4    # 인증서와 검사 프로그램
+   printf 'import Pack2.D_octindom4\n#check @Packing.D_octindom4.main\n#print axioms Packing.D_octindom4.main\n' | lake env lean --stdin
+   ```
+
+아래 표에는 스물일곱 개 모두에 같은 링크가 있다. 다른 문제를 확인하려면 `lake build` 뒤에 그 인증서의 경로를 적되, 빗금은 점으로 바꾸고 `.lean`은 뺀다.
+
+## 결과
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/gallery-dark.svg">
   <img alt="가장 작은 그릇 스물일곱 개와 배치, 그리고 증명에 쓴 무게 점" src="docs/figures/gallery-light.svg">
 </picture>
-
-## 결과
 
 정다각형의 한 변은 1, 도미노는 1 × 2, L 트로미노는 단위 정사각형 셋이다. 조각은 뒤집어도 된다. 여기 나오는 조각은 모두 뒤집은 모양이 원래와 같아서 결과는 달라지지 않는다. 그림의 흰 점이 증명에 쓰는 점이다.
 
@@ -19,63 +43,63 @@
 
 *s*는 짧은 변이다.
 
-| 조각 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
+| 조각 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | Lean 정리와 인증서 |
 |---|---|---|---|---|
-| [정팔각형 3개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2}$ | 3.513670 | Aapo Lipponen, July 2026 | [`octindom3`](Pack2/D_octindom3.lean) |
-| [정팔각형 4개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{10+7\sqrt2}{5}$ | 3.979899 | Aapo Lipponen, July 2026 | [`octindom4`](Pack2/D_octindom4.lean) |
-| [정팔각형 5개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{13+9\sqrt2}{6}$ | 4.287987 | Jonathan Viquerat, May 2026 | [`octindom5`](Pack2/D_octindom5.lean) |
-| [정팔각형 6개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{16+11\sqrt2}{7}$ | 4.508050 | Jonathan Viquerat, May 2026 | [`octindom6`](Pack2/D_octindom6.lean) |
-| [정육각형 3개](https://erich-friedman.github.io/packing/hexindom/) | $6-2\sqrt3$ | 2.535898 | Jonathan Viquerat, April 2026 | [`hexindom3`](Pack2/D_hexindom3.lean) |
-| [정육각형 4개](https://erich-friedman.github.io/packing/hexindom/) | $22-11\sqrt3$ | 2.947441 | Jonathan Viquerat, April 2026 | [`hexindom4`](Pack2/D_hexindom4.lean) |
-| [정육각형 6개](https://erich-friedman.github.io/packing/hexindom/) | $\dfrac{315-42\sqrt3}{71}$ | 3.412026 | Jonathan Viquerat, April 2026 | [`hexindom6`](Pack2/D_hexindom6.lean) |
-| [정오각형 4개](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(723+363\sqrt5)\sqrt{10-2\sqrt5}-1220-236\sqrt5}{796}$ | 2.337396 | Jonathan Viquerat, May 2026 | [`penindom4`](Pack2/D_penindom4.lean) |
-| [정오각형 5개](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(54+32\sqrt5)\sqrt{10-2\sqrt5}-105-\sqrt5}{76}$ | 2.473151 | Jonathan Viquerat, May 2026 | [`penindom5`](Pack2/D_penindom5.lean) |
+| [정팔각형 3개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2}$ | 3.513670 | Aapo Lipponen, July 2026 | [`octindom3`](Optima.lean#L82), [인증서](Pack2/D_octindom3.lean) |
+| [정팔각형 4개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{10+7\sqrt2}{5}$ | 3.979899 | Aapo Lipponen, July 2026 | [`octindom4`](Optima.lean#L83), [인증서](Pack2/D_octindom4.lean) |
+| [정팔각형 5개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{13+9\sqrt2}{6}$ | 4.287987 | Jonathan Viquerat, May 2026 | [`octindom5`](Optima.lean#L84), [인증서](Pack2/D_octindom5.lean) |
+| [정팔각형 6개](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{16+11\sqrt2}{7}$ | 4.508050 | Jonathan Viquerat, May 2026 | [`octindom6`](Optima.lean#L85), [인증서](Pack2/D_octindom6.lean) |
+| [정육각형 3개](https://erich-friedman.github.io/packing/hexindom/) | $6-2\sqrt3$ | 2.535898 | Jonathan Viquerat, April 2026 | [`hexindom3`](Optima.lean#L88), [인증서](Pack2/D_hexindom3.lean) |
+| [정육각형 4개](https://erich-friedman.github.io/packing/hexindom/) | $22-11\sqrt3$ | 2.947441 | Jonathan Viquerat, April 2026 | [`hexindom4`](Optima.lean#L89), [인증서](Pack2/D_hexindom4.lean) |
+| [정육각형 6개](https://erich-friedman.github.io/packing/hexindom/) | $\dfrac{315-42\sqrt3}{71}$ | 3.412026 | Jonathan Viquerat, April 2026 | [`hexindom6`](Optima.lean#L90), [인증서](Pack2/D_hexindom6.lean) |
+| [정오각형 4개](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(723+363\sqrt5)\sqrt{10-2\sqrt5}-1220-236\sqrt5}{796}$ | 2.337396 | Jonathan Viquerat, May 2026 | [`penindom4`](Optima.lean#L92), [인증서](Pack2/D_penindom4.lean) |
+| [정오각형 5개](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(54+32\sqrt5)\sqrt{10-2\sqrt5}-105-\sqrt5}{76}$ | 2.473151 | Jonathan Viquerat, May 2026 | [`penindom5`](Optima.lean#L93), [인증서](Pack2/D_penindom5.lean) |
 
 ### 정사각형 셋으로 된 L
 
 *s*는 정사각형 하나의 변이다.
 
-| 조각 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
+| 조각 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | Lean 정리와 인증서 |
 |---|---|---|---|---|
-| [정팔각형 4개](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{6+5\sqrt2}{4}$ | 3.267767 | Jonathan Viquerat, June 2026 | [`octinl4`](PackAudit/C_octinl4.lean) |
-| [정팔각형 5개](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{5+4\sqrt2}{3}$ | 3.552285 | Jonathan Viquerat, June 2026 | [`octinl5`](PackAudit/C_octinl5.lean) |
-| [정팔각형 6개](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{4\sqrt2}{3}$ | 3.885618 | Jonathan Viquerat, June 2026 | [`octinl6`](PackAudit/C_octinl6.lean) |
-| [정팔각형 7개](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{3\sqrt2}{2}$ | 4.121320 | Jonathan Viquerat, June 2026 | [`octinl7`](PackAudit/C_octinl7.lean) |
-| [정육각형 5개](https://erich-friedman.github.io/packing/hexinL/) | $\dfrac{3\sqrt3}{2}$ | 2.598076 | Jonathan Viquerat, June 2026 | [`hexinl5`](PackAudit/C_hexinl5.lean) |
+| [정팔각형 4개](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{6+5\sqrt2}{4}$ | 3.267767 | Jonathan Viquerat, June 2026 | [`octinl4`](Optima.lean#L78), [인증서](PackAudit/C_octinl4.lean) |
+| [정팔각형 5개](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{5+4\sqrt2}{3}$ | 3.552285 | Jonathan Viquerat, June 2026 | [`octinl5`](Optima.lean#L79), [인증서](PackAudit/C_octinl5.lean) |
+| [정팔각형 6개](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{4\sqrt2}{3}$ | 3.885618 | Jonathan Viquerat, June 2026 | [`octinl6`](Optima.lean#L80), [인증서](PackAudit/C_octinl6.lean) |
+| [정팔각형 7개](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{3\sqrt2}{2}$ | 4.121320 | Jonathan Viquerat, June 2026 | [`octinl7`](Optima.lean#L81), [인증서](PackAudit/C_octinl7.lean) |
+| [정육각형 5개](https://erich-friedman.github.io/packing/hexinL/) | $\dfrac{3\sqrt3}{2}$ | 2.598076 | Jonathan Viquerat, June 2026 | [`hexinl5`](Optima.lean#L91), [인증서](PackAudit/C_hexinl5.lean) |
 
 ### 정사각형
 
 *s*는 변의 길이다.
 
-| 조각 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
+| 조각 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | Lean 정리와 인증서 |
 |---|---|---|---|---|
-| [정육각형 3개](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{54-9\sqrt3}{11}$ | 3.491958 | Maurizio Morandi, March 2026 | [`hexinsqu3`](Pack2/D_hexinsqu3.lean) |
-| [정육각형 4개](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{7\sqrt2-\sqrt6}{2}$ | 3.725003 | Maurizio Morandi, March 2026 | [`hexinsqu4`](Pack2/D_hexinsqu4.lean) |
-| [정육각형 5개](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{21-7\sqrt3}{2}$ | 4.437822 | Maurizio Morandi, March 2026 | [`hexinsqu5`](Pack2/D_hexinsqu5.lean) |
-| [L 트로미노 3개](https://erich-friedman.github.io/packing/linsqu/) | $\dfrac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
+| [정육각형 3개](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{54-9\sqrt3}{11}$ | 3.491958 | Maurizio Morandi, March 2026 | [`hexinsqu3`](Optima.lean#L97), [인증서](Pack2/D_hexinsqu3.lean) |
+| [정육각형 4개](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{7\sqrt2-\sqrt6}{2}$ | 3.725003 | Maurizio Morandi, March 2026 | [`hexinsqu4`](Optima.lean#L98), [인증서](Pack2/D_hexinsqu4.lean) |
+| [정육각형 5개](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{21-7\sqrt3}{2}$ | 4.437822 | Maurizio Morandi, March 2026 | [`hexinsqu5`](Optima.lean#L99), [인증서](Pack2/D_hexinsqu5.lean) |
+| [L 트로미노 3개](https://erich-friedman.github.io/packing/linsqu/) | $\dfrac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Optima.lean#L96), [인증서](Pack2/D_linsqu3.lean) |
 
 ### 정육각형과 정팔각형
 
 *s*는 그릇의 변이다.
 
-| 조각 | 그릇 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
+| 조각 | 그릇 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | Lean 정리와 인증서 |
 |---|---|---|---|---|---|
-| [정육각형 5개](https://erich-friedman.github.io/packing/hexinhex/) | 정육각형 | $\dfrac{8}{3}$ | 2.666667 | Erich Friedman, March 2015 | [`hexinhex5`](Pack2/D_hexinhex5.lean) |
-| [정팔각형 4개](https://erich-friedman.github.io/packing/octinhex/) | 정육각형 | $\dfrac{33+24\sqrt2-16\sqrt3-12\sqrt6}{3}$ | 3.278145 | Mohamed Metwalli, June 2026 | [`octinhex4`](Pack2/D_octinhex4.lean) |
-| [정육각형 4개](https://erich-friedman.github.io/packing/hexinoct/) | 정팔각형 | $\dfrac{(22-\sqrt2-8\sqrt3+\sqrt6)\sqrt{2-\sqrt2}}{4}$ | 1.756301 | Jonathan Viquerat, May 2026 | [`hexinoct4`](Pack2/D_hexinoct4.lean) |
-| [정팔각형 3개](https://erich-friedman.github.io/packing/octinoct/) | 정팔각형 | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
+| [정육각형 5개](https://erich-friedman.github.io/packing/hexinhex/) | 정육각형 | $\dfrac{8}{3}$ | 2.666667 | Erich Friedman, March 2015 | [`hexinhex5`](Optima.lean#L100), [인증서](Pack2/D_hexinhex5.lean) |
+| [정팔각형 4개](https://erich-friedman.github.io/packing/octinhex/) | 정육각형 | $\dfrac{33+24\sqrt2-16\sqrt3-12\sqrt6}{3}$ | 3.278145 | Mohamed Metwalli, June 2026 | [`octinhex4`](Optima.lean#L102), [인증서](Pack2/D_octinhex4.lean) |
+| [정육각형 4개](https://erich-friedman.github.io/packing/hexinoct/) | 정팔각형 | $\dfrac{(22-\sqrt2-8\sqrt3+\sqrt6)\sqrt{2-\sqrt2}}{4}$ | 1.756301 | Jonathan Viquerat, May 2026 | [`hexinoct4`](Optima.lean#L101), [인증서](Pack2/D_hexinoct4.lean) |
+| [정팔각형 3개](https://erich-friedman.github.io/packing/octinoct/) | 정팔각형 | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Optima.lean#L87), [인증서](Pack2/D_octinoct3.lean) |
 
 ### 삼각형
 
 *s*는 변의 길이다. 직각이등변삼각형에서는 길이가 같은 두 변 가운데 하나다.
 
-| 조각 | 그릇 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | 증명 |
+| 조각 | 그릇 | 가장 작은 *s*(정확한 값) | 소수 | 배치를 찾은 사람 | Lean 정리와 인증서 |
 |---|---|---|---|---|---|
-| [정팔각형 4개](https://erich-friedman.github.io/packing/octintri/) | 정삼각형 | $\dfrac{11\sqrt3+7\sqrt6-3\sqrt2-6}{3}$ | 8.652115 | Jonathan Viquerat, May 2026 | [`octintri4`](Pack2/D_octintri4.lean) |
-| [정팔각형 5개](https://erich-friedman.github.io/packing/octintan/) | 직각이등변삼각형 | $\dfrac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Pack2/D_octintan5.lean) |
-| [정오각형 4개](https://erich-friedman.github.io/packing/penintan/) | 직각이등변삼각형 | $\dfrac{3\sqrt5-11+(3+3\sqrt5)\sqrt{10-2\sqrt5}}{4}$ | 4.633390 | Jonathan Viquerat, May 2026 | [`penintan4`](Pack2/D_penintan4.lean) |
-| [도미노 4개](https://erich-friedman.github.io/packing/domintan/) | 직각이등변삼각형 | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026. 같은 값이 [단위 정사각형 8개](https://erich-friedman.github.io/packing/squintan/) 배치로 먼저 실려 있었다: Erich Friedman, March 2005 | [`domintan4`](PackAudit/C_domintan4.lean) |
-| [도미노 5개](https://erich-friedman.github.io/packing/domintri/) | 정삼각형 | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026. 같은 값이 [단위 정사각형 10개](https://erich-friedman.github.io/packing/squintri/) 배치로 먼저 실려 있었다: Erich Friedman, 1997 | [`domintri5`](Pack2/D_domintri5.lean) |
+| [정팔각형 4개](https://erich-friedman.github.io/packing/octintri/) | 정삼각형 | $\dfrac{11\sqrt3+7\sqrt6-3\sqrt2-6}{3}$ | 8.652115 | Jonathan Viquerat, May 2026 | [`octintri4`](Optima.lean#L103), [인증서](Pack2/D_octintri4.lean) |
+| [정팔각형 5개](https://erich-friedman.github.io/packing/octintan/) | 직각이등변삼각형 | $\dfrac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Optima.lean#L86), [인증서](Pack2/D_octintan5.lean) |
+| [정오각형 4개](https://erich-friedman.github.io/packing/penintan/) | 직각이등변삼각형 | $\dfrac{3\sqrt5-11+(3+3\sqrt5)\sqrt{10-2\sqrt5}}{4}$ | 4.633390 | Jonathan Viquerat, May 2026 | [`penintan4`](Optima.lean#L104), [인증서](Pack2/D_penintan4.lean) |
+| [도미노 4개](https://erich-friedman.github.io/packing/domintan/) | 직각이등변삼각형 | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026. 같은 값이 [단위 정사각형 8개](https://erich-friedman.github.io/packing/squintan/) 배치로 먼저 실려 있었다: Erich Friedman, March 2005 | [`domintan4`](Optima.lean#L94), [인증서](PackAudit/C_domintan4.lean) |
+| [도미노 5개](https://erich-friedman.github.io/packing/domintri/) | 정삼각형 | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026. 같은 값이 [단위 정사각형 10개](https://erich-friedman.github.io/packing/squintri/) 배치로 먼저 실려 있었다: Erich Friedman, 1997 | [`domintri5`](Optima.lean#L95), [인증서](Pack2/D_domintri5.lean) |
 <!-- /table -->
 
 배치는 표에 적힌 사람들이 찾았고 [Erich Friedman의 Packing Center](https://erich-friedman.github.io/packing/)에 실려 있다. 이 저장소가 더한 것은 그보다 작게는 안 된다는 증명이다.
@@ -84,11 +108,23 @@
 
 [`Theory.lean`](Theory.lean)은 조각과 그릇을 하나로 정하지 않은 정리를 증명한다. 말로 푼 설명과 짧은 증명은 [`THEORY.md`](THEORY.md)에 있다(영어).
 
-- **두 조각.** 그릇이 한 점에 대해 대칭이면, 볼록한 조각 두 개가 들어간다는 말은 조각 하나가 그 점을 내부에 두지 않고 들어간다는 말과 같다. 뒤집은 것도 같은 조각으로 치면 몇 차원에서든 성립한다.
-- **원판 속 직사각형 두 개.** 0 < *b* ≤ *a*이면 *a* × *b* 직사각형 두 개를 담는 가장 작은 원판의 반지름은 √((*a*/2)² + *b*²)이다.
-- **직사각형 속 정팔각형, 몇 개든.** 높이 *H*가 11/3 이상 (5 + 3√2)/2 이하이면 정팔각형 *n* ≥ 1개의 가장 작은 너비는 (*n* − 1)(3 + 2√2 − *H*) + 1 + √2이다. 인증서를 쓰지 않으며, 표의 2:1 직사각형 속 4·5·6개가 여기서도 나온다.
-- **직사각형 속 정육각형, 몇 개든.** 같은 꼴의 식이 두 개다. *H*가 5√3 − 6 이상 7√3/4 이하이고 *n* ≥ 2이면 (*n* − 1)(3 − *H*/√3) + 2이고, (12 − 3√3)/2 이상 2√3 미만이고 *n* ≥ 1이면 √3((*n* − 1)(4 − *H*) + 1)이다. 표의 2:1 직사각형 속 4개와 6개가 여기서도 나온다.
-- **무게 점으로 안 되는 경우.** 그릇 안에 여유 있게 놓인 조각이 *m*개 있고 어느 점도 그 가운데 *k* ≥ 1개보다 많이 들지 않는다고 하자. *m* ≥ *nk*이면 아래에서 쓰는 두 가지, 곧 총무게가 *n*보다 작다는 것과 여유 있는 조각마다 무게 1 이상을 덮는다는 것을 함께 만족하는 점과 무게는 없다. 두 가지 말고 다른 것을 더 쓰는 증명까지 막는 것은 아니다.
+- **두 조각.** 그릇이 한 점에 대해 대칭이면, 볼록한 조각 두 개가 들어간다는 말은 조각 하나가 그 점을 내부에 두지 않고 들어간다는 말과 같다. 뒤집은 것도 같은 조각으로 치면 몇 차원에서든 성립한다. Lean: [`two_pieces`](Theory.lean#L24)
+- **원판 속 직사각형 두 개.** 0 < *b* ≤ *a*이면 *a* × *b* 직사각형 두 개를 담는 가장 작은 원판의 반지름은 √((*a*/2)² + *b*²)이다. Lean: [`two_rectangles_in_disc`](Theory.lean#L137)
+- **직사각형 속 정팔각형, 몇 개든.** 높이 *H*가 11/3 이상 (5 + 3√2)/2 이하이면 정팔각형 *n* ≥ 1개의 가장 작은 너비는 (*n* − 1)(3 + 2√2 − *H*) + 1 + √2이다. 인증서를 쓰지 않으며, 표의 2:1 직사각형 속 4·5·6개가 여기서도 나온다. Lean: [`octagons_in_rectangle`](Theory.lean#L242), [`octagons_in_domino`](Theory.lean#L250)
+- **직사각형 속 정육각형, 몇 개든.** 같은 꼴의 식이 두 개다. *H*가 5√3 − 6 이상 7√3/4 이하이고 *n* ≥ 2이면 (*n* − 1)(3 − *H*/√3) + 2이고, (12 − 3√3)/2 이상 2√3 미만이고 *n* ≥ 1이면 √3((*n* − 1)(4 − *H*) + 1)이다. 표의 2:1 직사각형 속 4개와 6개가 여기서도 나온다. Lean: [`hexagons_in_rectangle`](Theory.lean#L258), [`hexagons_in_higher_rectangle`](Theory.lean#L263), [`hexagons_in_domino`](Theory.lean#L267)
+- **무게 점으로 안 되는 경우.** 그릇 안에 여유 있게 놓인 조각이 *m*개 있고 어느 점도 그 가운데 *k* ≥ 1개보다 많이 들지 않는다고 하자. *m* ≥ *nk*이면 아래에서 쓰는 두 가지, 곧 총무게가 *n*보다 작다는 것과 여유 있는 조각마다 무게 1 이상을 덮는다는 것을 함께 만족하는 점과 무게는 없다. 두 가지 말고 다른 것을 더 쓰는 증명까지 막는 것은 아니다. Lean: [`no_weight_proof`](Theory.lean#L100)
+
+Lean에서는 자연수 *n*을 모두 쓸 수 있도록 조각 수를 *n* + 1이나 *n* + 2로 적었다. 볼록한 조각이면 어느 것에나 쓰는 공통 단계는 [`chain_exact`](Theory.lean#L231)이다.
+
+### 증명한 것과 아닌 것
+
+| | |
+|---|---|
+| **Lean으로 증명한 것** | 표의 가장 작은 크기 스물일곱 개와 `Theory.lean`의 정리 열네 개. 조각이 몇 개든 쓰는 식은 함께 적은 높이에서만 증명했다. |
+| **셈으로만 확인한 것** | `THEORY.md` [5절의 마지막 표](THEORY.md#5-one-row-of-points-an-exact-value-for-every-number-of-pieces)에 있는 정사각형, 정십각형, 정십이각형의 높이와 정육각형, 정팔각형의 다른 높이. 같은 절에서 정팔각형을 높이 3.657에 넣어 본 탐색. 소개 쪽의 각도 곡선, 색칠한 지도, 가장 가벼운 자리. |
+| **반올림한 것** | ≈ 뒤와 「소수」 칸의 수. 정리는 정확한 식에 대한 것이다. |
+| **여기에 증명이 없는 것** | 2:1 직사각형 속 정육각형 5개와 정팔각형 7개 이상. 위에 적은 범위 밖의 높이(표에 있는 줄은 빼고). |
+| **다른 사람이 찾은 것** | 배치, 곧 표에 적힌 크기. 여기서 더한 것은 그보다 작게는 안 된다는 증명이다. |
 
 ## 증명의 원리
 
@@ -114,9 +150,13 @@
 
 ## 직접 확인하기
 
+[Lean 설치 도구](https://lean-lang.org/install)가 필요하다.
+
 ```sh
+git clone https://github.com/mupozg823/polygon-packing-optimality
+cd polygon-packing-optimality
 lake exe cache get
-lake build                          # 정리 스물일곱 개
+lake build                          # 정리 스물일곱 개, GitHub의 기기 한 대로 15시간쯤
 tools/second_kernel.sh octindom4    # 정리 하나를 다른 커널로 다시
 python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
 ```
@@ -136,6 +176,7 @@ python3 tools/angles.py && python3 tools/figures.py && python3 tools/pages.py
 - Lean은 증명을 만든 기기에서 정리 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. GitHub의 기기에서도 스물일곱 개 모두 통과했다([공개 실행 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313), 커밋 4541912). 첫 시도에서 작업 하나가 Lean 설치 파일을 받지 못했고(HTTP 503), 두 번째 시도에서 같은 커밋으로 그 작업과 뒤따르는 작업을 돌렸다.
 - Rust로 따로 만든 검사기 `nanoda`도 같은 공개 실행에서 스물일곱 개를 모두 받아들였다. 정리마다 걸린 시간과 파일 크기는 앞선 [공개 실행 51856146953](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953)에서 읽어 [`data/costs.csv`](data/costs.csv)에 적었다.
 - [`Theory.lean`](Theory.lean)의 일반 정리 열네 개도 같은 공개 실행에서 두 검사를 모두 통과했다. 말로 푼 설명은 [`THEORY.md`](THEORY.md)에 있다.
+- 간단한 수치 시험도 했다. 스물일곱 개 모두에서 배치, 변의 길이, 무작위로 놓은 조각이 정리 문장과 맞았다. 문장이 뜻대로 적혔는지 보는 시험이고 증명은 아니다.
 - 2026년 12월 27일에 다른 AI 모델 둘(GPT, Gemini)이 서로의 결과를 보지 않고 정리 문장, 그림 자료, 설명 글을 대조했다. 정리 문장과 자료에서는 흠을 찾지 못했다. 설명 글에서는 잘못을 찾았고 고쳤다. 이 대조는 증명도 외부 심사도 아니다.
 - 외부 수학자의 심사는 아직 받지 않았다.
 - 조사일인 2026년 12월 26일 기준으로 이 스물일곱 값의 앞선 증명을 찾지 못했다. 다만 [Berthold 등(2026)](https://arxiv.org/abs/2605.04850)은 부동소수로 셈하는 전역 최적화 프로그램이 정삼각형부터 정칠각형까지의 조각과 그릇에서 조각 1~2개, 그리고 5개 이하의 몇 경우에 최적성을 보였다고 적었다. 어느 경우인지는 적지 않았다. `hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`가 그 안에 있을 수 있다. 찾아본 곳은 Packing Center, GitHub, arXiv, Zenodo, Crossref, zbMATH 일부, Stack Exchange, MinMax Arena다. MathSciNet, 종이책, 퍼즐 잡지, Lean Zulip은 보지 못했다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.

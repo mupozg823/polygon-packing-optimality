@@ -26,4 +26,7 @@ csv = {l.split(',')[0] for l in read('data/theorems.csv').splitlines()[1:]}
 for what, s in (('axiom checks in Optima.lean', axioms), ('second-kernel list in lean.yml', kernel), ('data/theorems.csv', csv), ('pictures', set(ROWS))):
     if what.startswith('second'): need(general <= s, f'not in lean.yml: {sorted(general-s)}'); s = s-general
     need(s == claims, f'{what} and the theorems differ: {sorted(s ^ claims)}')
+for p in ('README.md', 'README.ko.md', 'docs/index.html'): # links to a line of a Lean file; tools/pages.py sets them
+    t = read(p); links = [(a, b, c) for a, b, c in re.findall(r'\[`(\w+)`\]\((Optima|Theory)\.lean#L(\d+)\)', t)]+[(c, a, b) for a, b, c in re.findall(r'(Optima|Theory)\.lean#L(\d+)"><code>(\w+)<', t)]
+    need(links and all(read(f'{f}.lean').splitlines()[int(n)-1].startswith(f'theorem {x} ') for x, f, n in links), f'{p} links to a wrong line of a Lean file; run python3 tools/pages.py')
 print('\n'.join(bad) or f'{len(seen)} Lean files, {len(claims)} theorems: ok'); sys.exit(bool(bad))

@@ -7,12 +7,36 @@ questions exactly. Each answer is a theorem in Lean 4: the packing fits at size 
 
 **[Move a piece and try to miss the pins](https://mupozg823.github.io/polygon-packing-optimality/)** · [한국어](README.ko.md)
 
+## Follow one result to its proof
+
+Take four regular octagons in a rectangle twice as wide as high.
+
+<img alt="Four octagons in the smallest 2:1 rectangle, with three white points at half height" src="docs/figures/octindom4.svg" width="360">
+
+1. **The claim.** The least height *s* at which four regular octagons of side 1 fit in a rectangle of height *s* and width 2*s* is $\dfrac{10+7\sqrt2}{5}$ ≈ 3.979899.
+   The octagons may be turned and flipped, and they may touch each other and the walls. They may not overlap.
+2. **The picture.** It shows a packing at that height, so *s* is enough. The three white points are the reason nothing smaller works: every octagon in this rectangle with a little
+   room to spare covers one of them, and four octagons would need four. [Try to miss them](https://mupozg823.github.io/polygon-packing-optimality/#octindom4), or read [how the proof works](#how-a-proof-works).
+3. **The claim in Lean.** [`octindom4`](Optima.lean#L83) says `IsLeast {s : ℝ | Fits 4 octagon (dom s)} ((10+7*√2)/5)`. The same file spells out `Fits`, `octagon` and `dom`.
+4. **The certificate.** [`Pack2/D_octindom4.lean`](Pack2/D_octindom4.lean) holds the packing, the three points and the list of cases for every angle and position. The program that checks the list is itself proved correct, in [`Pack2/K5.lean`](Pack2/K5.lean).
+5. **Check it.** With [Lean's installer](https://lean-lang.org/install) in place, this checks the one certificate and prints the statement and the axioms it uses:
+
+   ```sh
+   git clone https://github.com/mupozg823/polygon-packing-optimality
+   cd polygon-packing-optimality
+   lake exe cache get              # Mathlib, already compiled
+   lake build Pack2.D_octindom4    # the certificate and the checker
+   printf 'import Pack2.D_octindom4\n#check @Packing.D_octindom4.main\n#print axioms Packing.D_octindom4.main\n' | lake env lean --stdin
+   ```
+
+The table below gives the same links for all twenty-seven. For another one, put the path of its certificate after `lake build`, with a dot for the slash and without `.lean`.
+
+## Results
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/gallery-dark.svg">
   <img alt="The twenty-seven smallest containers with their packings, drawn at one scale, and the weighted points used in the proofs" src="docs/figures/gallery-light.svg">
 </picture>
-
-## Results
 
 Octagons, hexagons and pentagons are regular with side 1, a domino is 1 × 2, and an L-tromino is three unit squares. Mirror images are allowed as well. For these pieces that changes nothing, because each of them is its own mirror image. The white points in the pictures
 are the ones the proofs use.
@@ -22,63 +46,63 @@ are the ones the proofs use.
 
 *s* is the short side.
 
-| Pieces | Smallest *s*, exactly | ≈ | Packing found by | Proof |
+| Pieces | Smallest *s*, exactly | ≈ | Packing found by | Theorem and certificate in Lean |
 |---|---|---|---|---|
-| [3 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2}$ | 3.513670 | Aapo Lipponen, July 2026 | [`octindom3`](Pack2/D_octindom3.lean) |
-| [4 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{10+7\sqrt2}{5}$ | 3.979899 | Aapo Lipponen, July 2026 | [`octindom4`](Pack2/D_octindom4.lean) |
-| [5 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{13+9\sqrt2}{6}$ | 4.287987 | Jonathan Viquerat, May 2026 | [`octindom5`](Pack2/D_octindom5.lean) |
-| [6 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{16+11\sqrt2}{7}$ | 4.508050 | Jonathan Viquerat, May 2026 | [`octindom6`](Pack2/D_octindom6.lean) |
-| [3 hexagons](https://erich-friedman.github.io/packing/hexindom/) | $6-2\sqrt3$ | 2.535898 | Jonathan Viquerat, April 2026 | [`hexindom3`](Pack2/D_hexindom3.lean) |
-| [4 hexagons](https://erich-friedman.github.io/packing/hexindom/) | $22-11\sqrt3$ | 2.947441 | Jonathan Viquerat, April 2026 | [`hexindom4`](Pack2/D_hexindom4.lean) |
-| [6 hexagons](https://erich-friedman.github.io/packing/hexindom/) | $\dfrac{315-42\sqrt3}{71}$ | 3.412026 | Jonathan Viquerat, April 2026 | [`hexindom6`](Pack2/D_hexindom6.lean) |
-| [4 pentagons](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(723+363\sqrt5)\sqrt{10-2\sqrt5}-1220-236\sqrt5}{796}$ | 2.337396 | Jonathan Viquerat, May 2026 | [`penindom4`](Pack2/D_penindom4.lean) |
-| [5 pentagons](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(54+32\sqrt5)\sqrt{10-2\sqrt5}-105-\sqrt5}{76}$ | 2.473151 | Jonathan Viquerat, May 2026 | [`penindom5`](Pack2/D_penindom5.lean) |
+| [3 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{3+\sqrt2+(2+\sqrt2)\sqrt{2-\sqrt2}}{2}$ | 3.513670 | Aapo Lipponen, July 2026 | [`octindom3`](Optima.lean#L82), [certificate](Pack2/D_octindom3.lean) |
+| [4 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{10+7\sqrt2}{5}$ | 3.979899 | Aapo Lipponen, July 2026 | [`octindom4`](Optima.lean#L83), [certificate](Pack2/D_octindom4.lean) |
+| [5 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{13+9\sqrt2}{6}$ | 4.287987 | Jonathan Viquerat, May 2026 | [`octindom5`](Optima.lean#L84), [certificate](Pack2/D_octindom5.lean) |
+| [6 octagons](https://erich-friedman.github.io/packing/octindom/) | $\dfrac{16+11\sqrt2}{7}$ | 4.508050 | Jonathan Viquerat, May 2026 | [`octindom6`](Optima.lean#L85), [certificate](Pack2/D_octindom6.lean) |
+| [3 hexagons](https://erich-friedman.github.io/packing/hexindom/) | $6-2\sqrt3$ | 2.535898 | Jonathan Viquerat, April 2026 | [`hexindom3`](Optima.lean#L88), [certificate](Pack2/D_hexindom3.lean) |
+| [4 hexagons](https://erich-friedman.github.io/packing/hexindom/) | $22-11\sqrt3$ | 2.947441 | Jonathan Viquerat, April 2026 | [`hexindom4`](Optima.lean#L89), [certificate](Pack2/D_hexindom4.lean) |
+| [6 hexagons](https://erich-friedman.github.io/packing/hexindom/) | $\dfrac{315-42\sqrt3}{71}$ | 3.412026 | Jonathan Viquerat, April 2026 | [`hexindom6`](Optima.lean#L90), [certificate](Pack2/D_hexindom6.lean) |
+| [4 pentagons](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(723+363\sqrt5)\sqrt{10-2\sqrt5}-1220-236\sqrt5}{796}$ | 2.337396 | Jonathan Viquerat, May 2026 | [`penindom4`](Optima.lean#L92), [certificate](Pack2/D_penindom4.lean) |
+| [5 pentagons](https://erich-friedman.github.io/packing/penindom/) | $\dfrac{(54+32\sqrt5)\sqrt{10-2\sqrt5}-105-\sqrt5}{76}$ | 2.473151 | Jonathan Viquerat, May 2026 | [`penindom5`](Optima.lean#L93), [certificate](Pack2/D_penindom5.lean) |
 
 ### In an L made of three squares
 
 *s* is the side of one square.
 
-| Pieces | Smallest *s*, exactly | ≈ | Packing found by | Proof |
+| Pieces | Smallest *s*, exactly | ≈ | Packing found by | Theorem and certificate in Lean |
 |---|---|---|---|---|
-| [4 octagons](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{6+5\sqrt2}{4}$ | 3.267767 | Jonathan Viquerat, June 2026 | [`octinl4`](PackAudit/C_octinl4.lean) |
-| [5 octagons](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{5+4\sqrt2}{3}$ | 3.552285 | Jonathan Viquerat, June 2026 | [`octinl5`](PackAudit/C_octinl5.lean) |
-| [6 octagons](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{4\sqrt2}{3}$ | 3.885618 | Jonathan Viquerat, June 2026 | [`octinl6`](PackAudit/C_octinl6.lean) |
-| [7 octagons](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{3\sqrt2}{2}$ | 4.121320 | Jonathan Viquerat, June 2026 | [`octinl7`](PackAudit/C_octinl7.lean) |
-| [5 hexagons](https://erich-friedman.github.io/packing/hexinL/) | $\dfrac{3\sqrt3}{2}$ | 2.598076 | Jonathan Viquerat, June 2026 | [`hexinl5`](PackAudit/C_hexinl5.lean) |
+| [4 octagons](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{6+5\sqrt2}{4}$ | 3.267767 | Jonathan Viquerat, June 2026 | [`octinl4`](Optima.lean#L78), [certificate](PackAudit/C_octinl4.lean) |
+| [5 octagons](https://erich-friedman.github.io/packing/octinL/) | $\dfrac{5+4\sqrt2}{3}$ | 3.552285 | Jonathan Viquerat, June 2026 | [`octinl5`](Optima.lean#L79), [certificate](PackAudit/C_octinl5.lean) |
+| [6 octagons](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{4\sqrt2}{3}$ | 3.885618 | Jonathan Viquerat, June 2026 | [`octinl6`](Optima.lean#L80), [certificate](PackAudit/C_octinl6.lean) |
+| [7 octagons](https://erich-friedman.github.io/packing/octinL/) | $2+\dfrac{3\sqrt2}{2}$ | 4.121320 | Jonathan Viquerat, June 2026 | [`octinl7`](Optima.lean#L81), [certificate](PackAudit/C_octinl7.lean) |
+| [5 hexagons](https://erich-friedman.github.io/packing/hexinL/) | $\dfrac{3\sqrt3}{2}$ | 2.598076 | Jonathan Viquerat, June 2026 | [`hexinl5`](Optima.lean#L91), [certificate](PackAudit/C_hexinl5.lean) |
 
 ### In a square
 
 *s* is the side.
 
-| Pieces | Smallest *s*, exactly | ≈ | Packing found by | Proof |
+| Pieces | Smallest *s*, exactly | ≈ | Packing found by | Theorem and certificate in Lean |
 |---|---|---|---|---|
-| [3 hexagons](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{54-9\sqrt3}{11}$ | 3.491958 | Maurizio Morandi, March 2026 | [`hexinsqu3`](Pack2/D_hexinsqu3.lean) |
-| [4 hexagons](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{7\sqrt2-\sqrt6}{2}$ | 3.725003 | Maurizio Morandi, March 2026 | [`hexinsqu4`](Pack2/D_hexinsqu4.lean) |
-| [5 hexagons](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{21-7\sqrt3}{2}$ | 4.437822 | Maurizio Morandi, March 2026 | [`hexinsqu5`](Pack2/D_hexinsqu5.lean) |
-| [3 L-trominoes](https://erich-friedman.github.io/packing/linsqu/) | $\dfrac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Pack2/D_linsqu3.lean) |
+| [3 hexagons](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{54-9\sqrt3}{11}$ | 3.491958 | Maurizio Morandi, March 2026 | [`hexinsqu3`](Optima.lean#L97), [certificate](Pack2/D_hexinsqu3.lean) |
+| [4 hexagons](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{7\sqrt2-\sqrt6}{2}$ | 3.725003 | Maurizio Morandi, March 2026 | [`hexinsqu4`](Optima.lean#L98), [certificate](Pack2/D_hexinsqu4.lean) |
+| [5 hexagons](https://erich-friedman.github.io/packing/hexinsqu/) | $\dfrac{21-7\sqrt3}{2}$ | 4.437822 | Maurizio Morandi, March 2026 | [`hexinsqu5`](Optima.lean#L99), [certificate](Pack2/D_hexinsqu5.lean) |
+| [3 L-trominoes](https://erich-friedman.github.io/packing/linsqu/) | $\dfrac{3+3\sqrt2}{2}$ | 3.621320 | Serhiy Grabarchuk, July 2005 | [`linsqu3`](Optima.lean#L96), [certificate](Pack2/D_linsqu3.lean) |
 
 ### In a regular hexagon or octagon
 
 *s* is the side of the container.
 
-| Pieces | Container | Smallest *s*, exactly | ≈ | Packing found by | Proof |
+| Pieces | Container | Smallest *s*, exactly | ≈ | Packing found by | Theorem and certificate in Lean |
 |---|---|---|---|---|---|
-| [5 hexagons](https://erich-friedman.github.io/packing/hexinhex/) | regular hexagon | $\dfrac{8}{3}$ | 2.666667 | Erich Friedman, March 2015 | [`hexinhex5`](Pack2/D_hexinhex5.lean) |
-| [4 octagons](https://erich-friedman.github.io/packing/octinhex/) | regular hexagon | $\dfrac{33+24\sqrt2-16\sqrt3-12\sqrt6}{3}$ | 3.278145 | Mohamed Metwalli, June 2026 | [`octinhex4`](Pack2/D_octinhex4.lean) |
-| [4 hexagons](https://erich-friedman.github.io/packing/hexinoct/) | regular octagon | $\dfrac{(22-\sqrt2-8\sqrt3+\sqrt6)\sqrt{2-\sqrt2}}{4}$ | 1.756301 | Jonathan Viquerat, May 2026 | [`hexinoct4`](Pack2/D_hexinoct4.lean) |
-| [3 octagons](https://erich-friedman.github.io/packing/octinoct/) | regular octagon | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Pack2/D_octinoct3.lean) |
+| [5 hexagons](https://erich-friedman.github.io/packing/hexinhex/) | regular hexagon | $\dfrac{8}{3}$ | 2.666667 | Erich Friedman, March 2015 | [`hexinhex5`](Optima.lean#L100), [certificate](Pack2/D_hexinhex5.lean) |
+| [4 octagons](https://erich-friedman.github.io/packing/octinhex/) | regular hexagon | $\dfrac{33+24\sqrt2-16\sqrt3-12\sqrt6}{3}$ | 3.278145 | Mohamed Metwalli, June 2026 | [`octinhex4`](Optima.lean#L102), [certificate](Pack2/D_octinhex4.lean) |
+| [4 hexagons](https://erich-friedman.github.io/packing/hexinoct/) | regular octagon | $\dfrac{(22-\sqrt2-8\sqrt3+\sqrt6)\sqrt{2-\sqrt2}}{4}$ | 1.756301 | Jonathan Viquerat, May 2026 | [`hexinoct4`](Optima.lean#L101), [certificate](Pack2/D_hexinoct4.lean) |
+| [3 octagons](https://erich-friedman.github.io/packing/octinoct/) | regular octagon | $5-2\sqrt2$ | 2.171573 | Ignacio Vallejo, March 2026 | [`octinoct3`](Optima.lean#L87), [certificate](Pack2/D_octinoct3.lean) |
 
 ### In triangles
 
 *s* is the side; for the right triangle, one of the two equal sides.
 
-| Pieces | Container | Smallest *s*, exactly | ≈ | Packing found by | Proof |
+| Pieces | Container | Smallest *s*, exactly | ≈ | Packing found by | Theorem and certificate in Lean |
 |---|---|---|---|---|---|
-| [4 octagons](https://erich-friedman.github.io/packing/octintri/) | equilateral triangle | $\dfrac{11\sqrt3+7\sqrt6-3\sqrt2-6}{3}$ | 8.652115 | Jonathan Viquerat, May 2026 | [`octintri4`](Pack2/D_octintri4.lean) |
-| [5 octagons](https://erich-friedman.github.io/packing/octintan/) | right isosceles triangle | $\dfrac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Pack2/D_octintan5.lean) |
-| [4 pentagons](https://erich-friedman.github.io/packing/penintan/) | right isosceles triangle | $\dfrac{3\sqrt5-11+(3+3\sqrt5)\sqrt{10-2\sqrt5}}{4}$ | 4.633390 | Jonathan Viquerat, May 2026 | [`penintan4`](Pack2/D_penintan4.lean) |
-| [4 dominoes](https://erich-friedman.github.io/packing/domintan/) | right isosceles triangle | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026. Same value listed earlier for [8 unit squares](https://erich-friedman.github.io/packing/squintan/): Erich Friedman, March 2005 | [`domintan4`](PackAudit/C_domintan4.lean) |
-| [5 dominoes](https://erich-friedman.github.io/packing/domintri/) | equilateral triangle | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026. Same value listed earlier for [10 unit squares](https://erich-friedman.github.io/packing/squintri/): Erich Friedman, 1997 | [`domintri5`](Pack2/D_domintri5.lean) |
+| [4 octagons](https://erich-friedman.github.io/packing/octintri/) | equilateral triangle | $\dfrac{11\sqrt3+7\sqrt6-3\sqrt2-6}{3}$ | 8.652115 | Jonathan Viquerat, May 2026 | [`octintri4`](Optima.lean#L103), [certificate](Pack2/D_octintri4.lean) |
+| [5 octagons](https://erich-friedman.github.io/packing/octintan/) | right isosceles triangle | $\dfrac{9+6\sqrt2}{2}$ | 8.742641 | Jonathan Viquerat, May 2026 | [`octintan5`](Optima.lean#L86), [certificate](Pack2/D_octintan5.lean) |
+| [4 pentagons](https://erich-friedman.github.io/packing/penintan/) | right isosceles triangle | $\dfrac{3\sqrt5-11+(3+3\sqrt5)\sqrt{10-2\sqrt5}}{4}$ | 4.633390 | Jonathan Viquerat, May 2026 | [`penintan4`](Optima.lean#L104), [certificate](Pack2/D_penintan4.lean) |
+| [4 dominoes](https://erich-friedman.github.io/packing/domintan/) | right isosceles triangle | $2+2\sqrt2$ | 4.828427 | Erich Friedman, May 2026. Same value listed earlier for [8 unit squares](https://erich-friedman.github.io/packing/squintan/): Erich Friedman, March 2005 | [`domintan4`](Optima.lean#L94), [certificate](PackAudit/C_domintan4.lean) |
+| [5 dominoes](https://erich-friedman.github.io/packing/domintri/) | equilateral triangle | $2+2\sqrt3$ | 5.464102 | Jonathan Viquerat, April 2026. Same value listed earlier for [10 unit squares](https://erich-friedman.github.io/packing/squintri/): Erich Friedman, 1997 | [`domintri5`](Optima.lean#L95), [certificate](Pack2/D_domintri5.lean) |
 <!-- /table -->
 
 The packings were found by the people named and are listed at [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/). What this
@@ -90,16 +114,33 @@ repository adds is the proof that they are optimal. The same table is in [`data/
 
 - **Two pieces.** Two copies of a convex piece fit in a container with a centre of symmetry exactly when one copy fits without having that centre in its
   interior. This holds in every dimension, with mirror images counted as copies.
+  Lean: [`two_pieces`](Theory.lean#L24).
 - **Two rectangles in a disc.** For all 0 < *b* ≤ *a*, the smallest disc that holds two *a* × *b* rectangles has radius √((*a*/2)² + *b*²).
+  Lean: [`two_rectangles_in_disc`](Theory.lean#L137).
 - **Octagons in a rectangle, any number of them.** For heights *H* from 11/3 to (5 + 3√2)/2, the least width that holds *n* ≥ 1 regular octagons is
   (*n* − 1)(3 + 2√2 − *H*) + 1 + √2. The packing is a zigzag. The proof uses no certificate, and it gives 4, 5 and 6 octagons in a 2:1 rectangle a second time.
+  Lean: [`octagons_in_rectangle`](Theory.lean#L242), [`octagons_in_domino`](Theory.lean#L250).
 - **Hexagons in a rectangle, any number of them.** Here there are two zigzags. For heights from 5√3 − 6 to 7√3/4 and *n* ≥ 2 the least width is
   (*n* − 1)(3 − *H*/√3) + 2. For heights from (12 − 3√3)/2 up to, but not including, 2√3 and *n* ≥ 1 it is √3((*n* − 1)(4 − *H*) + 1). They give 4 and 6 hexagons in a 2:1 rectangle a second time.
+  Lean: [`hexagons_in_rectangle`](Theory.lean#L258), [`hexagons_in_higher_rectangle`](Theory.lean#L263), [`hexagons_in_domino`](Theory.lean#L267).
 - **When weighted points cannot work.** Suppose *m* copies of the piece have room to spare in the container and no point lies in more than *k* ≥ 1 of
   them. If *m* ≥ *nk*, no points and weights can have both properties used below: a total less than *n*, and weight at least 1 under every copy with room to spare. Proofs that use more than these two facts are not excluded.
+  Lean: [`no_weight_proof`](Theory.lean#L100).
+
+In Lean these rows hold *n* + 1 or *n* + 2 pieces, so that *n* can be any natural number. The step they share, for any convex piece, is [`chain_exact`](Theory.lean#L231).
 
 We do not claim that these are new. Others stated the equivalence for two pieces in November 2026, and two unit squares in a disc already had a Lean proof.
 [`THEORY.md`](THEORY.md) names the sources.
+
+### What is proved and what is not
+
+| | |
+|---|---|
+| **Proved in Lean** | The twenty-seven smallest sizes in the table, and the fourteen statements in `Theory.lean`. The formulas for any number of pieces are proved only for the heights given with them. |
+| **Computed, not proved** | The heights for squares, decagons and dodecagons, and the further heights for hexagons and octagons, in [the last table of section 5](THEORY.md#5-one-row-of-points-an-exact-value-for-every-number-of-pieces) of `THEORY.md`. The search with octagons at height 3.657 there. On the web page, the curve over all angles, the coloured maps and the lightest places found. |
+| **Rounded** | Every decimal after ≈. The theorems are about the exact expressions. |
+| **No proof here** | 5 hexagons, and 7 or more octagons, in a 2:1 rectangle. The heights outside the ranges above, apart from the rows of the table. |
+| **Found by others** | The packings, and so the sizes in the table. Our part is the proof that no smaller size works. |
 
 ## How a proof works
 
@@ -143,8 +184,10 @@ You need [Lean's installer](https://lean-lang.org/install) and about 11 GB of di
 [`lean-toolchain`](lean-toolchain), so there is nothing else to install for it.
 
 ```sh
+git clone https://github.com/mupozg823/polygon-packing-optimality
+cd polygon-packing-optimality
 lake exe cache get
-lake build                          # all twenty-seven theorems
+lake build                          # all twenty-seven theorems, about 15 hours on one of GitHub's machines
 tools/second_kernel.sh octindom4    # one theorem again, with a separate kernel
 python3 tools/check_numbers.py      # elementary numerical test (needs numpy)
 ```

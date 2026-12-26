@@ -133,6 +133,12 @@ function start(k) {
     : `All ${d.points.length} pins together: ${ratio(T, q)}. ${n} ${MANY[d.piece]}${d.zones ? ', one of them outside the zones,' : ''} would need ${ratio(...forced(d))}.`;
   $('#rule').textContent = plain(d) ? 'Here one pin is enough for each piece.' : d.zones ? `A piece outside the ${d.zones.length} red zones covers at least 1, and one inside at least ${least(d)}. If all ${WORD[d.n]} are in zones, the weights alone settle nothing.` : `${new Set(d.points.map(p => p[2])).size > 1 ? 'A larger pin weighs more. ' : ''}Every piece covers weight at least 1.`;
   document.body.classList.toggle('has-zones', !!d.zones);
+  const cap = document.querySelector(`figure[data-row="${k}"] figcaption`), [stated, proof] = [...cap.querySelectorAll('a[href*="/blob/main/"]')].map(a => a.cloneNode(true)); // the caption in the list below has the exact value and the links
+  $('#claimof').textContent = $('#problem').selectedOptions[0].textContent;
+  $('#claimis').replaceChildren('s = ', cap.querySelector('math').cloneNode(true), ` ≈ ${num(d.s, 6)}`);
+  $('#claimsay').textContent = `This is the smallest container that holds them. ${cap.closest('.shelf').previousElementSibling.textContent} The pieces may be turned and flipped, and may touch, but not overlap.`;
+  $('#claimlean').replaceChildren('Proved in Lean: ', stated, ', ', proof, '. ', Object.assign(document.createElement('a'), {href: '#check', textContent: 'Check it yourself'}));
+  $('#one').textContent = 'lake build '+proof.getAttribute('href').split('/blob/main/')[1].slice(0, -5).replace('/', '.');
   strip();
   angle(degrees()); document.dispatchEvent(new Event('problem'));
 }
@@ -191,7 +197,7 @@ addEventListener('resize', () => { strip(); show(); });
 document.querySelectorAll('figure[data-row]').forEach(f => {
   const k = f.dataset.row, d = PACK.rows[k]; draw(f.querySelector('svg'), d); if (!d.points.length) return; // proved without pins, so there is nothing to try here
   const b = document.createElement('button'); b.type = 'button'; b.className = 'try'; b.textContent = 'Move a piece in this one'; b.setAttribute('aria-label', `Move a piece in this one: ${f.querySelector('strong').textContent}, s ≈ ${d.s.toFixed(3)}`);
-  b.onclick = () => { history.replaceState(null, '', '#'+k); start(k); $('#tool').scrollIntoView({behavior: still.matches ? 'auto' : 'smooth', block: 'start'}); S.piece.focus({preventScroll: true}); };
+  b.onclick = () => { history.replaceState(null, '', '#'+k); start(k); $('#claim').scrollIntoView({behavior: still.matches ? 'auto' : 'smooth', block: 'start'}); S.piece.focus({preventScroll: true}); };
   f.querySelector('figcaption').append(b);
 });
 const IN = {dom: 'In a 2:1 rectangle', ell: 'In an L made of three squares', squ: 'In a square', hex: 'In a regular hexagon or octagon', oct: 'In a regular hexagon or octagon'};
