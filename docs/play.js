@@ -138,6 +138,7 @@ function start(k) {
 }
 function drag(node, begin, svg = $('#toy'), focus = () => S.piece.focus({preventScroll: true})) {
   let move = null; const end = () => { move = null; };
+  node.addEventListener('touchstart', e => e.preventDefault(), {passive: false}); // a finger on the piece moves the piece, not the page
   node.onpointerdown = e => { e.preventDefault(); run++; node.setPointerCapture(e.pointerId); focus(); move = begin(at(e, svg)); };
   node.onpointermove = e => { if (move) move(at(e, svg)); }; node.onpointerup = node.onpointercancel = end;
 }
@@ -154,7 +155,7 @@ function hunt() { // try many places and angles, then carry the piece to the lig
     for (let i = 0; i < 60; i++) { const p = nearest(g.R, b[0]+Math.random()*(b[2]-b[0]), b[1]+Math.random()*(b[3]-b[1])), w = weigh(d, g, ...p); tries++; if (!best || w < best.w-1e-9) best = {w, deg, p}; }
   }
   const from = [S.x, S.y, degrees()], turn = ((best.deg-from[2]+m*1.5)%m)-m/2, t0 = performance.now(), T = still.matches ? 1 : 700;
-  const done = () => { $('#found').textContent = `${tries.toLocaleString('en')} random places tried. The lightest of these weighs ${about(best.w)}${d.zones ? `. The proof says never below ${least(d)}.` : best.w < 1-1e-9 ? '.' : ', still not below 1.'}`; };
+  const done = () => { $('#found').textContent = `${tries.toLocaleString('en')} random places tried. ${plain(d) ? `Every one covers a pin, and the fewest pins covered is ${WORD[Math.round(best.w*d.need/d.points[0][2])]}.` : `The lightest of these weighs ${about(best.w)}${d.zones ? `. The proof says never below ${least(d)}.` : best.w < 1-1e-9 ? '.' : ', still not below 1.'}`}`; };
   requestAnimationFrame(function step(now) {
     if (me !== run) return; const u = Math.min(1, Math.max(0, (now-t0)/T)), s = u*u*(3-2*u);
     S.x = from[0]+s*(best.p[0]-from[0]); S.y = from[1]+s*(best.p[1]-from[1]); angle(from[2]+s*turn);

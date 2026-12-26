@@ -7,7 +7,10 @@
    and the total weight is < need + (n - 1) * low, so every piece of a packing would have to be in a zone.
 3. Pieces placed at random in a slightly smaller container: some point lies strictly inside two of them, or (four theorems) all centres are in zones.
 4. docs/angles.js, the strip on the web page: every place listed there lies in the container and covers the weight listed, never below the least allowed.
-With --spoiled, test 3 gets a quarter of the points (or no zones) and test 4 gets weights that are 1% too low. The run then succeeds only if both tests reject every row.
+5. docs/checks.js, the cases on the web page. Short certificates: random placements go down the tree of cases and always end where the points inside weigh enough,
+   and the lines of a case without room exclude each other. Zones: the listed cases leave out no way to choose n zones, random pieces placed in them overlap,
+   and none overlap less than the ones drawn.
+With --spoiled, test 3 gets a quarter of the points (or no zones), test 4 gets weights that are 1% too low, and test 5 gets points moved by 5% or one case less. The run then succeeds only if these tests reject every row.
 It does not read the half-planes stored in the certificates: Lean proves that those are the pieces and containers
 defined in Optima.lean. A pass is evidence that the files describe the stated problem. It is not a proof; the proof is the Lean theorem.
 Needs numpy.   python3 tools/check_numbers.py [samples per theorem] [--spoiled]
@@ -69,8 +72,69 @@ def strip(d, base, X, W, part, listed, spoiled):
     """The places in docs/angles.js: inside, and covering what is listed."""
     N = len(listed['at']); i = [k for k, x in enumerate(listed['at']) if x]; L = np.array([listed['at'][k] for k in i]); th = math.radians(PERIOD.get(d['piece'], 360))*(np.array(i)+.5)/N; t = L[:, 1:]; Rm = turn(th); L[:, 0] *= .99 if spoiled else 1
     wt = covered(base, X, Rm, t, 1e-9)@W; return bool(fits(d, d['s'], base, Rm, t).all() and np.abs(wt-L[:, 0]).max() < 2e-6 and L[:, 0].min() >= part-1e-6)
+def tree(d, c, m, rng, spoiled):
+    """A short certificate from docs/checks.js, followed with floating-point numbers."""
+    r = math.sqrt(c['d']); v = lambda x: x[0]+x[1]*r; L = c['L']; E, H = (np.array([[v(x) for x in t] for t in c[k]]) for k in ('edges', 'walls')); X = np.array([[v(x)/L for x in s] for s, _ in c['sites']]); w = [k for _, k in c['sites']]; base = convex(PIECE[d['piece']]); V0 = np.array([[v(x)/L for x in t] for t in c['verts']])
+    if not spoiled and not (np.allclose(X, [q[:2] for q in d['points']], atol=1e-9) and w == [q[2] for q in d['points']] and c['need'] == d['need']): return False
+    if spoiled: X = X*1.05
+    end = 0.
+    for arc in c['arcs']:
+        head, *ins = arc.split(' '); h = [int(x) for x in head.split(',')]; lo, hi = (2*math.atan2(v(h[i+2:i+4]), v(h[i:i+2])) for i in (0, 4)); todo = [((), (), 0)]; nodes = {}; leaves = []
+        if abs(lo-end) > 1e-9: return False
+        end = hi
+        for i in ins: # the state is the points inside, the points past a side, and how the piece avoids the missing square
+            g = todo.pop(); nodes[g] = i
+            if i[0] == 's': j = int(i[1:]); todo += [(g[0], g[1]+((j, e),), g[2]) for e in reversed(range(len(E)))]+[(g[0]+(j,), g[1], g[2])]
+            elif i == 'q': todo += [(g[0], g[1], q) for q in reversed(range(1, 3+len(E)))]
+            else: leaves.append((g, i))
+        if todo: return False
+        for a in rng.uniform(lo, hi, 3): # the cases without room
+            R = turn(np.array([a]))[0]; N, V = E[:, :2]@R.T, V0@R.T
+            def con(x):
+                i, *j = map(int, x[1:].split('.')); j = j[0] if j else 0
+                if x[0] == 'W': return np.r_[H[i, :2], H[i, 2]-H[i, :2]@V[j]]
+                if x[0] in 'XY': k = 'XY'.index(x[0]); return np.r_[np.eye(2)[k], -V[i][k]]
+                if x[0] == 'Q': return np.r_[N[i], -E[i, 2]]
+                return np.r_[N[j], N[j]@X[i]-E[j, 2]]*(1 if x[0] == 'O' else -1)
+            for g, i in leaves:
+                if i == 'w':
+                    if sum(w[j] for j in g[0]) < c['need']: return False
+                elif i == 'n':
+                    if N[g[2]-3].min() > 1e-9: return False
+                else:
+                    x, y, z = map(con, i.split(',')); u = np.array([y[0]*z[1]-y[1]*z[0], z[0]*x[1]-z[1]*x[0], x[0]*y[1]-x[1]*y[0]])
+                    if not all((k in g[0] if q[0] == 'I' else (k, int(q.split('.')[1])) in g[1] if q[0] == 'O' else g[2] == {'X': 1, 'Y': 2, 'Q': 3+k}.get(q[0], g[2])) for q in i.split(',') for k in [int(q[1:].split('.')[0])]): return False
+                    if u.min() < -1e-9 or u@[x[2], y[2], z[2]] > 1e-7: return False
+        a = rng.uniform(lo, hi, m); Rm = turn(a); O = np.asarray(d['outline']); Q = np.einsum('mij,kj->mki', Rm, np.vstack(base)); l, u = O.min(0)-Q.min(1), O.max(0)-Q.max(1); t = l+(u-l)*rng.random((m, 2)); ok = fits(d, d['s'], base, Rm, t); Rm, t = Rm[ok], t[ok]
+        N = np.einsum('mij,kj->mki', Rm, E[:, :2]); past = np.einsum('mei,mji->mje', N, X[None]-t[:, None]) > E[:, 2]; Q = np.einsum('mij,kj->mki', Rm, V0)+t[:, None]; face = np.concatenate([(Q <= 1e-9).all(1), (np.einsum('mei,mi->me', N, -t) > E[:, 2]-1e-9) & (N > -1e-12).all(-1)], 1)
+        for k in range(len(t)):
+            g = ((), (), 0)
+            while True:
+                i = nodes[g]
+                if i[0] == 's': j = int(i[1:]); e = np.flatnonzero(past[k, j]); g = (g[0], g[1]+((j, int(rng.choice(e))),), g[2]) if len(e) else (g[0]+(j,), g[1], g[2])
+                elif i == 'q': g = (g[0], g[1], 1+int(rng.choice(np.flatnonzero(face[k]))))
+                else: break
+            if i != 'w': return False
+    return abs(end-math.radians(PERIOD.get(d['piece'], 360))) < 1e-9
+def zoned(d, cases, m, rng, spoiled):
+    """The cases of two and of n zones from docs/checks.js."""
+    n = d['n']; Z = np.array(d['zones']); V0 = np.asarray(PIECE[d['piece']]); E, h = planes(V0); W, H = planes(d['outline'])
+    if spoiled: cases = cases[1:]
+    pairs, sets = ({tuple(c) for c, _ in cases if len(c) == k} for k in (2, n))
+    if any(not pairs & set(itertools.combinations(c, 2)) and c not in sets for c in itertools.combinations_with_replacement(range(len(Z)), n)): return False
+    def overlap(X): # X: boards, pieces, (x, y, angle). Added up over the pairs
+        Rm = turn(X[..., 2]); V = np.einsum('mpij,kj->mpki', Rm, V0)+X[:, :, None, :2]; N = np.einsum('mpij,kj->mpki', Rm, E); o = 0.
+        for i, j in itertools.combinations(range(X.shape[1]), 2):
+            g = [(np.einsum('mei,mki->mek', N[:, a], V[:, b]-X[:, a, None, :2]).min(-1)-h).max(-1) for a, b in ((i, j), (j, i))]; o = o+np.maximum(0, -np.maximum(*g))
+        return o, (H-(V@W.T).max(2)).min((1, 2))
+    for c, X in cases:
+        q = Z[c]; lo, hi = q[:, ::2], q[:, 1::2]; X = np.array(X); o, room = overlap(X[None])
+        if (X < lo-2e-5).any() or (X > hi+2e-5).any() or room[0] < -1e-5 or len(c) == 2 and o[0] < 1e-4: return False
+        near = rng.random((m, 1, 1)) < .5; Y = np.clip(np.where(near, X+.05*rng.random((m, 1, 1))**3*rng.normal(size=(m, len(c), 3)), lo+(hi-lo)*rng.random((m, len(c), 3))), lo, hi); p, room = overlap(Y)
+        if (p[room > -1e-9] < o[0]-1e-5).any(): return False
+    return True
 def main(m, spoiled=False):
-    rng = np.random.default_rng(1); ok = True; passed = []; path = f'{ROOT}/docs/angles.js'; angles = json.loads(open(path, encoding='utf-8').read().split('=', 1)[1].rstrip().rstrip(';')) if os.path.exists(path) else {}
+    rng = np.random.default_rng(1); ok = True; passed = []; path = f'{ROOT}/docs/angles.js'; angles = json.loads(open(path, encoding='utf-8').read().split('=', 1)[1].rstrip().rstrip(';')) if os.path.exists(path) else {}; cases = json.loads(open(f'{ROOT}/docs/checks.js', encoding='utf-8').read().split('=', 1)[1].rstrip().rstrip(';'))
     for r in ROWS:
         d = load(r); s, k = d['s'], d['box']; P = [convex(V) for V in d['pieces']]
         fit = min(inside(k, s, np.asarray(V)) for V in d['pieces'])
@@ -93,7 +157,8 @@ def main(m, spoiled=False):
             note = f', {light.sum()} below 1, all in zones' if held.all() else f', {(~held).sum()} below 1 OUTSIDE the zones'; low = low if held.all() else -1.
         good_row = len(P) == d['n'] and side < 1e-9 and fit > -1e-9 and sep > -1e-9 and low >= part-1e-12 and W.sum() < 1+(d['n']-1)*part
         boards, bad = board(dict(d, zones=[]) if spoiled else d, base, X[:(len(X)+3)//4] if spoiled and 'zones' not in d else X, rng, max(300, m//40)); drawn = strip(d, base, X, W, part, angles[r], spoiled) if r in angles else False; good_row &= not bad and drawn
-        passed += [(bad == 0, drawn)]; ok &= bool(good_row); note += f' | {boards} boards, {bad} without a shared point | strip '+('ok' if drawn else 'WRONG' if r in angles else 'MISSING')
+        told = zoned(d, cases['zones'][r]['cases'], m//40, rng, spoiled) if r in cases['zones'] else tree(d, cases['cells'][r], m//40, rng, spoiled) if r in cases['cells'] else None if 'zones' not in d else False; good_row &= told is not False
+        passed += [(bad == 0, drawn, bool(told))]; ok &= bool(good_row); note += f' | {boards} boards, {bad} without a shared point | strip '+('ok' if drawn else 'WRONG' if r in angles else 'MISSING')+('' if told is None else ' | cases '+('ok' if told else 'WRONG'))
         print(f"{r:10} sides {side:.0e} fit {fit:+.1e} gap {sep:+.1e} | total weight {W.sum():.6f} < {1+(d['n']-1)*part:.4g} | {good.sum():7d} placements, least weight {low:.6f}{note} | {'ok' if good_row else 'FAIL'}")
     if spoiled: ok = not any(any(p) for p in passed); print('every spoiled row was caught' if ok else 'a spoiled row was not caught'); return 0 if ok else 1
     print('all ok' if ok else 'FAILED'); return 0 if ok else 1
