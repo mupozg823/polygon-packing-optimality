@@ -30,7 +30,7 @@ def gallery(name, t):
         sp = (W-40-sum(w))/(len(r)-1); x = 20; H = max(h)
         for d, a, b in zip(D, w, h):
             o.append(tray(d, t, k, x, y+H-b)[0])
-            o.append(f'<text x="{f(x)}" y="{f(y+H+23)}" font-size="15.5" font-weight="600" fill="{t["text"]}">{d["n"]} {LABEL[d["piece"]]}</text><text x="{f(x)}" y="{f(y+H+42)}" font-size="14" fill="{t["soft"]}">s = {d["s"]:.5f}</text>')
+            o.append(f'<text x="{f(x)}" y="{f(y+H+23)}" font-size="15.5" font-weight="600" fill="{t["text"]}">{d["n"]} {LABEL[d["piece"]]}</text><text x="{f(x)}" y="{f(y+H+42)}" font-size="14" fill="{t["soft"]}">s ≈ {d["s"]:.5f}</text>')
             x += a+sp
         y += H+76
     alt = 'Twenty-seven smallest containers with their packings, drawn at one scale, and the weighted points used in the proofs.'

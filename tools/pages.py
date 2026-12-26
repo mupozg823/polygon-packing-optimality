@@ -79,6 +79,6 @@ if __name__ == '__main__':
         o.append(f'<h3>{title}</h3><p class="note">{note}</p><div class="shelf">')
         for r in rows:
             p, b, n, _, s = ROWS[r]; also = f'<span>Same value: <a href="{ALSO[r][2]}">{ALSO[r][0]} squares, Friedman, {ALSO[r][1][-4:]}</a></span>' if r in ALSO else ''
-            o.append(f'<figure data-row="{r}"><svg></svg><figcaption><strong>{n} {P[p][0].replace("regular ", "")}</strong><math displaystyle="true">{mathml(TEX[r])}</math><span>s = {s:.6f}</span><span>Packing: <a href="{url(r)}">{FOUND[r][0]}, {FOUND[r][1][-4:]}</a></span>{also}</figcaption></figure>')
+            o.append(f'<figure data-row="{r}"><svg></svg><figcaption><strong>{n} {P[p][0].replace("regular ", "")}</strong><math displaystyle="true">{mathml(TEX[r])}</math><span>s ≈ {s:.6f}</span><span>Packing: <a href="{url(r)}">{FOUND[r][0]}, {FOUND[r][1][-4:]}</a></span>{also}</figcaption></figure>')
         o.append('</div>')
     put(f'{ROOT}/docs/index.html', 'gallery', '\n'.join(o))

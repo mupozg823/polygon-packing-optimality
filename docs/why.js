@@ -1,13 +1,13 @@
 // Why no smaller container works: the argument in three pictures, and a board where all pieces can be moved. Uses the geometry in play.js.
 // Everything here is ordinary floating-point geometry for looking at; the proof is the Lean code.
 const RED = '#d63048';
-const many = (k, d, one) => `${WORD[k]} ${k === 1 ? one || ONE[d.piece] || d.piece : MANY[d.piece]}`, Cap = t => t[0].toUpperCase()+t.slice(1);
+const many = (k, d, one) => `${WORD[k]} ${k === 1 ? one || ONE[d.piece] || d.piece : MANY[d.piece]}`;
 const called = d => { const s = ONE[d.piece] || d.piece; return `${/^(L|oct)/.test(s) ? 'an' : 'a'} ${s}`; };
 const shrunk = (d, f) => ({box: d.box, s: d.s*f, outline: d.outline.map(p => [p[0]*f, p[1]*f])});
 const put = (q, V) => V.map(p => [p[0]+q.x, p[1]+q.y]);
 const strictly = (H, x, y) => H.some(P => P.every(([a, b, h]) => a*x+b*y < h-1e-6)); // inside, not on the edge
 const unit = d => plain(d) ? d.points[0][2] : d.need, total = d => d.points.reduce((s, p) => s+p[2], 0)/unit(d); // where one pin is enough, count pins
-const says = (d, x) => plain(d) ? `${Math.round(x)}` : num(Math.floor(x*1000+1e-6)/1000);
+const weighs = d => plain(d) ? `${d.points.length}` : ratio(...all(d)), says = (d, x) => plain(d) ? `${Math.round(x)}` : about(x);
 function stand(d) { // position and angle of each piece in the best packing
   const P = PACK.piece[d.piece], N = P.length;
   return d.pieces.map(q => {
@@ -43,9 +43,9 @@ const crossed = (g, Q) => g.replaceChildren(...Q.map(q => el('polygon', {points:
 function pins(svg, d, f, size) { const w = Math.max(...d.points.map(p => p[2])); return d.points.map(([x, y, v]) => { const r = few(d)*size*(.06+.08*Math.sqrt(v/w)); return {x: x*f, y: y*f, w: v/unit(d), r, e: el('circle', {cx: x*f, cy: -y*f, r, stroke: '#131b2b', 'stroke-width': .045*size*few(d), 'pointer-events': 'none'}, svg)}; }); }
 const paint = (p, k) => { p.e.setAttribute('fill', k > 1 ? RED : k ? 'var(--hit)' : '#fff'); p.e.setAttribute('r', k > 1 ? p.r*1.4 : k ? p.r*1.15 : p.r); };
 const sizeOf = b => Math.max(b[2]-b[0], (b[3]-b[1])*1.5)/7;
-function ledger(node, d, held) { // what the pieces hold against what there is, on one scale, with a line at the least that n pieces hold (zones: when one of them is outside)
-  const T = total(d), sum = held.reduce((a, b) => a+b, 0), need = d.zones ? 1+(d.n-1)*d.low/d.need : d.n, top = Math.max(need*1.45, sum*1.02), bar = (w, c) => `<i class="${c}" style="width:${100*w/top}%"></i>`;
-  node.innerHTML = `<div class="row"><b>Inside the pieces</b><span>${says(d, sum)}</span><div>${held.map(w => bar(w, 'held')).join('')}</div></div><div class="row"><b>All pins together</b><span>${says(d, T)}</span><div>${bar(T, 'all')}</div></div><u style="left:${100*need/top}%"><s>${+need.toFixed(3)}</s></u>`;
+function ledger(node, d, held) { // what the pieces hold against what there is, on one scale, with a line at the least that n pieces hold
+  const T = total(d), sum = held.reduce((a, b) => a+b, 0), need = forced(d)[0]/forced(d)[1], top = Math.max(need*1.45, sum*1.02), bar = (w, c) => `<i class="${c}" style="width:${100*w/top}%"></i>`;
+  node.innerHTML = `<div class="row"><b>Inside the pieces</b><span>${says(d, sum)}</span><div>${held.map(w => bar(w, 'held')).join('')}</div></div><div class="row"><b>All pins together</b><span>${says(d, T)}</span><div>${bar(T, 'all')}</div></div><u style="left:${100*need/top}%"><s>${about(need)}</s></u>`;
 }
 
 // ---------- the argument in three pictures ----------
@@ -62,12 +62,12 @@ function scenes(d) {
   Z.copy = q.map(() => el('polygon', {fill: 'none', stroke: 'var(--ink)', 'stroke-width': .035*size, 'stroke-dasharray': `${.12*size} ${.08*size}`, 'stroke-linejoin': 'round'}, svg));
   Z.zone = el('g', {class: 'zones', 'pointer-events': 'none'}, svg); for (const z of d.zones || []) el('rect', {class: 'zone on', x: z[0], y: -z[3], width: z[1]-z[0], height: z[3]-z[2], 'stroke-width': .03*size}, Z.zone);
   Z.pin = pins(svg, d, 1, size); Z.dot = d.zones ? q.map(() => el('circle', {r: .06*size, fill: '#131b2b'}, svg)) : [];
-  const name = MANY[d.piece], n = WORD[d.n], T = says(d, total(d));
+  const name = MANY[d.piece], n = WORD[d.n], T = weighs(d), room = 'with a little room around it';
   $('#step1').textContent = `Say ${n} ${name} fitted in a container a little smaller than s. No drawing can show that, so in this one the pieces overlap where it is hatched.`;
   $('#step2').textContent = `Enlarge the whole picture until the container has size s. Every ${ONE[d.piece] || d.piece} is now slightly too large, so one of the right size fits strictly inside it, drawn dashed.`;
-  $('#step3').textContent = plain(d) ? `Wherever ${called(d)} of the right size lies in this container, it covers a pin. So the ${n} dashed ones need ${n} different pins, and there are only ${T}.`
-    : d.zones ? `A dashed piece covers pins of total weight at least 1, unless its centre is in one of the ${d.zones.length} zones. There it still covers ${least(d)}. If one were outside the zones, all ${n} would cover at least ${num(1+(d.n-1)*d.low/d.need)}, but the pins weigh only ${T}. So all ${n} are in zones, and Lean then rules out every choice of zones.`
-    : `Wherever ${called(d)} of the right size lies in this container, it covers pins of total weight at least 1. So the ${n} dashed ones cover at least ${d.n}, but all pins together weigh ${T}. Some pin would have to be in two pieces.`;
+  $('#step3').textContent = plain(d) ? `Wherever ${called(d)} of the right size lies in this container ${room}, it covers a pin. So the ${n} dashed ones need ${n} different pins, and there are only ${T}.`
+    : d.zones ? `A dashed piece covers pins of total weight at least 1, unless its centre is in one of the ${d.zones.length} zones. There it still covers at least ${least(d)}. If one were outside the zones, all ${n} would cover at least ${ratio(...forced(d))}, but the pins weigh only ${T}. So all ${n} are in zones. Lean then goes through every choice of zones and finds that ${n} pieces with room around them never fit.`
+    : `Wherever ${called(d)} of the right size lies in this container ${room}, it covers pins of total weight at least 1. So the ${n} dashed ones cover at least ${d.n}, but all pins together weigh ${T}. Some pin would have to be in two pieces.`;
   turnTo(+$('#step').value/100);
 }
 function turnTo(v) {
@@ -127,7 +127,7 @@ function resize() { // new size of the container; until a piece has been moved, 
   for (const e of [F.tray, F.edge]) e.setAttribute('points', pts(d.outline.map(p => [p[0]*f, p[1]*f]))); F.goal.setAttribute('visibility', f < 1 ? 'visible' : 'hidden');
   (d.zones || []).forEach((z, i) => { for (const [a, v] of Object.entries({x: z[0], y: -z[3], width: z[1]-z[0], height: z[3]-z[2]})) F.zone[i].setAttribute(a, v*f); });
   F.pin.forEach((p, i) => { p.x = d.points[i][0]*f; p.y = d.points[i][1]*f; p.e.setAttribute('cx', p.x); p.e.setAttribute('cy', -p.y); });
-  $('#sizesay').textContent = f < 1 ? `${f.toFixed(3)} s = ${(f*d.s).toFixed(3)}` : `s = ${d.s.toFixed(3)}`; $('#size').setAttribute('aria-valuetext', $('#sizesay').textContent); tell();
+  $('#sizesay').textContent = f < 1 ? `${f.toFixed(3)} s ≈ ${(f*d.s).toFixed(3)}` : `s ≈ ${d.s.toFixed(3)}`; $('#size').setAttribute('aria-valuetext', $('#sizesay').textContent); tell();
 }
 function shift(i, q) { job++; const p = nearest(regions(shrunk(F.d, F.f), turned(PACK.piece[F.d.piece], q.a)), q.x, q.y); if (!p) return; F.q[i] = {x: p[0], y: p[1], a: q.a}; F.moved = true; F.pick = i; tell(); } // an angle at which it does not fit is refused
 function hands() { const q = F.q[F.pick], x = q.x-F.reach*Math.sin(q.a), y = q.y+F.reach*Math.cos(q.a); for (const [k, v] of Object.entries({x1: q.x, y1: -q.y, x2: x, y2: -y})) F.arm.setAttribute(k, v); for (const c of [F.knob, F.grip]) { c.setAttribute('cx', x); c.setAttribute('cy', -y); } F.node.forEach((e, i) => e.parentNode.classList.toggle('picked', i === F.pick)); }
@@ -142,13 +142,13 @@ function tell() {
     const m = PERIOD[d.piece]*Math.PI/180, hit = q.map(p => d.zones.findIndex(z => inZone(z, m, p.x/f, p.y/f, p.a))), k = hit.filter(i => i >= 0).length;
     F.zone.forEach((e, i) => e.setAttribute('class', 'zone on'+(hit.includes(i) ? ' here' : ''))); F.dot.forEach((e, i) => { e.setAttribute('cx', q[i].x); e.setAttribute('cy', -q[i].y); });
     say = f === 1 && !over.length ? `At size s the ${WORD[n]} pieces fit, each with its centre in a zone.` : `${red ? red+' ' : ''}${k === n ? `All ${WORD[n]} centres are in zones.` : `${Cap(WORD[k])} of the ${WORD[n]} centres ${k === 1 ? 'is' : 'are'} in a zone.`}`;
-    rule = `If a piece is outside the zones, the count forces a red pin, as ${num(1+(n-1)*d.low/d.need)} is more than ${says(d, T)}. With all ${WORD[n]} in zones the count alone settles nothing. Lean then splits the zones until two pieces overlap or one sticks out.`;
+    rule = `If a piece is outside the zones, the count forces a red pin, as ${ratio(...forced(d))} is more than ${weighs(d)}. With all ${WORD[n]} in zones the count alone settles nothing. Lean then splits the zones until two pieces overlap or one has no room left at a wall.`;
   } else if (f === 1) {
     say = over.length ? (red || 'Two pieces overlap.') : `At size s the ${WORD[n]} pieces fit.`;
     rule = over.length ? 'At this size there is a way to fit them all.' : 'No pin is inside two pieces. Some lie on a shared edge, and those are inside neither. Make the container a little smaller to see the difference.';
   } else {
     say = red || 'No pin is inside two pieces.';
-    rule = plain(d) ? `Each piece has a pin inside it, wherever you put it. ${Cap(many(n, d))}, ${WORD[Math.round(T)]} pin${T > 1.5 ? 's' : ''}: at least one is always red.` : `Each piece holds at least 1, wherever you put it, so the ${WORD[n]} hold at least ${n}. The pins weigh ${says(d, T)}. At least one is always red.`;
+    rule = plain(d) ? `Each piece has a pin inside it, wherever you put it. ${Cap(many(n, d))}, ${WORD[Math.round(T)]} pin${T > 1.5 ? 's' : ''}: at least one is always red.` : `Each piece holds at least 1, wherever you put it, so the ${WORD[n]} hold at least ${n}. The pins weigh ${weighs(d)}. At least one is always red.`;
   }
   if ($('#allsaid').textContent !== say) $('#allsaid').textContent = say; $('#allrule').textContent = rule;
 }
