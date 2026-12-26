@@ -4,6 +4,7 @@ import Pack2.Defs3
 import Rows.Chain
 import Rows.Octagon
 import Rows.Hexagon
+import Rows.Pentagon
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
@@ -275,6 +276,35 @@ theorem hexagons_in_domino : IsLeast {s : ℝ | Fits 4 hexagon (dom s)} (22-11*�
   · refine Rows.Hexagon.high_ratio 5 (q := 2) (by norm_num) ?_ (by linarith) (by linarith)
     push_cast; linear_combination (-(210/71))*hr
 
+/-- **Pentagons in a rectangle.** `φ` is the golden ratio. For every height `H` with `√5φ²/(1+tan 54°) ≤ H ≤ φ³·sin 36°`, the least width that holds `n + 2` regular
+pentagons of side 1 is `(n+1)*(φ³-H·tan 54°) + φ`. -/
+theorem pentagons_in_rectangle (n : ℕ) {H : ℝ} (h1 : √5*Real.goldenRatio^2/(1+Real.tan (3*Real.pi/10)) ≤ H) (h2 : H ≤ Real.goldenRatio^3*Real.sin (Real.pi/5)) :
+    IsLeast {L : ℝ | Fits (n+2) pentagon (Rows.rect L H)} ((n+1)*(Real.goldenRatio^3-H*Real.tan (3*Real.pi/10)) + Real.goldenRatio) := Rows.Pentagon.pentagons n h1 h2
+
+/-- 5 pentagons in a 2:1 rectangle, with no certificate. The value agrees with `penindom5` in `Optima.lean`. -/
+theorem pentagons_in_domino : IsLeast {s : ℝ | Fits 5 pentagon (dom s)} ((-105-√5+(54+32*√5)*√(10-2*√5))/76) := by
+  have e : Real.goldenRatio = (1+√5)/2 := rfl
+  have a1 : 2.236 < √5 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have a2 : √5 < 2.2361 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  have hA : √5^2 = 5 := Real.sq_sqrt (by norm_num)
+  have hR : √(10-2*√5)^2 = 10-2*√5 := Real.sq_sqrt (by linarith)
+  have r1 : 2.351 < √(10-2*√5) := by rw [Real.lt_sqrt (by norm_num)]; linarith
+  have r2 : √(10-2*√5) < 2.3512 := by rw [Real.sqrt_lt' (by norm_num)]; linarith
+  refine Rows.Pentagon.ratio 3 (q := 2) (by norm_num) ?_ ?_ ?_
+  · rw [Rows.Pentagon.tan54, Packing.K.sin36, e]
+    generalize √(10-2*√5) = R at hR ⊢; generalize √5 = A at hA hR ⊢
+    push_cast; linear_combination (24/95*A^2 + 161/190*A + 27/38)*hR + (-191/190*A - 3/380*R - 127/190)*hA
+  · rw [Rows.Pentagon.ends.1, Packing.K.sin36, e]
+    generalize √(10-2*√5) = R at r1 r2 ⊢; generalize √5 = A at a1 a2 ⊢
+    have := mul_le_mul a1.le r1.le (by norm_num) (by linarith)
+    have := mul_le_mul a2.le r2.le (by linarith) (by norm_num)
+    linarith
+  · rw [Rows.Pentagon.ends.2, Packing.K.sin36, e]
+    generalize √(10-2*√5) = R at r1 r2 ⊢; generalize √5 = A at a1 a2 ⊢
+    have := mul_le_mul a1.le r1.le (by norm_num) (by linarith)
+    have := mul_le_mul a2.le r2.le (by linarith) (by norm_num)
+    linarith
+
 /-- info: 'Theory.two_pieces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms two_pieces
 /-- info: 'Theory.weights_cannot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -303,4 +333,8 @@ theorem hexagons_in_domino : IsLeast {s : ℝ | Fits 4 hexagon (dom s)} (22-11*�
 #guard_msgs in #print axioms hexagons_in_higher_rectangle
 /-- info: 'Theory.hexagons_in_domino' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms hexagons_in_domino
+/-- info: 'Theory.pentagons_in_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms pentagons_in_rectangle
+/-- info: 'Theory.pentagons_in_domino' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms pentagons_in_domino
 end Theory
