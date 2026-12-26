@@ -439,4 +439,55 @@ theorem high_two_near {ε : ℝ} (h : 0 < ε) : (∃ H, 13/4-ε < H ∧ H < 13/4
   have m0 : 0 < min (ε/2) (0.1:ℝ) := lt_min (by linarith) (by norm_num)
   generalize min (ε/2) (0.1:ℝ) = δ at *
   exact ⟨⟨13/4-δ, by linarith, by linarith, high_below (by linarith) (by linarith)⟩, 2, by linarith, flat_tower le_rfl⟩
+/-! ## The second formula at every height -/
+
+/-- Like `half`, with the turn to the other side: the two hexagons face each other with the sides that were level. -/
+theorem half' {C s L H : ℝ} (hu : C^2+s^2 = 1) (s0 : 0 ≤ s) (C0 : 0 < C) (ht : √3*s ≤ C) (hL : 2*C ≤ L) (hH : √3*C+s ≤ H)
+    (far : √3 ≤ C*(H-(√3*C+s))+s*(L-2*C)) : Fits 2 hexagon (rect L H) := by
+  have ab : |(-s)| = s := by rw [abs_neg, abs_of_nonneg s0]
+  refine pair (C := C) (S := -s) (a := s) (b := C) (m := √3/2) ⟨C, (√3*C+s)/2⟩ ⟨L-C, H-(√3*C+s)/2⟩ (by rwa [neg_sq]) (by rwa [ab]) ?_ ?_ (Or.inr C0.ne')
+    (fun x y h => by have := h.1; rwa [show C*y - -s*x = s*x+C*y by ring] at this) (by simp only; linarith) <;>
+    rw [ab] <;> refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> simp only <;> linarith
+
+/-- Below the height 4 two hexagons on top of each other, turned a little, are narrower. -/
+theorem high_tower {H : ℝ} (h1 : 15/4 ≤ H) (h2 : H < 4) : ∃ L < √3*(5-H), Fits 2 hexagon (rect L H) := by
+  obtain ⟨hr, r1, r2⟩ := three
+  obtain ⟨t, ht⟩ : ∃ t, t = √3*(4-H)/2 := ⟨_, rfl⟩
+  have t0 : 0 < t := by rw [ht]; have := mul_pos (by linarith : 0 < √3) (sub_pos.2 h2); linarith
+  have t1 : t ≤ 1/4 := by nlinarith
+  obtain ⟨κ, hu, k0, k1, hk⟩ := root t0.le (by linarith)
+  have k : (1-κ)*1.866 ≤ t^2 := by nlinarith
+  have m1 := mul_le_mul_of_nonneg_left k (by linarith : 0 ≤ √3)
+  have m2 := mul_nonneg t0.le (by linarith : 0 ≤ 4*H-15)
+  have m3 := mul_nonneg (sub_nonneg.2 r1.le) (sq_nonneg t)
+  have m4 : t^2 ≤ t/4 := by nlinarith
+  have m5 := mul_le_mul_of_nonneg_left k1 (by linarith : 0 ≤ √3)
+  have m6 : √3*κ ≤ √3 := by linarith
+  have hw : √3*((√3*κ+t)/2)+(κ-√3*t)/2 = 2*κ := by linear_combination (κ/2)*hr
+  have m7 := mul_nonneg (by linarith [mul_nonneg (by linarith : 0 ≤ √3) t0.le] : 0 ≤ 1-(κ-√3*t)/2-1/2) (sq_nonneg t)
+  refine ⟨√3*(5-H)-t^2, by have := pow_pos t0 2; linarith, half' (C := (√3*κ+t)/2) (s := (κ-√3*t)/2) (by linear_combination hu + (κ^2/4+t^2/4)*hr) (by linarith) (by nlinarith) (by nlinarith) (by linarith) (by rw [hw]; linarith) ?_⟩
+  rw [hw]
+  have e : (√3*κ+t)/2*(H-2*κ)+(κ-√3*t)/2*(√3*(5-H)-t^2-2*((√3*κ+t)/2)) - √3 = (t*(4*H-15) - 5*(√3*(1-κ)) + 4*(√3*t^2))/2 - (κ-√3*t)/2*t^2 := by
+    linear_combination (-(3*√3/2))*hu + (-(t*(5-H)/2) + κ*t/2)*hr
+  linarith
+
+/-- **Two hexagons on a corner, every height.** The formula `√3*(5-H)` gives the least width exactly for `13/4 ≤ H < 2√3` and at the single height 4. -/
+theorem high_two_all {H : ℝ} : IsLeast {L : ℝ | Fits 2 hexagon (rect L H)} (√3*(5-H)) ↔ (13/4 ≤ H ∧ H < 2*√3) ∨ H = 4 := by
+  obtain ⟨hr, r1, r2⟩ := three
+  constructor
+  · intro h
+    rcases lt_or_ge H (5-2/√3) with h1 | h1
+    · exact Or.inl ((high_two_iff h1).1 h)
+    right
+    rw [show 2/√3 = 2*√3/3 by rw [div_eq_iff (by linarith)]; linear_combination (-(2/3))*hr] at h1
+    rcases lt_trichotomy H 4 with h2 | h2 | h2
+    · obtain ⟨L, a, b⟩ := high_tower (by linarith) h2
+      exact absurd a (not_lt.2 (h.2 b))
+    · exact h2
+    · have := (one h.1).1
+      nlinarith
+  · rintro (⟨h1, h2⟩ | rfl)
+    · exact high_two h1 h2
+    · rw [show √3*(5-4) = √3 by ring]
+      exact ⟨tower le_rfl, fun L hL => (one hL).1⟩
 end Rows.HexTwo
