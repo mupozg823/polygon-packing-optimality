@@ -168,7 +168,7 @@ chosen for convenience. A zigzag of octagons turned by 22.5° has the same step 
 In decimals the ranges are 2.660 to 3.031 and 3.402 to 3.464. In (a) the hexagons lie flat, with two sides level. In (b) they stand on a corner. Both packings are zigzags in which
 neighbours touch along a sloping side.
 
-*Proof outline.* In (b) one hexagon needs the width √3, because it is at least that wide in every direction. For *n* ≥ 2 use again Theorem 5 at half height, with δ = *d* the step of the zigzag and *e* half of *d* plus half the width of a hexagon in it. By symmetry one side normal is within 30° of the
+*Proof outline.* In (b) one hexagon needs the width √3, because it is at least that wide in every direction. For the packing, neighbours touch along a sloping side, and hexagons two steps apart do not overlap, because 2*d* is at least the width of a hexagon. For the lower bound with *n* ≥ 2 use again Theorem 5 at half height, with δ = *d* the step of the zigzag and *e* half of *d* plus half the width of a hexagon in it. By symmetry one side normal is within 30° of the
 horizontal, so one angle θ from 0° to 30° is left. In (a) the points of the line at distance less than (*d* + 2 − *w*)/2 from the centre lie inside the hexagon, where *w* ≤ 2 is
 the width of the turned hexagon. In (b) a segment around the centre is not enough. One of length *d* fits if its middle is moved sideways by
 (7 − 2*H*)·sin θ·(cos θ − √3 sin θ)·(1 + sin θ), at most half of what the hexagon gains in width when it is turned. The size of the move does not depend on how high the hexagon sits. Its direction depends on which way the hexagon is turned and on whether its centre lies above or below the middle line. What remains are three inequalities in θ for each case. We do not write them out here. They are `flat1` to `flat3` and
@@ -201,7 +201,7 @@ horizontal chord longer than 2*D*. Let *n* ≥ 2.
 The interior matters. If the middle line only runs along a side of a copy, that side does not count, because two pieces can share it.
 
 *Proof.* For the packing, copies an even number of steps apart are translates of each other by 2*D*, 4*D* and so on. If their interiors met, the piece would have a horizontal chord longer than 2*D*. Copies an odd number of steps apart
-are separated by the supporting line. For the lower bounds use Theorem 5 with δ = *D*, and with *e* = *D* in (a) or *e* = *D* + *m* in (b). ∎
+are separated by the supporting line at the right end of the chord. The neighbour lies on its far side, and moving the neighbour further to the right never brings it back across this line. For the lower bounds use Theorem 5 with δ = *D*, and with *e* = *D* in (a) or *e* = *D* + *m* in (b). ∎
 
 Lean: `Theory.chain_growth` and `Theory.chain_exact`, with the packing in [`Rows/Chain.lean`](Rows/Chain.lean). In Theorems 6 and 7, *D* is the step *d* and *m* is half of what the width of the
 piece exceeds *d*. The rule turns the search for such formulas into a question about one piece: which angle gives the shortest middle chord, and does the same angle also come closest to the wall.

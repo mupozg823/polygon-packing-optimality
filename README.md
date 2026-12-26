@@ -14,7 +14,7 @@ questions exactly. Each answer is a theorem in Lean 4: the packing fits at size 
 
 ## Results
 
-Octagons, hexagons and pentagons are regular with side 1, a domino is 1 × 2, and an L-tromino is three unit squares. The white points in the pictures
+Octagons, hexagons and pentagons are regular with side 1, a domino is 1 × 2, and an L-tromino is three unit squares. Mirror images are allowed as well. For these pieces that changes nothing, because each of them is its own mirror image. The white points in the pictures
 are the ones the proofs use.
 
 <!-- table -->
@@ -89,12 +89,12 @@ repository adds is the proof that they are optimal. The same table is in [`data/
 [`Theory.lean`](Theory.lean) proves statements about whole classes of pieces and containers. [`THEORY.md`](THEORY.md) explains them, with short proofs in words.
 
 - **Two pieces.** Two copies of a convex piece fit in a container with a centre of symmetry exactly when one copy fits without having that centre in its
-  interior. This holds in every dimension.
+  interior. This holds in every dimension, with mirror images counted as copies.
 - **Two rectangles in a disc.** For all 0 < *b* ≤ *a*, the smallest disc that holds two *a* × *b* rectangles has radius √((*a*/2)² + *b*²).
-- **Octagons in a rectangle, any number of them.** For heights *H* from 11/3 to (5 + 3√2)/2, the least width that holds *n* regular octagons is
+- **Octagons in a rectangle, any number of them.** For heights *H* from 11/3 to (5 + 3√2)/2, the least width that holds *n* ≥ 1 regular octagons is
   (*n* − 1)(3 + 2√2 − *H*) + 1 + √2. The packing is a zigzag. The proof uses no certificate, and it gives 4, 5 and 6 octagons in a 2:1 rectangle a second time.
 - **Hexagons in a rectangle, any number of them.** Here there are two zigzags. For heights from 5√3 − 6 to 7√3/4 and *n* ≥ 2 the least width is
-  (*n* − 1)(3 − *H*/√3) + 2. For heights from (12 − 3√3)/2 up to, but not including, 2√3 it is √3((*n* − 1)(4 − *H*) + 1). They give 4 and 6 hexagons in a 2:1 rectangle a second time.
+  (*n* − 1)(3 − *H*/√3) + 2. For heights from (12 − 3√3)/2 up to, but not including, 2√3 and *n* ≥ 1 it is √3((*n* − 1)(4 − *H*) + 1). They give 4 and 6 hexagons in a 2:1 rectangle a second time.
 - **When weighted points cannot work.** Suppose *m* copies of the piece have room to spare in the container and no point lies in more than *k* ≥ 1 of
   them. If *m* ≥ *nk*, no points and weights can have both properties used below: a total less than *n*, and weight at least 1 under every copy with room to spare. Proofs that use more than these two facts are not excluded.
 
@@ -135,7 +135,7 @@ two pieces must overlap or a piece must leave the container. [The web page](http
 
 The first fact is about infinitely many placements. A certificate divides the angles into arcs and, for each arc, covers all positions by regions in
 which a known set of points is hit. The checker for these certificates is written in Lean and proved correct, and Lean's kernel runs it with exact
-arithmetic in ℚ(√2), ℚ(√3), ℚ(√2, √(2−√2)) and ℚ(√5, √(10−2√5)).
+arithmetic. Depending on the problem, the numbers lie in ℚ(√2), ℚ(√3), ℚ(√2, √3), ℚ(√2, √(2−√2)), ℚ(√2, √3, √(2−√2)), ℚ(√5, √(10−2√5)) or ℚ(√2, √5, √(10−2√5)).
 
 ## Check it yourself
 
@@ -177,6 +177,7 @@ You need not trust the certificates or the programs that found them.
 | Second kernel | `nanoda` accepts all twenty-seven in the same run. |
 | General theorems | The same run accepts all fourteen statements in `Theory.lean` with both kernels. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all twenty-seven. This is evidence about the statements, not a proof. |
+| Cross-check by other AI models | On 27 December 2026 two models (GPT and Gemini) compared the statements, the picture data and the text, each without seeing the other's work. They found no fault in the statements or the data. They found mistakes in the explanations, which are corrected. This is not a proof and not an outside review. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
 
@@ -218,6 +219,6 @@ More results will be added as they reach the same standard: a Lean theorem with 
 ## Who did what
 
 A person chose the problems, the approach and the standard of checking, and directed the work. AI agents (Claude) wrote the search programs, the Lean
-code and the text under that direction. Another model (Gemini) was asked to find faults in the claims.
+code and the text under that direction. Two other models (GPT and Gemini) were asked to find faults in the claims.
 
 Licence: [Apache 2.0](LICENSE). To cite, see [`CITATION.cff`](CITATION.cff).
