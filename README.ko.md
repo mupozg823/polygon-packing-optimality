@@ -110,11 +110,11 @@ python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
 
 ## 어디까지 확인했나
 
-- Lean은 증명을 만든 기기에서 정리 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. GitHub의 기기에서도 스물일곱 개 모두 통과했다([공개 실행 51856146953](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953), 커밋 85680be). 첫 시도는 Lean 설치 파일을 받다가 HTTP 503으로 마지막 빌드 앞에서 멈췄고, 두 번째 시도에서 같은 커밋으로 그 단계만 다시 돌렸다.
-- Rust로 따로 만든 검사기 `nanoda`도 같은 [공개 실행](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953)에서 스물일곱 개를 모두 받아들였다. 정리마다 걸린 시간과 파일 크기는 [`data/costs.csv`](data/costs.csv)에 있다.
+- Lean은 증명을 만든 기기에서 정리 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. GitHub의 기기에서도 스물일곱 개 모두 통과했다([공개 실행 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313), 커밋 4541912). 첫 시도에서 작업 하나가 Lean 설치 파일을 받지 못했고(HTTP 503), 두 번째 시도에서 같은 커밋으로 그 작업과 뒤따르는 작업을 돌렸다.
+- Rust로 따로 만든 검사기 `nanoda`도 같은 공개 실행에서 스물일곱 개를 모두 받아들였다. 정리마다 걸린 시간과 파일 크기는 앞선 [공개 실행 51856146953](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953)에서 읽어 [`data/costs.csv`](data/costs.csv)에 적었다.
 - 높이 *H*가 11/3 이상 (5 + 3√2)/2 이하인 직사각형에서는 정팔각형이 몇 개든 가장 작은 너비가 (*n* − 1)(3 + 2√2 − *H*) + 1 + √2임을 정리 하나로 증명했다. 인증서를 쓰지 않으며, 표의 2:1 직사각형 속 4·5·6개가 여기서도 나온다.
 - 정육각형에도 같은 꼴의 식이 두 개 있다. *H*가 5√3 − 6 이상 7√3/4 이하이면 두 개 이상에서 (*n* − 1)(3 − *H*/√3) + 2이고, (12 − 3√3)/2 이상 2√3 미만이면 몇 개든 √3((*n* − 1)(4 − *H*) + 1)이다. 표의 2:1 직사각형 속 4개와 6개가 여기서도 나온다.
-- [`THEORY.md`](THEORY.md)의 일반 정리 아홉 개도 같은 공개 실행에서 두 검사를 모두 통과했다. 그 뒤에 육각형 정리 세 개와 볼록한 조각 전체에 관한 정리 두 개를 더했고, 점 한 줄 정리를 조금 더 일반적인 꼴로 고쳤다. 이 여섯 개는 만든 기기에서 두 검사를 통과했으며, 다음 공개 실행부터 열네 개를 모두 검사한다.
+- [`THEORY.md`](THEORY.md)의 일반 정리 열네 개도 같은 공개 실행에서 두 검사를 모두 통과했다.
 - 외부 수학자의 심사는 아직 받지 않았다.
 - 조사일인 2026년 12월 26일 기준으로 이 스물일곱 값의 앞선 증명을 찾지 못했다. 다만 [Berthold 등(2026)](https://arxiv.org/abs/2605.04850)은 부동소수로 셈하는 전역 최적화 프로그램이 정삼각형부터 정칠각형까지의 조각과 그릇에서 조각 1~2개, 그리고 5개 이하의 몇 경우에 최적성을 보였다고 적었다. 어느 경우인지는 적지 않았다. `hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`가 그 안에 있을 수 있다. 찾아본 곳은 Packing Center, GitHub, arXiv, Zenodo, Crossref, zbMATH 일부, Stack Exchange, MinMax Arena다. MathSciNet, 종이책, 퍼즐 잡지, Lean Zulip은 보지 못했다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.
 - 목록의 소수와 다른 줄이 하나 있다. Packing Center는 `penintan4`를 4.63338+로 적었고, 정확한 최솟값은 4.6333900809이다. 차이는 0.0000001만큼 작을 수 있다. 까닭은 모른다.

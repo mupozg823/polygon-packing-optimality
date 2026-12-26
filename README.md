@@ -1,6 +1,6 @@
 # Twenty-seven containers that cannot get any smaller
 
-[Public build: all twenty-seven values and nine general theorems passed, each with two independent kernels](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953). [What has been checked so far](#state-of-the-work)
+[Public build: all twenty-seven values and fourteen general theorems passed, each with two independent kernels](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313). [What has been checked so far](#state-of-the-work)
 
 How small can a container be and still hold *n* equal polygons, turned as you like and without overlap? This repository answers twenty-seven such
 questions exactly. Each answer is a theorem in Lean 4: the packing fits at size *s*, and at no smaller size does any packing fit.
@@ -142,7 +142,7 @@ python3 tools/check_numbers.py      # elementary numerical test (needs numpy)
 ```
 
 The proofs differ a lot in size. On GitHub's machines fifteen of the twenty-seven take Lean less than two minutes each, once Mathlib is there. The largest, `penintan4`, has
-417 files and takes about four and a half hours in Lean and two and a half in `nanoda`; `octinoct3` takes about three hours in Lean and `octinhex4` about two and a half. [`data/costs.csv`](data/costs.csv) lists files, size and time for all twenty-seven, read from the public run. Compiling the
+417 files and takes about four and a half hours in Lean and two and a half in `nanoda`; `octinoct3` takes about three hours in Lean and `octinhex4` about two and a half. [`data/costs.csv`](data/costs.csv) lists files, size and time for all twenty-seven, read from [public run 51856146953](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953). Compiling the
 certificates needs up to 7 GB of memory for one process.
 
 ## What you have to trust
@@ -159,9 +159,9 @@ You need not trust the certificates or the programs that found them.
 <!-- state -->
 | Check | State on 26 December 2026 |
 |---|---|
-| Lean build | All twenty-seven pass on the machine where they were written and on GitHub's machines, in [public run 51856146953](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953) (commit 85680be). Its first attempt stopped before the final build because the Lean installer download returned HTTP 503; the second attempt re-ran that step on the same commit. |
-| Second kernel | `nanoda` accepts all twenty-seven and the nine general theorems in the same [public run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953). |
-| General theorems | The same run accepted nine statements with both kernels. Since then three about hexagons and two about convex pieces in general were added, and the one about a row of points was made slightly more general. These six pass both kernels on the machine where they were written, and the next public run includes all fourteen. |
+| Lean build | All twenty-seven pass on the machine where they were written and on GitHub's machines, in [public run 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313) (commit 4541912). In its first attempt one job could not download the Lean installer (HTTP 503). The second attempt ran that job, and the ones that wait for it, on the same commit. |
+| Second kernel | `nanoda` accepts all twenty-seven in the same run. |
+| General theorems | The same run accepts all fourteen statements in `Theory.lean` with both kernels. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all twenty-seven. This is evidence about the statements, not a proof. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
