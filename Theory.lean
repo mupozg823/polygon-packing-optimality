@@ -5,7 +5,7 @@ import Rows.Chain
 import Rows.Octagon
 import Rows.Hexagon
 import Rows.HexagonTips
-import Rows.Pentagon
+import Rows.PentagonLow
 import Rows.TwoPieces
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Complex.Convex
@@ -305,8 +305,13 @@ pentagons of side 1 is `(n+1)*(φ³-H·tan 54°) + φ`. -/
 theorem pentagons_in_rectangle (n : ℕ) {H : ℝ} (h1 : √5*Real.goldenRatio^2/(1+Real.tan (3*Real.pi/10)) ≤ H) (h2 : H ≤ Real.goldenRatio^3*Real.sin (Real.pi/5)) :
     IsLeast {L : ℝ | Fits (n+2) pentagon (Rows.rect L H)} ((n+1)*(Real.goldenRatio^3-H*Real.tan (3*Real.pi/10)) + Real.goldenRatio) := Rows.Pentagon.pentagons n h1 h2
 
-/-- 5 pentagons in a 2:1 rectangle, with no certificate. The value agrees with `penindom5` in `Optima.lean`. -/
-theorem pentagons_in_domino : IsLeast {s : ℝ | Fits 5 pentagon (dom s)} ((-105-√5+(54+32*√5)*√(10-2*√5))/76) := by
+/-- **Three or more pentagons in a rectangle.** The formula holds from height 2.26 on. This is `pentagons_in_rectangle` with a longer range, for `n + 3` pentagons. -/
+theorem three_pentagons_in_rectangle (n : ℕ) {H : ℝ} (h1 : 2.26 ≤ H) (h2 : H ≤ Real.goldenRatio^3*Real.sin (Real.pi/5)) :
+    IsLeast {L : ℝ | Fits (n+3) pentagon (Rows.rect L H)} ((n+2)*(Real.goldenRatio^3-H*Real.tan (3*Real.pi/10)) + Real.goldenRatio) := Rows.Pentagon.Low.pentagons_all n h1 h2
+
+/-- 4 and 5 pentagons in a 2:1 rectangle, with no certificate. The values agree with `penindom4` and `penindom5` in `Optima.lean`. -/
+theorem pentagons_in_domino : IsLeast {s : ℝ | Fits 4 pentagon (dom s)} ((-1220-236*√5+(723+363*√5)*√(10-2*√5))/796) ∧
+    IsLeast {s : ℝ | Fits 5 pentagon (dom s)} ((-105-√5+(54+32*√5)*√(10-2*√5))/76) := by
   have e : Real.goldenRatio = (1+√5)/2 := rfl
   have a1 : 2.236 < √5 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
   have a2 : √5 < 2.2361 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
@@ -314,7 +319,18 @@ theorem pentagons_in_domino : IsLeast {s : ℝ | Fits 5 pentagon (dom s)} ((-105
   have hR : √(10-2*√5)^2 = 10-2*√5 := Real.sq_sqrt (by linarith)
   have r1 : 2.351 < √(10-2*√5) := by rw [Real.lt_sqrt (by norm_num)]; linarith
   have r2 : √(10-2*√5) < 2.3512 := by rw [Real.sqrt_lt' (by norm_num)]; linarith
-  refine Rows.Pentagon.ratio 3 (q := 2) (by norm_num) ?_ ?_ ?_
+  refine ⟨Rows.Pentagon.Low.ratio_low 1 (q := 2) (by norm_num) ?_ ?_ ?_, Rows.Pentagon.ratio 3 (q := 2) (by norm_num) ?_ ?_ ?_⟩
+  · rw [Rows.Pentagon.tan54, Packing.K.sin36, e]
+    generalize √(10-2*√5) = R at hR ⊢; generalize √5 = A at hA hR ⊢
+    push_cast; linear_combination (3267/15920*A^2 + 747/995*A + 2169/3184)*hR + (-1563/1990*A - 531/3980*R - 1143/1990)*hA
+  · generalize √(10-2*√5) = R at r1 r2 ⊢; generalize √5 = A at a1 a2 ⊢
+    have := mul_le_mul a1.le r1.le (by norm_num) (by linarith)
+    linarith
+  · rw [Rows.Pentagon.ends.2, Packing.K.sin36, e]
+    generalize √(10-2*√5) = R at r1 r2 ⊢; generalize √5 = A at a1 a2 ⊢
+    have := mul_le_mul a1.le r1.le (by norm_num) (by linarith)
+    have := mul_le_mul a2.le r2.le (by linarith) (by norm_num)
+    linarith
   · rw [Rows.Pentagon.tan54, Packing.K.sin36, e]
     generalize √(10-2*√5) = R at hR ⊢; generalize √5 = A at hA hR ⊢
     push_cast; linear_combination (24/95*A^2 + 161/190*A + 27/38)*hR + (-191/190*A - 3/380*R - 127/190)*hA
@@ -391,6 +407,8 @@ theorem two_pentagons_in_octagon : IsLeast {s : ℝ | Fits 2 pentagon (oct s)} (
 #guard_msgs in #print axioms five_hexagons_in_domino
 /-- info: 'Theory.pentagons_in_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms pentagons_in_rectangle
+/-- info: 'Theory.three_pentagons_in_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms three_pentagons_in_rectangle
 /-- info: 'Theory.pentagons_in_domino' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms pentagons_in_domino
 /-- info: 'Theory.two_pieces_strip' depends on axioms: [propext, Classical.choice, Quot.sound] -/

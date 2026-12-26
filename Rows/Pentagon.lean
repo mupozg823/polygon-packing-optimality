@@ -504,12 +504,12 @@ theorem S_width (hf : f^2 = f+1) (f1 : 1.618 < f) (a0 : 0 < a) (hρ : ρ = a*(3*
 
 /-- The two ends of its middle chord. -/
 theorem S_ends (f1 : 1.618 < f) (f2 : f < 1.6181) (a2 : a < 0.5879) (a0 : 0 < a) (ρ1 : 0.688 ≤ ρ) (ρ2 : ρ ≤ 0.6884)
-    (H1 : 2.4617 ≤ H) (D0 : 0 ≤ D) (D1 : D ≤ 0.85) (mid : a*(D/2) + f/2*(H/2-ρ) = ρ) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) :
+    (H1 : 2.26 ≤ H) (D0 : 0 ≤ D) (D1 : D ≤ 1.13) (mid : a*(D/2) + f/2*(H/2-ρ) = ρ) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) :
     (⟨σ*(D/2), H/2⟩ : ℂ) ∈ S f a ρ ∧ (⟨σ*(D/2), H/2⟩ : ℂ) ∉ interior (S f a ρ) := by
   have x0 : 0 ≤ a*(D/2) := mul_nonneg a0.le (by linarith only [D0])
-  have x1 : a*(D/2) ≤ 0.5879*0.425 := mul_le_mul a2.le (by linarith only [D1]) (by linarith only [D0]) (by norm_num)
+  have x1 : a*(D/2) ≤ 0.5879*0.565 := mul_le_mul a2.le (by linarith only [D1]) (by linarith only [D0]) (by norm_num)
   have x2 : 0 ≤ f*(a*(D/2)) := mul_nonneg (by linarith only [f1]) x0
-  have x3 : f*(a*(D/2)) ≤ 1.6181*(0.5879*0.425) := mul_le_mul f2.le x1 x0 (by norm_num)
+  have x3 : f*(a*(D/2)) ≤ 1.6181*(0.5879*0.565) := mul_le_mul f2.le x1 x0 (by norm_num)
   have t0 : 0 ≤ (f-1)/2*(H/2-ρ) := mul_nonneg (by linarith only [f1]) (by linarith only [H1, ρ2])
   constructor
   · simp only [S, Set.mem_ofPred_eq]
@@ -523,7 +523,7 @@ theorem S_ends (f1 : 1.618 < f) (f2 : f < 1.6181) (a2 : a < 0.5879) (a0 : 0 < a)
     rcases hσ with rfl | rfl <;> simp only at this <;> linarith only [this, mid]
 
 theorem S_chain (n : ℕ) (hf : f^2 = f+1) (f1 : 1.618 < f) (f2 : f < 1.6181) (ha : 4*a^2 = 3-f) (a0 : 0 < a) (hρ : ρ = a*(3*f+1)/5)
-    (h : (7*f+4)*a - 5*(f+1)/2 ≤ H) (h' : H ≤ a*(2*f+1)) (hD : D = 2*f+1 - 2*ρ*H) (ne : (interior (S f a ρ)).Nonempty) :
+    (H1 : 2.26 ≤ H) (h' : H ≤ a*(2*f+1)) (hD : D = 2*f+1 - 2*ρ*H) (ne : (interior (S f a ρ)).Nonempty) :
     Fits (n+2) (S f a ρ) (rect ((n+1)*D + f) H) := by
   obtain ⟨a1, a2⟩ := consts hf f1 f2 ha a0
   have aρ : a*ρ = f/4 := by rw [hρ]; linear_combination (-3/20)*hf + (3/20*f + 1/20)*ha
@@ -533,15 +533,12 @@ theorem S_chain (n : ℕ) (hf : f^2 = f+1) (f1 : 1.618 < f) (f2 : f < 1.6181) (h
   have ρ2 : ρ ≤ 0.6884 := by
     have : a*(3*f+1) ≤ 0.5879*5.8543 := mul_le_mul a2.le (by linarith only [f2]) (by linarith only [f1]) (by norm_num)
     rw [hρ]; linarith only [this]
-  have H1 : 2.4617 ≤ H := by
-    have : 15.326*0.5877 ≤ (7*f+4)*a := mul_le_mul (by linarith only [f1]) a1.le (by norm_num) (by linarith only [f1])
-    linarith only [this, h, f2]
   have D2 : f ≤ 2*D := by
     have k := mul_le_mul_of_nonneg_left h' (by linarith only [ρ1] : 0 ≤ 2*ρ)
     have e : 2*ρ*(a*(2*f+1)) = f/2*(2*f+1) := by linear_combination (2*(2*f+1))*aρ
     linarith only [k, e, hD, hf]
-  have D1 : D ≤ 0.85 := by
-    have : 2*0.688*2.4617 ≤ 2*ρ*H := mul_le_mul (by linarith only [ρ1]) H1 (by norm_num) (by linarith only [ρ1])
+  have D1 : D ≤ 1.13 := by
+    have : 2*0.688*2.26 ≤ 2*ρ*H := mul_le_mul (by linarith only [ρ1]) H1 (by norm_num) (by linarith only [ρ1])
     linarith only [this, hD, f2]
   have mid : a*(D/2) + f/2*(H/2-ρ) = ρ := by rw [hD, hρ]; linear_combination (-3/10*a + 3/20*H)*hf + (-3/20*f*H - 1/20*H)*ha
   have half := S_width (ρ := ρ) hf f1 a0 hρ
@@ -564,7 +561,7 @@ theorem S_chain (n : ℕ) (hf : f^2 = f+1) (f1 : 1.618 < f) (f2 : f < 1.6181) (h
     linarith only [k1, k2, D2]
 end
 
-theorem pack (n : ℕ) {H : ℝ} (h : (7*φ+4)*α - 5*(φ+1)/2 ≤ H) (h' : H ≤ α*(2*φ+1)) :
+theorem pack (n : ℕ) {H : ℝ} (h : 2.26 ≤ H) (h' : H ≤ α*(2*φ+1)) :
     Fits (n+2) pentagon (rect ((n+1)*(2*φ+1 - 2*(α*(3*φ+1)/5)*H) + φ) H) := by
   obtain ⟨hf, f1, f2, ha, a0⟩ := golden
   obtain ⟨ρ, hρ⟩ : ∃ ρ, ρ = α*(3*φ+1)/5 := ⟨_, rfl⟩
@@ -626,7 +623,11 @@ theorem pentagons (n : ℕ) {H : ℝ} (h1 : √5*φ^2/(1+Real.tan (3*π/10)) ≤
     have aρ : α*(α*(3*φ+1)/5) = φ/4 := by linear_combination (-3/20)*hf + (3/20*φ + 1/20)*ha
     have e : 2*(α*(3*φ+1)/5)*(α*(2*φ+1)) = φ/2*(2*φ+1) := by linear_combination (2*(2*φ+1))*aρ
     linarith
-  refine ⟨pack n h1 h2, fun L hL => ?_⟩
+  have H1 : 2.26 ≤ H := by
+    obtain ⟨a1, -⟩ := consts hf f1 f2 ha a0
+    have : 15.326*0.5877 ≤ (7*φ+4)*α := mul_le_mul (by linarith) a1.le (by norm_num) (by linarith)
+    linarith
+  refine ⟨pack n H1 h2, fun L hL => ?_⟩
   have := row_bound (y := H/2) D0 (fun f hin => chord h1 h2 f hin) hL
   linarith
 

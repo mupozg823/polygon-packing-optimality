@@ -90,7 +90,7 @@ jobs:
                   Theory.one_row, Theory.chain_growth, Theory.chain_exact, Theory.octagons_in_rectangle, Theory.octagons_in_shape, Theory.octagons_in_domino,
                   Theory.hexagons_in_rectangle, Theory.hexagons_in_higher_rectangle, Theory.hexagons_in_domino,
                   Theory.hexagons_with_turned_ends, Theory.flat_hexagons_end, Theory.five_hexagons_in_domino,
-                  Theory.pentagons_in_rectangle, Theory.pentagons_in_domino,
+                  Theory.pentagons_in_rectangle, Theory.three_pentagons_in_rectangle, Theory.pentagons_in_domino,
                   Theory.two_pieces_strip, Theory.two_pentagons_in_hexagon, Theory.two_pentagons_in_octagon]
     steps:
       - uses: actions/checkout@v7

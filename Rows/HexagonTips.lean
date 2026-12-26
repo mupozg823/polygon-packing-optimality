@@ -74,9 +74,9 @@ theorem piece {f : ℂ ≃ᵢ ℂ} {L H : ℝ} (hin : f '' hexagon ⊆ rect L H)
 /-- At every height `A` lies to the left of `B`. -/
 def Left (A B : Set ℂ) : Prop := ∀ v ∈ A, ∀ w ∈ B, v.im = w.im → v.re ≤ w.re
 
-theorem order {A B : Set ℂ} {L H C S C' S' x x' : ℝ} {o o' : ℂ} (h2 : H ≤ 13/4) (ha : Piece A L H C S o) (_hb : Piece B L H C' S' o') (ca : Convex ℝ A) (cb : Convex ℝ B)
-    (ia : (interior A).Nonempty) (ib : (interior B).Nonempty) (hd : Disjoint (interior A) (interior B)) (ma : (⟨x, H/2⟩ : ℂ) ∈ A) (mb : (⟨x', H/2⟩ : ℂ) ∈ B) : Left A B ∨ Left B A := by
-  obtain ⟨hr, r1, r2⟩ := three
+/-- Two convex pieces with separate interiors that both meet the line at height `h` lie side by side, if one of them has points below and above that line. -/
+theorem order {A B : Set ℂ} {h x x' x1 y1 x2 y2 : ℝ} (ca : Convex ℝ A) (cb : Convex ℝ B) (ia : (interior A).Nonempty) (ib : (interior B).Nonempty) (hd : Disjoint (interior A) (interior B))
+    (ma : (⟨x, h⟩ : ℂ) ∈ A) (mb : (⟨x', h⟩ : ℂ) ∈ B) (m1 : (⟨x1, y1⟩ : ℂ) ∈ A) (m2 : (⟨x2, y2⟩ : ℂ) ∈ A) (l1 : y1 < h) (l2 : h < y2) : Left A B ∨ Left B A := by
   obtain ⟨φ, u, h1, h3⟩ := geometric_hahn_banach_open ca.interior isOpen_interior cb.interior hd
   have cl : ∀ (A : Set ℂ), Convex ℝ A → (interior A).Nonempty → ∀ z ∈ A, z ∈ closure (interior A) := fun A cv ne z hz => by
     rw [cv.closure_interior_eq_closure_of_nonempty_interior ne]; exact subset_closure hz
@@ -87,42 +87,32 @@ theorem order {A B : Set ℂ} {L H C S C' S' x x' : ℝ} {o o' : ℂ} (h2 : H �
     have : z = z.re • (1:ℂ) + z.im • Complex.I := by simp
     conv_lhs => rw [this]
     rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
-  rcases lt_trichotomy (φ 1) 0 with h | h | h
+  rcases lt_trichotomy (φ 1) 0 with h0 | h0 | h0
   · right; intro v hv w hw e
     have a := k1 w hw; have b := k2 v hv
     rw [lin] at a b; rw [e] at b
-    by_contra! hlt; have := mul_lt_mul_of_neg_right hlt h; linarith
+    by_contra! hlt; have := mul_lt_mul_of_neg_right hlt h0; linarith
   · exfalso
     have a := k1 _ ma; have b := k2 _ mb
-    rw [lin, h] at a b
+    rw [lin, h0] at a b
     simp only [mul_zero, zero_add] at a b
     -- the separating line would be the middle line, but `A` reaches both sides of it
-    obtain ⟨g1, g2⟩ : √3 ≤ √3*C+|S| ∧ √3*C+|S| ≤ 2 := half_width ha.unit ha.turn
-    have p1 := corner (r := √3) (by linarith) ha.unit
-    have p2 := P_mirror (corner (r := √3) (c := C) (s := -S) (by linarith) (by rw [neg_sq]; exact ha.unit))
-    rw [neg_neg] at p2
-    have top : ∃ x, P √3 C S x ((√3*C+|S|)/2) := by
-      rcases abs_cases S with ⟨e, _⟩ | ⟨e, _⟩ <;> rw [e]
-      · exact ⟨_, p1⟩
-      · exact ⟨_, p2⟩
-    obtain ⟨x0, hx⟩ := top
-    have t1 := k1 _ (ha.pt hx); have t2 := k1 _ (ha.pt (P_neg hx))
-    rw [lin, h] at t1 t2
+    have t1 := k1 _ m1; have t2 := k1 _ m2
+    rw [lin, h0] at t1 t2
     simp only [mul_zero, zero_add] at t1 t2
-    have l := ha.low; have l' := ha.high
     have ne : φ Complex.I ≠ 0 := by
-      intro h0
+      intro hI
       obtain ⟨z, hz⟩ := ia
       have q1 := h1 z hz
-      rw [lin, h, h0] at q1; rw [h0] at b
+      rw [lin, h0, hI] at q1; rw [hI] at b
       linarith
     rcases lt_or_gt_of_ne ne with hn | hp
-    · have := mul_lt_mul_of_neg_right (by linarith : o.im + -((√3*C+|S|)/2) < H/2) hn; linarith
-    · have := mul_lt_mul_of_pos_right (by linarith : H/2 < o.im + (√3*C+|S|)/2) hp; linarith
+    · have := mul_lt_mul_of_neg_right l1 hn; linarith
+    · have := mul_lt_mul_of_pos_right l2 hp; linarith
   · left; intro v hv w hw e
     have a := k1 v hv; have b := k2 w hw
     rw [lin] at a b; rw [e] at a
-    by_contra! hlt; have := mul_lt_mul_of_pos_right hlt h; linarith
+    by_contra! hlt; have := mul_lt_mul_of_pos_right hlt h0; linarith
 
 /-! ## Counting -/
 
@@ -140,6 +130,34 @@ theorem spaced {ι : Type*} (s : Finset ι) (μ : ι → ℝ) {D A B : ℝ} {k :
   have c := sep i h1 j h2 h3
   have : |(μ i - A)/D - (μ j - A)/D| < 1 := abs_lt.2 ⟨by linarith, by linarith⟩
   rw [← sub_div, abs_div, abs_of_pos hD, div_lt_one hD, show μ i - A - (μ j - A) = μ i - μ j by ring] at this
+  linarith
+
+/-- **The count.** Every piece has a segment of length at least `D` around `μ` at height `h`, and `μ` is at least `M` away from a wall if there is a piece on that side. -/
+theorem count {n : ℕ} {A : Fin (n+3) → Set ℂ} {μ : Fin (n+3) → ℝ} {h L D M : ℝ} (D0 : 0 < D) (ord : ∀ i j, i ≠ j → Left (A i) (A j) ∨ Left (A j) (A i))
+    (seg : ∀ i, ∃ p q, (⟨p, h⟩ : ℂ) ∈ A i ∧ (⟨q, h⟩ : ℂ) ∈ A i ∧ p ≤ μ i - D/2 ∧ μ i + D/2 ≤ q)
+    (fromLeft : ∀ i j, Left (A j) (A i) → M ≤ μ i) (fromRight : ∀ i j, Left (A i) (A j) → μ i ≤ L-M) : 2*M + n*D ≤ L := by
+  have far : ∀ i j, Left (A i) (A j) → μ i + D ≤ μ j := fun i j hij => by
+    obtain ⟨-, q, -, a2, -, a4⟩ := seg i
+    obtain ⟨p, -, a1, -, a3, -⟩ := seg j
+    have := hij _ a2 _ a1 rfl
+    simp only at this; linarith
+  obtain ⟨a, ha⟩ := Finite.exists_min μ
+  obtain ⟨b, hb⟩ := Finite.exists_max μ
+  have sa : ∀ i, i ≠ a → M ≤ μ i := fun i hi => fromLeft i a ((ord a i hi.symm).resolve_right fun h => by linarith [far i a h, ha i])
+  have sb : ∀ i, i ≠ b → μ i ≤ L-M := fun i hi => fromRight i b ((ord i b hi).resolve_right fun h => by linarith [far b i h, hb i])
+  have hab : a ≠ b := by
+    rintro rfl
+    obtain ⟨i, hi⟩ := exists_ne a
+    rcases ord i a hi with h | h
+    · linarith [far _ _ h, ha i]
+    · linarith [far _ _ h, hb i]
+  have := spaced ((Finset.univ.erase a).erase b) μ (k := n) (A := M) (B := L-M) D0
+    (by rw [Finset.card_erase_of_mem (by simp [hab.symm]), Finset.card_erase_of_mem (by simp)]; simp)
+    (fun i _ j _ hij => by
+      rcases ord i j hij with h | h
+      · rw [abs_sub_comm]; exact (by linarith [far _ _ h] : D ≤ μ j - μ i).trans (le_abs_self _)
+      · exact (by linarith [far _ _ h] : D ≤ μ i - μ j).trans (le_abs_self _))
+    (fun i hi => sa i (by simp at hi; tauto)) (fun i hi => sb i (by simp at hi; tauto))
   linarith
 
 /-- **The lower bound.** -/
@@ -170,45 +188,33 @@ theorem lower {n : ℕ} {L H D M : ℝ} (hH : H = √3*(3-D)) (D1 : 1.1235 ≤ D
     have q1 := (hp i).pt a1; have q2 := (hp j).pt a1'
     rw [show (o i).im + -((o i).im - H/2) = H/2 by ring] at q1
     rw [show (o j).im + -((o j).im - H/2) = H/2 by ring] at q2
-    exact order h2 (hp i) (hp j) (cv i) (cv j) (ne i) (ne j) (hd i j hij) q1 q2
-  -- the middles of the segments
-  let μ : Fin (n+3) → ℝ := fun i => (o i).re + m i
-  have far : ∀ i j, Left (f i '' hexagon) (f j '' hexagon) → μ i + D ≤ μ j := fun i j hij => by
-    obtain ⟨⟨-, e2, -, a2, -, a4, -, -⟩, -⟩ := hm i
-    obtain ⟨⟨e1', -, a1', -, a3', -, -, -⟩, -⟩ := hm j
-    have := hij _ ((hp i).pt a2) _ ((hp j).pt a1') (by simp)
-    simp only [μ]; linarith
-  have fromLeft : ∀ i j, Left (f j '' hexagon) (f i '' hexagon) → M ≤ μ i := fun i j hij => by
+    obtain ⟨x0, hx⟩ : ∃ x, P √3 (C i) (S i) x ((√3*C i+|S i|)/2) := by
+      have p1 := corner (r := √3) (by linarith) (hp i).unit
+      have p2 := P_mirror (corner (r := √3) (c := C i) (s := -S i) (by linarith) (by rw [neg_sq]; exact (hp i).unit))
+      rw [neg_neg] at p2
+      rcases abs_cases (S i) with ⟨e, _⟩ | ⟨e, _⟩ <;> rw [e]
+      · exact ⟨_, p1⟩
+      · exact ⟨_, p2⟩
+    have g := (half_width (hp i).unit (hp i).turn).1
+    have l := (hp i).low; have l' := (hp i).high
+    exact order (cv i) (cv j) (ne i) (ne j) (hd i j hij) q1 q2 ((hp i).pt (P_neg hx)) ((hp i).pt hx) (by linarith) (by linarith)
+  have fromLeft : ∀ i j, Left (f j '' hexagon) (f i '' hexagon) → M ≤ (o i).re + m i := fun i j hij => by
     obtain ⟨⟨x, y, X, Y, w1, w2, w3, w4⟩, -⟩ := (hm i).2 (C j) (S j) (o j).im (hp j).unit (hp j).turn (hp j).low (hp j).high
     have := hij _ ((hp j).pt w1) _ ((hp i).pt w2) (by simp only; linarith)
     have := (hp j).left
-    simp only [μ]; simp only at *; linarith
-  have fromRight : ∀ i j, Left (f i '' hexagon) (f j '' hexagon) → μ i ≤ L-M := fun i j hij => by
+    simp only at *; linarith
+  have fromRight : ∀ i j, Left (f i '' hexagon) (f j '' hexagon) → (o i).re + m i ≤ L-M := fun i j hij => by
     obtain ⟨-, ⟨x, y, X, Y, w1, w2, w3, w4⟩⟩ := (hm i).2 (C j) (-S j) (o j).im (by rw [neg_sq]; exact (hp j).unit) (by rw [abs_neg]; exact (hp j).turn) (by rw [abs_neg]; exact (hp j).low) (by rw [abs_neg]; exact (hp j).high)
     have w1' := P_mirror w1; have w2' := P_mirror w2
     rw [neg_neg] at w1' w2'
     have := hij _ ((hp i).pt w2') _ ((hp j).pt w1') (by simp only; linarith)
     have := (hp j).right
-    simp only [μ]; simp only at *; linarith
-  obtain ⟨a, ha⟩ := Finite.exists_min μ
-  obtain ⟨b, hb⟩ := Finite.exists_max μ
-  have D0 : 0 < D := by linarith
-  have sa : ∀ i, i ≠ a → M ≤ μ i := fun i hi => fromLeft i a ((ord a i hi.symm).resolve_right fun h => by linarith [far i a h, ha i])
-  have sb : ∀ i, i ≠ b → μ i ≤ L-M := fun i hi => fromRight i b ((ord i b hi).resolve_right fun h => by linarith [far b i h, hb i])
-  have hab : a ≠ b := by
-    rintro rfl
-    obtain ⟨i, hi⟩ := exists_ne a
-    rcases ord i a hi with h | h
-    · linarith [far _ _ h, ha i]
-    · linarith [far _ _ h, hb i]
-  have := spaced ((Finset.univ.erase a).erase b) μ (k := n) (A := M) (B := L-M) D0
-    (by rw [Finset.card_erase_of_mem (by simp [hab.symm]), Finset.card_erase_of_mem (by simp)]; simp)
-    (fun i _ j _ hij => by
-      rcases ord i j hij with h | h
-      · rw [abs_sub_comm]; exact (by linarith [far _ _ h] : D ≤ μ j - μ i).trans (le_abs_self _)
-      · exact (by linarith [far _ _ h] : D ≤ μ i - μ j).trans (le_abs_self _))
-    (fun i hi => sa i (by simp at hi; tauto)) (fun i hi => sb i (by simp at hi; tauto))
-  linarith
+    simp only at *; linarith
+  exact count (A := fun i => f i '' hexagon) (μ := fun i => (o i).re + m i) (h := H/2) (by linarith) ord (fun i => by
+    obtain ⟨⟨e1, e2, a1, a2, a3, a4, -⟩, -⟩ := hm i
+    have q1 := (hp i).pt a1; have q2 := (hp i).pt a2
+    rw [show (o i).im + -((o i).im - H/2) = H/2 by ring] at q1 q2
+    exact ⟨_, _, q1, q2, by linarith, by linarith⟩) fromLeft fromRight
 
 /-! ## The packing -/
 
