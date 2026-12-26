@@ -226,7 +226,7 @@ You need not trust the certificates or the programs that found them.
 |---|---|
 | Lean build | All twenty-seven pass on the machine where they were written and on GitHub's machines, in [public run 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313) (commit 4541912). In its first attempt one job could not download the Lean installer (HTTP 503). The second attempt ran that job, and the ones that wait for it, on the same commit. |
 | Second kernel | `nanoda` accepts all twenty-seven in the same run. |
-| General theorems | The same run accepts all fourteen statements in `Theory.lean` with both kernels. |
+| General theorems | Both kernels checked the 14 declarations in `Theory.lean` at commit 4541912. [This run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313) did not cover the nine declarations added later. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all twenty-seven. This is evidence about the statements, not a proof. |
 | Cross-check by other AI models | On 27 December 2026 two models (GPT and Gemini) compared the statements, the picture data and the text, each without seeing the other's work. They found no fault in the statements or the data. They found mistakes in the explanations, which are corrected. This is not a proof and not an outside review. |
 | Review by a mathematician outside the project | Not done. |

@@ -197,7 +197,13 @@ the width of the turned hexagon. In (b) a segment around the centre is not enoug
 
 Lean: `Theory.hexagons_in_rectangle` and `Theory.hexagons_in_higher_rectangle`, with the details in [`Rows/Hexagon.lean`](Rows/Hexagon.lean).
 
-For *n* = 2 both limits in (a) are the true ends. Just below 5√3 − 6 two hexagons that stand on a corner side by side are narrower. Just above 7√3/4 turning both flat hexagons a little by the same angle is. For
+For *n* = 2 both limits in (a) are the true ends. This part is proved in words only, not in Lean. The formula gives the width 5 − *H*/√3.
+
+- Below 5√3 − 6: for 2 ≤ *H* < 5√3 − 6 two hexagons that stand on a corner side by side need only the width 2√3, and 2√3 < 5 − *H*/√3 says exactly that *H* < 5√3 − 6.
+- Above 7√3/4: turn the first hexagon by a small angle θ and keep it against the left wall and the floor. The second one is its image under a half turn about the centre of the rectangle. The two face each other with parallel sides, and a line separates them as soon as
+  the rectangle has the width *w*(θ) = 2 cos θ + [√3 − (*H* − √3 cos θ − sin θ)·sin(30° + θ)]/cos(30° + θ). Here *w*(0) = 5 − *H*/√3 and *w*′(0) = (4/3)(7√3/4 − *H*). For *H* > 7√3/4 this is negative, so a small turn makes the packing narrower.
+
+For
 *n* ≥ 3 the upper end is 15√3/8, by Theorem 10 below. We do not know the true lower end.
 
 In a 2:1 rectangle, (a) covers 4 hexagons and (b) covers 6 (`Theory.hexagons_in_domino`), a second proof of two more values in the table. At *H* = 2√3 two flat hexagons

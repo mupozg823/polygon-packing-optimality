@@ -178,7 +178,7 @@ python3 tools/angles.py && python3 tools/figures.py && python3 tools/pages.py
 
 - Lean은 증명을 만든 기기에서 정리 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. GitHub의 기기에서도 스물일곱 개 모두 통과했다([공개 실행 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313), 커밋 4541912). 첫 시도에서 작업 하나가 Lean 설치 파일을 받지 못했고(HTTP 503), 두 번째 시도에서 같은 커밋으로 그 작업과 뒤따르는 작업을 돌렸다.
 - Rust로 따로 만든 검사기 `nanoda`도 같은 공개 실행에서 스물일곱 개를 모두 받아들였다. 정리마다 걸린 시간과 파일 크기는 앞선 [공개 실행 51856146953](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953)에서 읽어 [`data/costs.csv`](data/costs.csv)에 적었다.
-- [`Theory.lean`](Theory.lean)의 일반 정리 열네 개도 같은 공개 실행에서 두 검사를 모두 통과했다. 말로 푼 설명은 [`THEORY.md`](THEORY.md)에 있다.
+- 당시 커밋 4541912의 [`Theory.lean`](Theory.lean)에 있던 선언 14개를 두 커널이 확인했다([공개 실행 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313)). 이후 추가한 9개는 이 실행의 검증 대상에 포함되지 않았다. 말로 푼 설명은 [`THEORY.md`](THEORY.md)에 있다.
 - 간단한 수치 시험도 했다. 스물일곱 개 모두에서 배치, 변의 길이, 무작위로 놓은 조각이 정리 문장과 맞았다. 문장이 뜻대로 적혔는지 보는 시험이고 증명은 아니다.
 - 2026년 12월 27일에 다른 AI 모델 둘(GPT, Gemini)이 서로의 결과를 보지 않고 정리 문장, 그림 자료, 설명 글을 대조했다. 정리 문장과 자료에서는 흠을 찾지 못했다. 설명 글에서는 잘못을 찾았고 고쳤다. 이 대조는 증명도 외부 심사도 아니다.
 - 외부 수학자의 심사는 아직 받지 않았다.
