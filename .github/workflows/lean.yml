@@ -36,6 +36,8 @@ jobs:
       LEAN_NUM_THREADS: ${{ matrix.part >= 16 && 1 || 2 }}
     steps:
       - uses: actions/checkout@v7
+      # The download of the Lean installer sometimes answers 503, which stopped two public runs. Try again instead.
+      - run: printf 'retry = 8\nretry-delay = 5\n' >> ~/.curlrc
       - uses: leanprover/lean-action@v1
         with:
           build: false
@@ -63,6 +65,7 @@ jobs:
           pattern: part-*
           merge-multiple: true
           path: .lake/build
+      - run: printf 'retry = 8\nretry-delay = 5\n' >> ~/.curlrc
       # Lake compares hashes: a part that does not match its sources is built again here.
       - uses: leanprover/lean-action@v1
         with:
@@ -91,6 +94,7 @@ jobs:
                   Theory.hexagons_in_rectangle, Theory.hexagons_in_higher_rectangle, Theory.hexagons_in_domino]
     steps:
       - uses: actions/checkout@v7
+      - run: printf 'retry = 8\nretry-delay = 5\n' >> ~/.curlrc
       - uses: leanprover/lean-action@v1
         with:
           build: false
