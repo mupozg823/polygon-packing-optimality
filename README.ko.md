@@ -82,18 +82,18 @@
 
 ## 증명의 원리
 
-그림의 흰 점에는 무게가 있다. 두 가지를 증명한다.
+그림의 흰 점에는 무게가 있다. 스물일곱 문제 가운데 스물세 문제는 아래 두 가지로 끝난다. 나머지 네 문제에는 한 단계가 더 있고, 이 절의 끝에 적었다.
 
-1. 크기 *s*인 그릇 안에 조금이라도 여유를 두고 놓인 조각은 어디에 어떤 각도로 있어도 무게 합 1 이상의 점을 덮는다. 여유가 있다는 말은 조각을 제 중심에서 살짝 키워도 그릇 안에 든다는 뜻이다.
+1. 크기 *s*인 그릇 안에 조금이라도 여유를 두고 놓인 조각은 어디에 어떤 각도로 있어도 무게 합 1 이상의 점을 덮는다. 여유가 있다는 말은 조각을 제 중심에서 살짝 키워도 그릇 안에 든다는 뜻이다. 벽에 닿은 조각에는 여유가 없다.
 2. 모든 점의 무게 합은 *n*보다 작다.
 
 더 작은 그릇에 *n*개가 들어간다고 하자. 그릇이 크기 *s*가 되도록 그림 전체를 키운다. 이제 조각은 저마다 조금 크고, 제 중심 둘레에 원래 크기의 조각을 품는다. 품은 조각은 여유가 있으므로 무게 1 이상을 덮고, 통째로 큰 조각의 속에 든다. 큰 조각끼리 겹치지 않으므로 무게 합은 *n* 이상이어야 한다. 둘째 사실과 어긋난다.
 
-큰 조각이 원래 크기의 조각을 속에 품는다는 말은 볼록한 조각이면 늘 맞다. L 트로미노는 볼록하지 않다. 대신 꺾인 칸의 중심에서 보면 별 모양이고, 그것으로 충분하다. 이 경우는 [`Pack2/KL.lean`](Pack2/KL.lean)이 따로 증명한다.
+큰 조각이 원래 크기의 조각을 속에 품는다는 말은, 키우는 중심이 조각의 내부에 있으면 볼록한 조각에서 늘 맞다. L 트로미노는 볼록하지 않다. 그래도 꺾인 칸의 중심에서 줄이면 줄인 모양이 원래 모양의 내부에 들고, 필요한 것은 그것뿐이다. 이 경우는 [`Pack2/KL.lean`](Pack2/KL.lean)이 따로 증명한다.
 
 여섯 문제에서는 점이 *n* − 1개뿐이고 어느 조각이든 하나는 덮는다. 비둘기집 원리 그대로다.
 
-네 문제는 한 단계가 더 있다: [정사각형 속 육각형 4개](Pack2/D_hexinsqu4.lean), [팔각형 속 육각형 4개](Pack2/D_hexinoct4.lean), [육각형 속 팔각형 4개](Pack2/D_octinhex4.lean), [정삼각형 속 팔각형 4개](Pack2/D_octintri4.lean). 위의 두 가지만으로 끝나는 무게를 찾지 못했다. 여기서는 조각이 1보다 가벼운 무게를 덮을 수 있다. 다만 그때는 중심과 각도가 몇 개의 작은 구역 안에 있고, 그래도 *w* 이상은 덮는다(*w* < 1). 모든 점의 무게 합은 1 + 3*w*보다 작다. 네 조각 가운데 하나라도 구역 밖에 있으면 넷이 1 + 3*w* 이상을 덮어야 하므로, 넷은 모두 구역 안에 있다. 그다음 구역을 고르는 모든 경우를 Lean이 더 작은 칸으로 나누어, 칸마다 두 조각이 겹치거나 한 조각이 그릇을 벗어남을 확인한다. [소개 쪽](https://mupozg823.github.io/polygon-packing-optimality/#hexinoct4)에서 구역을 볼 수 있다.
+네 문제는 한 단계가 더 있다: [정사각형 속 육각형 4개](Pack2/D_hexinsqu4.lean), [팔각형 속 육각형 4개](Pack2/D_hexinoct4.lean), [육각형 속 팔각형 4개](Pack2/D_octinhex4.lean), [정삼각형 속 팔각형 4개](Pack2/D_octintri4.lean). 위의 두 가지만으로 끝나는 무게를 찾지 못했다. 여기서는 여유가 있는 조각도 1보다 가벼운 무게를 덮을 수 있다. 다만 그때는 중심과 각도가 몇 개의 작은 구역 안에 있고, 그래도 *w* 이상은 덮는다(*w* < 1). 모든 점의 무게 합은 1 + 3*w*보다 작다. 네 조각 가운데 하나라도 구역 밖에 있으면 넷이 1 + 3*w* 이상을 덮어야 하므로, 넷은 모두 구역 안에 있다. 그다음 구역을 고르는 모든 경우를 Lean이 더 작은 칸으로 나누어, 칸마다 두 조각이 겹치거나 한 조각이 그릇을 벗어남을 확인한다. [소개 쪽](https://mupozg823.github.io/polygon-packing-optimality/#hexinoct4)에서 구역을 볼 수 있다.
 
 ## 직접 확인하기
 
@@ -114,10 +114,10 @@ python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
 - Rust로 따로 만든 검사기 `nanoda`도 같은 공개 실행에서 스물일곱 개를 모두 받아들였다. 정리마다 걸린 시간과 파일 크기는 앞선 [공개 실행 51856146953](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953)에서 읽어 [`data/costs.csv`](data/costs.csv)에 적었다.
 - 높이 *H*가 11/3 이상 (5 + 3√2)/2 이하인 직사각형에서는 정팔각형이 몇 개든 가장 작은 너비가 (*n* − 1)(3 + 2√2 − *H*) + 1 + √2임을 정리 하나로 증명했다. 인증서를 쓰지 않으며, 표의 2:1 직사각형 속 4·5·6개가 여기서도 나온다.
 - 정육각형에도 같은 꼴의 식이 두 개 있다. *H*가 5√3 − 6 이상 7√3/4 이하이면 두 개 이상에서 (*n* − 1)(3 − *H*/√3) + 2이고, (12 − 3√3)/2 이상 2√3 미만이면 몇 개든 √3((*n* − 1)(4 − *H*) + 1)이다. 표의 2:1 직사각형 속 4개와 6개가 여기서도 나온다.
-- [`THEORY.md`](THEORY.md)의 일반 정리 열네 개도 같은 공개 실행에서 두 검사를 모두 통과했다.
+- [`Theory.lean`](Theory.lean)의 일반 정리 열네 개도 같은 공개 실행에서 두 검사를 모두 통과했다. 말로 푼 설명은 [`THEORY.md`](THEORY.md)에 있다.
 - 외부 수학자의 심사는 아직 받지 않았다.
 - 조사일인 2026년 12월 26일 기준으로 이 스물일곱 값의 앞선 증명을 찾지 못했다. 다만 [Berthold 등(2026)](https://arxiv.org/abs/2605.04850)은 부동소수로 셈하는 전역 최적화 프로그램이 정삼각형부터 정칠각형까지의 조각과 그릇에서 조각 1~2개, 그리고 5개 이하의 몇 경우에 최적성을 보였다고 적었다. 어느 경우인지는 적지 않았다. `hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`가 그 안에 있을 수 있다. 찾아본 곳은 Packing Center, GitHub, arXiv, Zenodo, Crossref, zbMATH 일부, Stack Exchange, MinMax Arena다. MathSciNet, 종이책, 퍼즐 잡지, Lean Zulip은 보지 못했다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.
-- 목록의 소수와 다른 줄이 하나 있다. Packing Center는 `penintan4`를 4.63338+로 적었고, 정확한 최솟값은 4.6333900809이다. 차이는 0.0000001만큼 작을 수 있다. 까닭은 모른다.
+- 목록의 소수와 다른 줄이 하나 있다. Packing Center는 `penintan4`를 4.63338+로 적었고, 정확한 최솟값은 약 4.6333900809이다. 차이는 0.0000001만큼 작을 수 있다. 까닭은 모른다.
 - 피할 수 없는 점을 쓰는 방법은 정사각형 문제에서 오래 쓰인 것으로, 여기서 만든 것이 아니다. Friedman의 개관 논문 *Packing Unit Squares in Squares*(DS7)와 그 참고 문헌(Stromquist 2003, Nagamochi 2005 등)에 있다.
 - 무게를 주는 방법도 앞선 연구에 있다. Nagamochi(2005)는 점, 선분, 넓이에 점수를 주었다. 2026년 8월에 [Burns](https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/)가 정사각형 17개에 무게를 준 점을 썼고, [Massaccesi](https://gus-massa.blogspot.com/2026/08/linear-programing-for-square-packing.html)는 무게를 선형계획으로 구했다. [Esummins/packing](https://github.com/Esummins/packing), [evand/square-packing](https://github.com/evand/square-packing), [jlevy/squares](https://github.com/jlevy/squares)는 정사각형 11개나 12개에 무게를 준 점을 쓴다.
 - 비슷한 문제를 Lean으로 증명한 작업으로 [wand125/square-packing](https://github.com/wand125/square-packing), [chelokot/square-packing-archive](https://github.com/chelokot/square-packing-archive), [PolyPack](https://github.com/sinkomr/PolyPack)이 있다. PolyPack은 정사각형 안의 정팔각형 2개와 5개 등을 증명한다.

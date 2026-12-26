@@ -96,31 +96,32 @@ repository adds is the proof that they are optimal. The same table is in [`data/
 - **Hexagons in a rectangle, any number of them.** Here there are two zigzags. For heights from 5√3 − 6 to 7√3/4 and *n* ≥ 2 the least width is
   (*n* − 1)(3 − *H*/√3) + 2. For heights from (12 − 3√3)/2 up to, but not including, 2√3 it is √3((*n* − 1)(4 − *H*) + 1). They give 4 and 6 hexagons in a 2:1 rectangle a second time.
 - **When weighted points cannot work.** Suppose *m* copies of the piece have room to spare in the container and no point lies in more than *k* ≥ 1 of
-  them. If *m* ≥ *nk*, no choice of points and weights shows that *n* pieces need a container of that size.
+  them. If *m* ≥ *nk*, no points and weights can have both properties used below: a total less than *n*, and weight at least 1 under every copy with room to spare. Proofs that use more than these two facts are not excluded.
 
 We do not claim that these are new. Others stated the equivalence for two pieces in November 2026, and two unit squares in a disc already had a Lean proof.
 [`THEORY.md`](THEORY.md) names the sources.
 
 ## How a proof works
 
-The white points in the pictures carry weights. Two facts are proved about them:
+The white points in the pictures carry weights. For twenty-three of the twenty-seven problems two facts about them are enough. The other four need one more step, described below.
+The two facts are:
 
 1. Every copy of the piece that lies inside the container of size *s* with a little room to spare, at any position and angle, covers points of total
-   weight at least 1. (Room to spare: the copy could be enlarged slightly about its centre and still be inside.)
+   weight at least 1. (Room to spare: the copy could be enlarged slightly about its centre and still be inside. A copy that touches a wall has none.)
 2. All the points together weigh less than *n*.
 
 Suppose *n* pieces fitted in a smaller container. Enlarge the whole picture until the container has size *s*. Every piece is now slightly too large, and
 around its own centre it contains a copy of the right size. That copy has room to spare, so it covers weight at least 1, and all of it lies strictly
 inside the enlarged piece. The enlarged pieces do not overlap, so together they hold weight at least *n*. This contradicts the second fact.
 
-The step from an enlarged piece to a smaller copy strictly inside it holds for every convex piece. The L-tromino is not convex. It is star-shaped about
-the centre of its corner square, which is enough, and [`Pack2/KL.lean`](Pack2/KL.lean) proves that case separately.
+The step from an enlarged piece to a smaller copy strictly inside it holds for every convex piece, as long as the centre of the enlargement is an interior point of the piece. The L-tromino is not convex. It has the
+property the step needs: shrunk about the centre of its corner square, it lies in its own interior. [`Pack2/KL.lean`](Pack2/KL.lean) proves that case separately.
 
 Six of the proofs are a plain pigeonhole argument: *n* − 1 points, and every piece covers one of them. These are 4, 5 and 6 octagons and 4 and 6
 hexagons in a 2:1 rectangle, and 4 octagons in the L. (Their certificates still carry whole-number weights, but each single point is heavy enough.)
 
 Four proofs need a further step: [4 hexagons in a square](Pack2/D_hexinsqu4.lean), [4 hexagons in an octagon](Pack2/D_hexinoct4.lean),
-[4 octagons in a hexagon](Pack2/D_octinhex4.lean) and [4 octagons in an equilateral triangle](Pack2/D_octintri4.lean). We found no weights that settle these by the two facts alone. There a piece may cover less than 1, but only
+[4 octagons in a hexagon](Pack2/D_octinhex4.lean) and [4 octagons in an equilateral triangle](Pack2/D_octintri4.lean). We found no weights that settle these by the two facts alone. There a piece with room to spare may cover less than 1, but only
 if its centre and angle lie in one of a few small zones, and even then it covers at least some *w* < 1. The points together weigh less than 1 + 3*w*. If one of the
 four pieces were outside the zones, the four would cover at least 1 + 3*w*, so all four are in zones. For every way to choose the zones, Lean then splits them into smaller boxes until in each box
 two pieces must overlap or a piece must leave the container. [The web page](https://mupozg823.github.io/polygon-packing-optimality/#hexinoct4) draws the zones.
@@ -173,7 +174,7 @@ The caution: [Berthold, Kamp, Mexi, Pokutta and Pólik](https://arxiv.org/abs/26
 for several cases with at most five, where pieces and containers are regular polygons with three to seven sides. They do not say which cases. `hexinsqu3`, `hexinsqu4`, `hexinsqu5` and
 `hexinhex5` may be among them. The proofs here are exact and checked by Lean.
 
-One listed decimal differs from ours: the Packing Center gives 4.63338+ for `penintan4`, and the exact minimum is 4.6333900809. The difference can be as small as 0.0000001. We do not know its cause.
+One listed decimal differs from ours: the Packing Center gives 4.63338+ for `penintan4`, and the exact minimum is about 4.6333900809. The difference can be as small as 0.0000001. We do not know its cause.
 
 ## Earlier work
 
