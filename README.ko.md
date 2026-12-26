@@ -110,11 +110,11 @@ python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
 
 ## 어디까지 확인했나
 
-- Lean은 증명을 만든 기기에서 정리 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. 처음 열아홉 개는 GitHub의 기기에서도 통과했다. 12월 26일에 더한 여덟 개(`hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`, `hexinoct4`, `octinhex4`, `octintri4`, `penintan4`)는 다음 공개 실행부터 함께 검사한다.
-- Rust로 따로 만든 검사기 `nanoda`도 처음 열아홉 개를 모두 받아들였다. 새 여덟 개 가운데 `hexinsqu3`은 만든 기기에서 이 검사를 통과했고, 나머지 일곱 개는 아직 거치지 않았다. 두 검사가 모두 통과한 [공개 실행](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51835369714)을 볼 수 있다. 정리마다 걸린 시간과 파일 크기는 [`data/costs.csv`](data/costs.csv)에 있다.
+- Lean은 증명을 만든 기기에서 정리 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. 12월 26일에 더한 여덟 개(`hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`, `hexinoct4`, `octinhex4`, `octintri4`, `penintan4`)를 포함해 모두 GitHub의 기기에서도 통과했다.
+- Rust로 따로 만든 검사기 `nanoda`도 스물일곱 개를 모두 받아들였다. 두 검사가 모두 통과한 [공개 실행](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953)을 볼 수 있다. 처음 열아홉 개의 검사 시간과 파일 크기는 [`data/costs.csv`](data/costs.csv)에 있다.
 - 높이 *H*가 11/3 이상 (5 + 3√2)/2 이하인 직사각형에서는 정팔각형이 몇 개든 가장 작은 너비가 (*n* − 1)(3 + 2√2 − *H*) + 1 + √2임을 정리 하나로 증명했다. 인증서를 쓰지 않으며, 표의 2:1 직사각형 속 4·5·6개가 여기서도 나온다.
 - 정육각형에도 같은 꼴의 식이 두 개 있다. *H*가 5√3 − 6 이상 7√3/4 이하이면 두 개 이상에서 (*n* − 1)(3 − *H*/√3) + 2이고, (12 − 3√3)/2 이상 2√3 미만이면 몇 개든 √3((*n* − 1)(4 − *H*) + 1)이다. 표의 2:1 직사각형 속 4개와 6개가 여기서도 나온다.
-- [`THEORY.md`](THEORY.md)의 일반 정리 아홉 개도 같은 공개 실행에서 두 검사를 모두 통과했다. 그 뒤에 육각형 정리 세 개와 볼록한 조각 전체에 관한 정리 두 개를 더했고, 점 한 줄 정리를 조금 더 일반적인 꼴로 고쳤다. 지금의 열네 개는 만든 기기에서 두 검사를 통과했으며, 다음 공개 실행부터 함께 검사한다.
+- [`THEORY.md`](THEORY.md)의 일반 정리 아홉 개도 같은 공개 실행에서 두 검사를 모두 통과했다. 그 뒤에 육각형 정리 세 개와 볼록한 조각 전체에 관한 정리 두 개를 더했고, 점 한 줄 정리를 조금 더 일반적인 꼴로 고쳤다. 이 여섯 개는 만든 기기에서 두 검사를 통과했으며, 다음 공개 실행부터 열네 개를 모두 검사한다.
 - 외부 수학자의 심사는 아직 받지 않았다.
 - 조사일인 2026년 12월 26일 기준으로 이 스물일곱 값의 앞선 증명을 찾지 못했다. 다만 [Berthold 등(2026)](https://arxiv.org/abs/2605.04850)은 부동소수로 셈하는 전역 최적화 프로그램이 정삼각형부터 정칠각형까지의 조각과 그릇에서 조각 1~2개, 그리고 5개 이하의 몇 경우에 최적성을 보였다고 적었다. 어느 경우인지는 적지 않았다. `hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`가 그 안에 있을 수 있다. 찾아본 곳은 Packing Center, GitHub, arXiv, Zenodo, Crossref, zbMATH 일부, Stack Exchange, MinMax Arena다. MathSciNet, 종이책, 퍼즐 잡지, Lean Zulip은 보지 못했다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.
 - 목록의 소수와 다른 줄이 하나 있다. Packing Center는 `penintan4`를 4.63338+로 적었고, 정확한 최솟값은 4.6333900809이다. 차이는 0.0000001만큼 작을 수 있다. 까닭은 모른다.
