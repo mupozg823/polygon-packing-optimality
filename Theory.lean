@@ -5,6 +5,7 @@ import Rows.Chain
 import Rows.Octagon
 import Rows.Hexagon
 import Rows.HexagonTips
+import Rows.HexagonTwo
 import Rows.PentagonLow
 import Rows.TwoPieces
 import Mathlib.Analysis.LocallyConvex.Separation
@@ -300,6 +301,27 @@ theorem def_five (θ : ℝ) : Rows.Tips.five θ = ((Real.cos θ+3)*(√3*Real.co
 theorem five_hexagons_in_domino : ∃ θ ∈ Set.Icc 0 (Real.pi/6), (∀ φ ∈ Set.Icc 0 (Real.pi/6), Rows.Tips.five θ ≤ Rows.Tips.five φ) ∧
     IsLeast {s : ℝ | Fits 5 hexagon (dom s)} (Rows.Tips.five θ) ∧ 3.2487102 < Rows.Tips.five θ ∧ Rows.Tips.five θ < 3.2487103 := Rows.Tips.five_hexagons
 
+/-- **Two hexagons lying flat, every height.** For two hexagons the formula of `hexagons_in_rectangle` is `5 - H/√3`. It gives the least width exactly for `5√3-6 ≤ H ≤ 7√3/4`
+and at the two single heights `√3` and `5√3-3`. -/
+theorem two_flat_hexagons {H : ℝ} : IsLeast {L : ℝ | Fits 2 hexagon (Rows.rect L H)} (5-H/√3) ↔ (5*√3-6 ≤ H ∧ H ≤ 7*√3/4) ∨ H = √3 ∨ H = 5*√3-3 :=
+  Rows.HexTwo.flat_two_iff.trans or_left_comm
+
+/-- **Two hexagons on a corner, every height.** For two hexagons the formula of `hexagons_in_higher_rectangle` is `√3*(5-H)`. It gives the least width exactly for `13/4 ≤ H < 2√3`
+and at the single height 4. -/
+theorem two_hexagons_on_corner {H : ℝ} : IsLeast {L : ℝ | Fits 2 hexagon (Rows.rect L H)} (√3*(5-H)) ↔ (13/4 ≤ H ∧ H < 2*√3) ∨ H = 4 := Rows.HexTwo.high_two_all
+
+/-- No larger interval of heights will do for either formula. -/
+theorem two_hexagon_intervals {I : Set ℝ} (hI : I.OrdConnected) :
+    (Set.Icc (5*√3-6) (7*√3/4) ⊆ I → (∀ H ∈ I, IsLeast {L : ℝ | Fits 2 hexagon (Rows.rect L H)} (5-H/√3)) → I = Set.Icc (5*√3-6) (7*√3/4)) ∧
+    (Set.Ico (13/4) (2*√3) ⊆ I → (∀ H ∈ I, IsLeast {L : ℝ | Fits 2 hexagon (Rows.rect L H)} (√3*(5-H))) → I = Set.Ico (13/4) (2*√3)) :=
+  ⟨Rows.HexTwo.flat_two_max hI, Rows.HexTwo.high_two_max hI⟩
+
+/-- Outside each of the four ends, as close to it as you like, there is a height at which two hexagons have a strictly narrower packing than the formula says. -/
+theorem two_hexagons_outside {ε : ℝ} (h : 0 < ε) :
+    ((∃ H, 5*√3-6-ε < H ∧ H < 5*√3-6 ∧ ∃ L < 5-H/√3, Fits 2 hexagon (Rows.rect L H)) ∧ ∃ H, 7*√3/4 < H ∧ H < 7*√3/4+ε ∧ ∃ L < 5-H/√3, Fits 2 hexagon (Rows.rect L H)) ∧
+    (∃ H, 13/4-ε < H ∧ H < 13/4 ∧ ∃ L < √3*(5-H), Fits 2 hexagon (Rows.rect L H)) ∧ ∃ H, 2*√3 < H ∧ H < 2*√3+ε ∧ ∃ L < √3*(5-H), Fits 2 hexagon (Rows.rect L H) :=
+  ⟨Rows.HexTwo.flat_two_near h, (Rows.HexTwo.high_two_near h).1, Rows.HexTwo.high_two_right h⟩
+
 /-- **Pentagons in a rectangle.** `φ` is the golden ratio. For every height `H` with `√5φ²/(1+tan 54°) ≤ H ≤ φ³·sin 36°`, the least width that holds `n + 2` regular
 pentagons of side 1 is `(n+1)*(φ³-H·tan 54°) + φ`. -/
 theorem pentagons_in_rectangle (n : ℕ) {H : ℝ} (h1 : √5*Real.goldenRatio^2/(1+Real.tan (3*Real.pi/10)) ≤ H) (h2 : H ≤ Real.goldenRatio^3*Real.sin (Real.pi/5)) :
@@ -417,4 +439,12 @@ theorem two_pentagons_in_octagon : IsLeast {s : ℝ | Fits 2 pentagon (oct s)} (
 #guard_msgs in #print axioms two_pentagons_in_hexagon
 /-- info: 'Theory.two_pentagons_in_octagon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms two_pentagons_in_octagon
+/-- info: 'Theory.two_flat_hexagons' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms two_flat_hexagons
+/-- info: 'Theory.two_hexagons_on_corner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms two_hexagons_on_corner
+/-- info: 'Theory.two_hexagon_intervals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms two_hexagon_intervals
+/-- info: 'Theory.two_hexagons_outside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms two_hexagons_outside
 end Theory

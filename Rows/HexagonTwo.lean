@@ -6,7 +6,9 @@ For two hexagons of side 1 the formulas of `Rows/Hexagon.lean` read `5 - H/√3`
 
 * `flat_two_iff`: the first one is right exactly for `5√3-6 ≤ H ≤ 7√3/4` and at the two single heights `√3` and `5√3-3`.
 * `high_two_iff`: below the height `5-2/√3` the second one is right exactly for `13/4 ≤ H < 2√3`. `Rows/Hexagon.lean` starts at `(12-3√3)/2`, so for two hexagons the range is longer.
+* `high_two_all`: without that condition on the height there is one more solution, `H = 4`.
 * `flat_two_max`, `high_two_max`: no larger interval will do.
+* `flat_two_near`, `high_two_near`, `high_two_right`: strictly narrower packings at heights outside, as close to the ends as you like. The upper end `2√3` of the second range is itself outside.
 
 The packings are pairs that are images of each other under a half turn. For the lower bounds, one of two pieces with separate interiors does not have the centre of the rectangle in its interior.
 -/
@@ -439,6 +441,14 @@ theorem high_two_near {ε : ℝ} (h : 0 < ε) : (∃ H, 13/4-ε < H ∧ H < 13/4
   have m0 : 0 < min (ε/2) (0.1:ℝ) := lt_min (by linarith) (by norm_num)
   generalize min (ε/2) (0.1:ℝ) = δ at *
   exact ⟨⟨13/4-δ, by linarith, by linarith, high_below (by linarith) (by linarith)⟩, 2, by linarith, flat_tower le_rfl⟩
+/-- Strictly above `2√3`, as close to it as you like, there are heights with a strictly narrower packing. -/
+theorem high_two_right {ε : ℝ} (h : 0 < ε) : ∃ H, 2*√3 < H ∧ H < 2*√3+ε ∧ ∃ L < √3*(5-H), Fits 2 hexagon (rect L H) := by
+  obtain ⟨hr, r1, r2⟩ := three
+  have m1 := min_le_left (ε/2) (0.1:ℝ); have m2 := min_le_right (ε/2) (0.1:ℝ)
+  have m0 : 0 < min (ε/2) (0.1:ℝ) := lt_min (by linarith) (by norm_num)
+  generalize min (ε/2) (0.1:ℝ) = δ at *
+  exact ⟨2*√3+δ, by linarith, by linarith, 2, by nlinarith, flat_tower (by linarith)⟩
+
 /-! ## The second formula at every height -/
 
 /-- Like `half`, with the turn to the other side: the two hexagons face each other with the sides that were level. -/
@@ -449,7 +459,7 @@ theorem half' {C s L H : ℝ} (hu : C^2+s^2 = 1) (s0 : 0 ≤ s) (C0 : 0 < C) (ht
     (fun x y h => by have := h.1; rwa [show C*y - -s*x = s*x+C*y by ring] at this) (by simp only; linarith) <;>
     rw [ab] <;> refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> simp only <;> linarith
 
-/-- Below the height 4 two hexagons on top of each other, turned a little, are narrower. -/
+/-- Below the height 4 two hexagons on top of each other, turned a little, are narrower. This includes the height `5-2/√3`, where the formula gives 2 and two flat hexagons on top of each other are exactly as wide. -/
 theorem high_tower {H : ℝ} (h1 : 15/4 ≤ H) (h2 : H < 4) : ∃ L < √3*(5-H), Fits 2 hexagon (rect L H) := by
   obtain ⟨hr, r1, r2⟩ := three
   obtain ⟨t, ht⟩ : ∃ t, t = √3*(4-H)/2 := ⟨_, rfl⟩

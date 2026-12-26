@@ -108,22 +108,23 @@
 
 [`Theory.lean`](Theory.lean)은 조각과 그릇을 하나로 정하지 않은 정리를 증명한다. 말로 푼 설명과 짧은 증명은 [`THEORY.md`](THEORY.md)에 있다(영어).
 
-- **두 조각.** 그릇이 한 점에 대해 대칭이면, 볼록한 조각 두 개가 들어간다는 말은 조각 하나가 그 점을 내부에 두지 않고 들어간다는 말과 같다. 뒤집은 것도 같은 조각으로 치면 몇 차원에서든 성립한다. Lean: [`two_pieces`](Theory.lean#L27)
-- **원판 속 직사각형 두 개.** 0 < *b* ≤ *a*이면 *a* × *b* 직사각형 두 개를 담는 가장 작은 원판의 반지름은 √((*a*/2)² + *b*²)이다. Lean: [`two_rectangles_in_disc`](Theory.lean#L140)
-- **직사각형 속 정팔각형, 몇 개든.** 높이 *H*가 11/3 이상 (5 + 3√2)/2 이하이면 정팔각형 *n* ≥ 1개의 가장 작은 너비는 (*n* − 1)(3 + 2√2 − *H*) + 1 + √2이다. 인증서를 쓰지 않으며, 표의 2:1 직사각형 속 4·5·6개가 여기서도 나온다. Lean: [`octagons_in_rectangle`](Theory.lean#L245), [`octagons_in_domino`](Theory.lean#L253)
-- **직사각형 속 정육각형, 몇 개든.** 같은 꼴의 식이 두 개다. *H*가 5√3 − 6 이상 7√3/4 이하이고 *n* ≥ 2이면 (*n* − 1)(3 − *H*/√3) + 2이고, (12 − 3√3)/2 이상 2√3 미만이고 *n* ≥ 1이면 √3((*n* − 1)(4 − *H*) + 1)이다. 표의 2:1 직사각형 속 4개와 6개가 여기서도 나온다. Lean: [`hexagons_in_rectangle`](Theory.lean#L261), [`hexagons_in_higher_rectangle`](Theory.lean#L266), [`hexagons_in_domino`](Theory.lean#L270)
-- **정육각형 세 개 이상.** *n* ≥ 3이면 위의 첫 식은 높이 15√3/8까지 성립한다. 그보다 높고 13/4 이하이면 첫 조각과 마지막 조각을 조금 돌린 지그재그가 가장 좁다. 이것으로 2:1 직사각형 속 5개도 풀린다. 가장 작은 높이는 각도의 식 하나가 갖는 최솟값이고 3.2487102와 3.2487103 사이에 있다. 이 배치는 Yanis Gomes가 찾았다(2026년 10월). Lean: [`flat_hexagons_end`](Theory.lean#L292), [`hexagons_with_turned_ends`](Theory.lean#L288), [`five_hexagons_in_domino`](Theory.lean#L300)
-- **직사각형 속 정오각형, 몇 개든.** φ를 황금비라 하자. *H*가 √5φ²/(1 + tan 54°) ≈ 2.463 이상 φ³ sin 36° ≈ 2.490 이하이고 *n* ≥ 2이면 가장 작은 너비는 (*n* − 1)(φ³ − *H* tan 54°) + φ이다. *n* ≥ 3이면 높이 2.26부터 성립한다. 표의 2:1 직사각형 속 4개와 5개가 여기서도 나온다. Lean: [`pentagons_in_rectangle`](Theory.lean#L305), [`three_pentagons_in_rectangle`](Theory.lean#L309), [`pentagons_in_domino`](Theory.lean#L313)
-- **정오각형 두 개.** 한 변이 1인 정오각형 두 개를 담는 가장 작은 정육각형의 변은 √(5 + 2√5)/2 ≈ 1.538842이고, 가장 작은 정팔각형의 변은 √(2 − √2)·√(5 + 2√5)/2 ≈ 1.177778이다. 둘 다 조각의 가장 좁은 폭으로 얻는 하계에서 나온다. Lean: [`two_pieces_strip`](Theory.lean#L350), [`two_pentagons_in_hexagon`](Theory.lean#L355), [`two_pentagons_in_octagon`](Theory.lean#L365)
-- **무게 점으로 안 되는 경우.** 그릇 안에 여유 있게 놓인 조각이 *m*개 있고 어느 점도 그 가운데 *k* ≥ 1개보다 많이 들지 않는다고 하자. *m* ≥ *nk*이면 아래에서 쓰는 두 가지, 곧 총무게가 *n*보다 작다는 것과 여유 있는 조각마다 무게 1 이상을 덮는다는 것을 함께 만족하는 점과 무게는 없다. 두 가지 말고 다른 것을 더 쓰는 증명까지 막는 것은 아니다. Lean: [`no_weight_proof`](Theory.lean#L103)
+- **두 조각.** 그릇이 한 점에 대해 대칭이면, 볼록한 조각 두 개가 들어간다는 말은 조각 하나가 그 점을 내부에 두지 않고 들어간다는 말과 같다. 뒤집은 것도 같은 조각으로 치면 몇 차원에서든 성립한다. Lean: [`two_pieces`](Theory.lean#L28)
+- **원판 속 직사각형 두 개.** 0 < *b* ≤ *a*이면 *a* × *b* 직사각형 두 개를 담는 가장 작은 원판의 반지름은 √((*a*/2)² + *b*²)이다. Lean: [`two_rectangles_in_disc`](Theory.lean#L141)
+- **직사각형 속 정팔각형, 몇 개든.** 높이 *H*가 11/3 이상 (5 + 3√2)/2 이하이면 정팔각형 *n* ≥ 1개의 가장 작은 너비는 (*n* − 1)(3 + 2√2 − *H*) + 1 + √2이다. 인증서를 쓰지 않으며, 표의 2:1 직사각형 속 4·5·6개가 여기서도 나온다. Lean: [`octagons_in_rectangle`](Theory.lean#L246), [`octagons_in_domino`](Theory.lean#L254)
+- **직사각형 속 정육각형, 몇 개든.** 같은 꼴의 식이 두 개다. *H*가 5√3 − 6 이상 7√3/4 이하이고 *n* ≥ 2이면 (*n* − 1)(3 − *H*/√3) + 2이고, (12 − 3√3)/2 이상 2√3 미만이고 *n* ≥ 1이면 √3((*n* − 1)(4 − *H*) + 1)이다. 표의 2:1 직사각형 속 4개와 6개가 여기서도 나온다. Lean: [`hexagons_in_rectangle`](Theory.lean#L262), [`hexagons_in_higher_rectangle`](Theory.lean#L267), [`hexagons_in_domino`](Theory.lean#L271)
+- **정육각형 두 개.** *n* = 2이면 두 식은 5 − *H*/√3과 √3(5 − *H*)이고, 식이 맞는 높이를 모두 안다. 첫 식이 가장 작은 너비인 높이는 정확히 5√3 − 6 ≤ *H* ≤ 7√3/4와 외딴 두 높이 √3, 5√3 − 3이다. 둘째 식은 정확히 13/4 ≤ *H* < 2√3과 외딴 높이 4이다. 위의 범위보다 길다. 두 구간 모두 더 넓힐 수 없다. Lean: [`two_flat_hexagons`](Theory.lean#L306), [`two_hexagons_on_corner`](Theory.lean#L311), [`two_hexagon_intervals`](Theory.lean#L314), [`two_hexagons_outside`](Theory.lean#L320)
+- **정육각형 세 개 이상.** *n* ≥ 3이면 위의 첫 식은 높이 5√3 − 6부터 15√3/8까지 성립한다. 그보다 높고 13/4 이하이면 첫 조각과 마지막 조각을 조금 돌린 지그재그가 가장 좁다. 이것으로 2:1 직사각형 속 5개도 풀린다. 가장 작은 높이는 각도의 식 하나가 갖는 최솟값이고 3.2487102와 3.2487103 사이에 있다. 이 배치는 Yanis Gomes가 찾았다(2026년 10월). Lean: [`flat_hexagons_end`](Theory.lean#L293), [`hexagons_with_turned_ends`](Theory.lean#L289), [`five_hexagons_in_domino`](Theory.lean#L301)
+- **직사각형 속 정오각형, 몇 개든.** φ를 황금비라 하자. *H*가 √5φ²/(1 + tan 54°) ≈ 2.463 이상 φ³ sin 36° ≈ 2.490 이하이고 *n* ≥ 2이면 가장 작은 너비는 (*n* − 1)(φ³ − *H* tan 54°) + φ이다. *n* ≥ 3이면 높이 2.26부터 φ³ sin 36°까지 성립한다. 표의 2:1 직사각형 속 4개와 5개가 여기서도 나온다. Lean: [`pentagons_in_rectangle`](Theory.lean#L327), [`three_pentagons_in_rectangle`](Theory.lean#L331), [`pentagons_in_domino`](Theory.lean#L335)
+- **정오각형 두 개.** 한 변이 1인 정오각형 두 개를 담는 가장 작은 정육각형의 변은 √(5 + 2√5)/2 ≈ 1.538842이고, 가장 작은 정팔각형의 변은 √(2 − √2)·√(5 + 2√5)/2 ≈ 1.177778이다. 둘 다 조각의 가장 좁은 폭으로 얻는 하계에서 나온다. Lean: [`two_pieces_strip`](Theory.lean#L372), [`two_pentagons_in_hexagon`](Theory.lean#L377), [`two_pentagons_in_octagon`](Theory.lean#L387)
+- **무게 점으로 안 되는 경우.** 그릇 안에 여유 있게 놓인 조각이 *m*개 있고 어느 점도 그 가운데 *k* ≥ 1개보다 많이 들지 않는다고 하자. *m* ≥ *nk*이면 아래에서 쓰는 두 가지, 곧 총무게가 *n*보다 작다는 것과 여유 있는 조각마다 무게 1 이상을 덮는다는 것을 함께 만족하는 점과 무게는 없다. 두 가지 말고 다른 것을 더 쓰는 증명까지 막는 것은 아니다. Lean: [`no_weight_proof`](Theory.lean#L104)
 
-Lean에서는 자연수 *n*을 모두 쓸 수 있도록 조각 수를 *n* + 1, *n* + 2, *n* + 3으로 적었다. 볼록한 조각이면 어느 것에나 쓰는 공통 단계는 [`chain_exact`](Theory.lean#L234)이다.
+몇 개든 되는 줄 배치는 Lean에서 자연수 *n*을 모두 쓸 수 있도록 조각 수를 *n* + 1, *n* + 2, *n* + 3으로 적었다. 일부 줄 배치에는 볼록한 조각에 대한 충분조건 [`chain_exact`](Theory.lean#L235)을 쓸 수 있다. 이 조건은 조각 수와 무관하므로, 두 개에서도 식이 맞는 높이에서만 성립할 수 있다. 높이 3.2에서 정육각형의 첫 식은 세 개에는 맞고 두 개에는 맞지 않는다. 세 개 이상의 더 긴 범위는 정육각형과 정오각형 모두 이웃한 두 조각을 함께 보아 증명한다.
 
 ### 증명한 것과 아닌 것
 
 | | |
 |---|---|
-| **Lean으로 증명한 것** | 표의 가장 작은 크기 스물일곱 개와 `Theory.lean`의 정리 스물세 개. 조각이 몇 개든 쓰는 식은 함께 적은 높이에서만 증명했다. |
+| **Lean으로 증명한 것** | 표의 가장 작은 크기 스물일곱 개와 `Theory.lean`의 정리 스물일곱 개. 조각이 몇 개든 쓰는 식은 함께 적은 높이에서만 증명했다. |
 | **셈으로만 확인한 것** | `THEORY.md` [5절의 마지막 표](THEORY.md#5-one-row-of-points-an-exact-value-for-every-number-of-pieces)에 있는 정육각형, 정팔각형, 정십각형, 정십이각형 줄. 같은 표의 정사각형 줄은 다른 사람의 Lean 정리와 맞고, 출처를 그 글에 적었다. 같은 절에서 정팔각형을 높이 3.657에, 정오각형을 2.26보다 낮은 높이에 넣어 본 탐색. [2절](THEORY.md#2-two-pieces)의 일반적인 두 조각 배치가 들어간다는 것(위의 정오각형 두 경우는 빼고). 소개 쪽의 각도 곡선, 색칠한 지도, 가장 가벼운 자리. |
 | **반올림한 것** | ≈ 뒤와 「소수」 칸의 수. 정리는 정확한 식에 대한 것이다. |
 | **여기에 증명이 없는 것** | 2:1 직사각형 속 정팔각형 7개 이상. 위에 적은 범위 밖의 높이(표에 있는 줄은 빼고). |
@@ -178,7 +179,10 @@ python3 tools/angles.py && python3 tools/figures.py && python3 tools/pages.py
 
 - Lean은 증명을 만든 기기에서 정리 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. GitHub의 기기에서도 스물일곱 개 모두 통과했다([공개 실행 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313), 커밋 4541912). 첫 시도에서 작업 하나가 Lean 설치 파일을 받지 못했고(HTTP 503), 두 번째 시도에서 같은 커밋으로 그 작업과 뒤따르는 작업을 돌렸다.
 - Rust로 따로 만든 검사기 `nanoda`도 같은 공개 실행에서 스물일곱 개를 모두 받아들였다. 정리마다 걸린 시간과 파일 크기는 앞선 [공개 실행 51856146953](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953)에서 읽어 [`data/costs.csv`](data/costs.csv)에 적었다.
-- 당시 커밋 4541912의 [`Theory.lean`](Theory.lean)에 있던 선언 14개를 두 커널이 확인했다([공개 실행 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313)). 이후 추가한 9개는 이 실행의 검증 대상에 포함되지 않았다. 말로 푼 설명은 [`THEORY.md`](THEORY.md)에 있다.
+- 당시 커밋 4541912의 [`Theory.lean`](Theory.lean)에 있던 선언 14개를 두 커널이 확인했다([공개 실행 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313)). 이후 추가한 정리는 이 실행의 검증 대상에 포함되지 않았다. 말로 푼 설명은 [`THEORY.md`](THEORY.md)에 있다.
+- 그 뒤에 추가한 9개는 2026년 12월 27일에 커밋 337afdf에서 확인했다. 공개 실행이 아니라 로컬 기기에서 돌렸다. Lean 4.36.0과 `nanoda_bin` 0.4.17이 9개를 모두 받아들였고 표준 공리 셋만 썼다: `hexagons_with_turned_ends`, `flat_hexagons_end`, `five_hexagons_in_domino`, `pentagons_in_rectangle`, `three_pentagons_in_rectangle`, `pentagons_in_domino`, `two_pieces_strip`, `two_pentagons_in_hexagon`, `two_pentagons_in_octagon`.
+- 정육각형 두 개에 관한 4개는 337afdf 뒤에 추가했고 위 9개에 들지 않는다: `two_flat_hexagons`, `two_hexagons_on_corner`, `two_hexagon_intervals`, `two_hexagons_outside`. 같은 두 프로그램이 로컬 기기에서 2026년 12월 27일에 받아들였다.
+- 로컬 확인을 다시 하려면 `lake build Theory`를 돌린 뒤 `tools/second_kernel.sh Theory.flat_hexagons_end`를 돌린다. `Theory.lean`의 다른 정리도 이름 앞에 `Theory.`를 붙여 넣는다.
 - 간단한 수치 시험도 했다. 스물일곱 개 모두에서 배치, 변의 길이, 무작위로 놓은 조각이 정리 문장과 맞았다. 문장이 뜻대로 적혔는지 보는 시험이고 증명은 아니다.
 - 2026년 12월 27일에 다른 AI 모델 둘(GPT, Gemini)이 서로의 결과를 보지 않고 정리 문장, 그림 자료, 설명 글을 대조했다. 정리 문장과 자료에서는 흠을 찾지 못했다. 설명 글에서는 잘못을 찾았고 고쳤다. 이 대조는 증명도 외부 심사도 아니다.
 - 외부 수학자의 심사는 아직 받지 않았다.

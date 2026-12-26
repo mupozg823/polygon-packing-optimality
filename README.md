@@ -114,28 +114,32 @@ repository adds is the proof that they are optimal. The same table is in [`data/
 
 - **Two pieces.** Two copies of a convex piece fit in a container with a centre of symmetry exactly when one copy fits without having that centre in its
   interior. This holds in every dimension, with mirror images counted as copies.
-  Lean: [`two_pieces`](Theory.lean#L27).
+  Lean: [`two_pieces`](Theory.lean#L28).
 - **Two rectangles in a disc.** For all 0 < *b* ≤ *a*, the smallest disc that holds two *a* × *b* rectangles has radius √((*a*/2)² + *b*²).
-  Lean: [`two_rectangles_in_disc`](Theory.lean#L140).
+  Lean: [`two_rectangles_in_disc`](Theory.lean#L141).
 - **Octagons in a rectangle, any number of them.** For heights *H* from 11/3 to (5 + 3√2)/2, the least width that holds *n* ≥ 1 regular octagons is
   (*n* − 1)(3 + 2√2 − *H*) + 1 + √2. The packing is a zigzag. The proof uses no certificate, and it gives 4, 5 and 6 octagons in a 2:1 rectangle a second time.
-  Lean: [`octagons_in_rectangle`](Theory.lean#L245), [`octagons_in_domino`](Theory.lean#L253).
+  Lean: [`octagons_in_rectangle`](Theory.lean#L246), [`octagons_in_domino`](Theory.lean#L254).
 - **Hexagons in a rectangle, any number of them.** Here there are two zigzags. For heights from 5√3 − 6 to 7√3/4 and *n* ≥ 2 the least width is
   (*n* − 1)(3 − *H*/√3) + 2. For heights from (12 − 3√3)/2 up to, but not including, 2√3 and *n* ≥ 1 it is √3((*n* − 1)(4 − *H*) + 1). They give 4 and 6 hexagons in a 2:1 rectangle a second time.
-  Lean: [`hexagons_in_rectangle`](Theory.lean#L261), [`hexagons_in_higher_rectangle`](Theory.lean#L266), [`hexagons_in_domino`](Theory.lean#L270).
-- **Three or more hexagons.** For *n* ≥ 3 the first of these formulas holds up to the height 15√3/8. Above that, up to 13/4, a zigzag whose first and last hexagon are turned a little is the narrowest packing.
+  Lean: [`hexagons_in_rectangle`](Theory.lean#L262), [`hexagons_in_higher_rectangle`](Theory.lean#L267), [`hexagons_in_domino`](Theory.lean#L271).
+- **Two hexagons.** For *n* = 2 the two formulas are 5 − *H*/√3 and √3(5 − *H*), and we know every height at which they are right. The first one gives the least width exactly for 5√3 − 6 ≤ *H* ≤ 7√3/4 and at the two single heights √3 and 5√3 − 3.
+  The second one does so exactly for 13/4 ≤ *H* < 2√3, a longer range than above, and at the single height 4. No larger interval will do.
+  Lean: [`two_flat_hexagons`](Theory.lean#L306), [`two_hexagons_on_corner`](Theory.lean#L311), [`two_hexagon_intervals`](Theory.lean#L314), [`two_hexagons_outside`](Theory.lean#L320).
+- **Three or more hexagons.** For *n* ≥ 3 the first of these formulas holds from the height 5√3 − 6 up to 15√3/8. Above that, up to 13/4, a zigzag whose first and last hexagon are turned a little is the narrowest packing.
   This settles 5 hexagons in a 2:1 rectangle: the least height is the least value of an explicit function of the angle, and it lies between 3.2487102 and 3.2487103. Yanis Gomes found this packing (October 2026).
-  Lean: [`flat_hexagons_end`](Theory.lean#L292), [`hexagons_with_turned_ends`](Theory.lean#L288), [`five_hexagons_in_domino`](Theory.lean#L300).
+  Lean: [`flat_hexagons_end`](Theory.lean#L293), [`hexagons_with_turned_ends`](Theory.lean#L289), [`five_hexagons_in_domino`](Theory.lean#L301).
 - **Pentagons in a rectangle, any number of them.** Let φ be the golden ratio. For heights from √5φ²/(1 + tan 54°) ≈ 2.463 to φ³ sin 36° ≈ 2.490 and *n* ≥ 2 the least width is (*n* − 1)(φ³ − *H* tan 54°) + φ.
-  For *n* ≥ 3 this holds from the height 2.26 on. It gives 4 and 5 pentagons in a 2:1 rectangle a second time.
-  Lean: [`pentagons_in_rectangle`](Theory.lean#L305), [`three_pentagons_in_rectangle`](Theory.lean#L309), [`pentagons_in_domino`](Theory.lean#L313).
+  For *n* ≥ 3 this holds from the height 2.26 up to φ³ sin 36°. It gives 4 and 5 pentagons in a 2:1 rectangle a second time.
+  Lean: [`pentagons_in_rectangle`](Theory.lean#L327), [`three_pentagons_in_rectangle`](Theory.lean#L331), [`pentagons_in_domino`](Theory.lean#L335).
 - **Two pentagons.** The smallest regular hexagon that holds two regular pentagons of side 1 has side √(5 + 2√5)/2 ≈ 1.538842. The smallest regular octagon has side √(2 − √2)·√(5 + 2√5)/2 ≈ 1.177778.
-  Both follow from a bound by the least width of the piece. Lean: [`two_pieces_strip`](Theory.lean#L350), [`two_pentagons_in_hexagon`](Theory.lean#L355), [`two_pentagons_in_octagon`](Theory.lean#L365).
+  Both follow from a bound by the least width of the piece. Lean: [`two_pieces_strip`](Theory.lean#L372), [`two_pentagons_in_hexagon`](Theory.lean#L377), [`two_pentagons_in_octagon`](Theory.lean#L387).
 - **When weighted points cannot work.** Suppose *m* copies of the piece have room to spare in the container and no point lies in more than *k* ≥ 1 of
   them. If *m* ≥ *nk*, no points and weights can have both properties used below: a total less than *n*, and weight at least 1 under every copy with room to spare. Proofs that use more than these two facts are not excluded.
-  Lean: [`no_weight_proof`](Theory.lean#L103).
+  Lean: [`no_weight_proof`](Theory.lean#L104).
 
-In Lean these rows hold *n* + 1, *n* + 2 or *n* + 3 pieces, so that *n* can be any natural number. The step they share, for any convex piece, is [`chain_exact`](Theory.lean#L234).
+In Lean the rows of any length hold *n* + 1, *n* + 2 or *n* + 3 pieces, so that *n* can be any natural number. For some rows [`chain_exact`](Theory.lean#L235) gives a sufficient condition for any convex piece. The condition does not depend on the number of pieces, so it can only hold at heights where the formula is right for two pieces as well.
+At the height 3.2 the first formula for hexagons is right for three of them but not for two. The longer ranges for three or more hexagons and pentagons use bounds on neighbouring pairs instead.
 
 We do not claim that these are new. Others stated the equivalence for two pieces in November 2026, and two unit squares in a disc already had a Lean proof.
 [`THEORY.md`](THEORY.md) names the sources.
@@ -144,7 +148,7 @@ We do not claim that these are new. Others stated the equivalence for two pieces
 
 | | |
 |---|---|
-| **Proved in Lean** | The twenty-seven smallest sizes in the table, and the twenty-three statements in `Theory.lean`. The formulas for any number of pieces are proved only for the heights given with them. |
+| **Proved in Lean** | The twenty-seven smallest sizes in the table, and the twenty-seven statements in `Theory.lean`. The formulas for any number of pieces are proved only for the heights given with them. |
 | **Computed, not proved** | The rows for decagons and dodecagons, and those for hexagons and octagons, in [the last table of section 5](THEORY.md#5-one-row-of-points-an-exact-value-for-every-number-of-pieces) of `THEORY.md`. (The row for squares agrees with a Lean theorem by others, named there.) The searches with octagons at height 3.657 and with pentagons below height 2.26 there. That two pieces fit in the general family of [section 2](THEORY.md#2-two-pieces), apart from the two pentagon cases above. On the web page, the curve over all angles, the coloured maps and the lightest places found. |
 | **Rounded** | Every decimal after ≈. The theorems are about the exact expressions. |
 | **No proof here** | 7 or more octagons in a 2:1 rectangle. The heights outside the ranges above, apart from the rows of the table. |
@@ -226,11 +230,15 @@ You need not trust the certificates or the programs that found them.
 |---|---|
 | Lean build | All twenty-seven pass on the machine where they were written and on GitHub's machines, in [public run 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313) (commit 4541912). In its first attempt one job could not download the Lean installer (HTTP 503). The second attempt ran that job, and the ones that wait for it, on the same commit. |
 | Second kernel | `nanoda` accepts all twenty-seven in the same run. |
-| General theorems | Both kernels checked the 14 declarations in `Theory.lean` at commit 4541912. [This run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313) did not cover the nine declarations added later. |
+| General theorems | Both kernels checked the 14 declarations in `Theory.lean` at commit 4541912. [This run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313) did not cover the declarations added later. |
+| Nine later theorems | Checked on 27 December 2026 at commit 337afdf on a local machine, not in a public run. Lean 4.36.0 and `nanoda_bin` 0.4.17 accept all nine, with only the three standard axioms: `hexagons_with_turned_ends`, `flat_hexagons_end`, `five_hexagons_in_domino`, `pentagons_in_rectangle`, `three_pentagons_in_rectangle`, `pentagons_in_domino`, `two_pieces_strip`, `two_pentagons_in_hexagon`, `two_pentagons_in_octagon`. |
+| Four theorems about two hexagons | Added after 337afdf and not among those nine: `two_flat_hexagons`, `two_hexagons_on_corner`, `two_hexagon_intervals`, `two_hexagons_outside`. The same two programs accept them, also on a local machine on 27 December 2026. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all twenty-seven. This is evidence about the statements, not a proof. |
 | Cross-check by other AI models | On 27 December 2026 two models (GPT and Gemini) compared the statements, the picture data and the text, each without seeing the other's work. They found no fault in the statements or the data. They found mistakes in the explanations, which are corrected. This is not a proof and not an outside review. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
+
+To repeat a local check, run `lake build Theory` and then `tools/second_kernel.sh Theory.flat_hexagons_end`, or any other names from `Theory.lean` with `Theory.` in front.
 
 As of 26 December 2026 we have not found an earlier proof of any of these twenty-seven minimum sizes, with one caution below. We searched the Packing Center, GitHub, arXiv, Zenodo,
 Crossref, part of zbMATH, Stack Exchange and MinMax Arena. We did not search MathSciNet, printed books, puzzle magazines or the Lean Zulip. If you know of an earlier proof, please open an issue and we will credit it.

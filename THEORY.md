@@ -197,12 +197,35 @@ the width of the turned hexagon. In (b) a segment around the centre is not enoug
 
 Lean: `Theory.hexagons_in_rectangle` and `Theory.hexagons_in_higher_rectangle`, with the details in [`Rows/Hexagon.lean`](Rows/Hexagon.lean).
 
-For *n* = 2 both limits in (a) are the true ends. This part is proved in words only, not in Lean. The formula gives the width 5 − *H*/√3.
+**Two hexagons.** For *n* = 2 the two formulas are 5 − *H*/√3 and √3(5 − *H*). For both of them we know every height at which they are right.
 
-- Below 5√3 − 6: for 2 ≤ *H* < 5√3 − 6 two hexagons that stand on a corner side by side need only the width 2√3, and 2√3 < 5 − *H*/√3 says exactly that *H* < 5√3 − 6.
-- Above 7√3/4: fix a height with 7√3/4 < *H* < 2√3. Turn the first hexagon by a small angle θ ≥ 0, in radians, and keep it against the left wall and the floor. The second one is its image under a half turn about the centre of the rectangle. The two face each other with parallel sides, and a line in that direction separates them if
+- 5 − *H*/√3 is the least width exactly for 5√3 − 6 ≤ *H* ≤ 7√3/4, as in (a), and at the two single heights √3 and 5√3 − 3.
+- √3(5 − *H*) is the least width exactly for 13/4 ≤ *H* < 2√3 and at the single height 4. The range in (b) starts at (12 − 3√3)/2 ≈ 3.402, so for two hexagons it is longer.
+
+No larger interval of heights will do for either formula. Just outside each of the four ends there are heights, as close to the end as you like, at which a packing is strictly narrower. The upper end 2√3 is itself outside.
+
+Lean: `Theory.two_flat_hexagons`, `Theory.two_hexagons_on_corner`, `Theory.two_hexagon_intervals` and `Theory.two_hexagons_outside`, with the details in [`Rows/HexagonTwo.lean`](Rows/HexagonTwo.lean). There `high_two_iff` settles the second formula under the condition *H* < 5 − 2/√3, and `high_two_all` adds the heights from there on.
+
+*Proof outline.* No hexagon fits below the height √3, and none fits into a width less than √3. At the height √3 both hexagons lie flat, side by side, and need the width 4. For every other height outside the ranges there is a narrower packing. For the first formula:
+
+- √3 < *H* < 2: both flat hexagons turn a little, the opposite way from the case above 7√3/4.
+- 2 ≤ *H* < 5√3 − 6: two hexagons that stand on a corner side by side need only the width 2√3, and 2√3 < 5 − *H*/√3 says exactly that *H* < 5√3 − 6.
+- 7√3/4 < *H* < 2√3: fix the height *H*. Turn the first hexagon by a small angle θ ≥ 0, in radians, and keep it against the left wall and the floor. The second one is its image under a half turn about the centre of the rectangle. The two face each other with parallel sides, and a line in that direction separates them if
   the rectangle has the width *w*(θ) = 2 cos θ + [√3 − (*H* − √3 cos θ − sin θ)·sin(π/6 + θ)]/cos(π/6 + θ). At θ = 0 the centres are 3 − *H*/√3 > 1 apart across and *H* − √3 > 0 apart in height, so both hexagons are inside the four walls. Along the two facing sides the centres are 2*H*/√3 − 3 apart, which lies between 1/2 and 1. The sides have length 1, so they touch along a segment of positive length.
-  All these inequalities are strict, so they still hold for every small enough θ > 0. Now *w*(0) = 5 − *H*/√3, and the right derivative is *w*′(0+) = (7√3 − 4*H*)/3 < 0. So a small turn makes the packing narrower. How small it has to be depends on *H*, and we do not claim that *w*(θ) is the width of a packing for *H* ≥ 2√3.
+  All these inequalities are strict, so they still hold for every small enough θ > 0. Now *w*(0) = 5 − *H*/√3, and the right derivative is *w*′(0+) = (7√3 − 4*H*)/3 < 0. So a small turn makes the packing narrower. How small it has to be depends on *H*. (Lean uses one explicit angle for each *H* instead of the derivative.)
+- 2√3 ≤ *H* < 3√3: two flat hexagons on top of each other need the width 2.
+- *H* ≥ 4: two hexagons on a corner, on top of each other, have the width √3. No packing is narrower. The formula gives √3 only at *H* = 5√3 − 3.
+
+For the second formula:
+
+- √3 ≤ *H* < 3: flat hexagons side by side need the width 4, and from the height 2 on hexagons on a corner need 2√3.
+- 3 ≤ *H* < 13/4: both hexagons turn a little away from the corner position.
+- 2√3 ≤ *H* < 5 − 2/√3: two flat hexagons on top of each other need the width 2.
+- 5 − 2/√3 ≤ *H* < 4: two hexagons on a corner, on top of each other, turn a little. At *H* = 5 − 2/√3 the formula gives 2, so the flat pair is not enough there.
+- *H* = 4: without the turn they have the width √3, which is also what the formula gives.
+- *H* > 4: the formula gives less than √3.
+
+The lower bound for 13/4 ≤ *H* < 2√3 uses the centre of the rectangle. One of the two hexagons does not have it in its interior. So the centre lies on or beyond one of the sides of this hexagon. For each of the three pairs of sides this is an inequality between the turn and the size of the rectangle.
 
 For
 *n* ≥ 3 the upper end is 15√3/8, by Theorem 10 below. We do not know the true lower end.
@@ -288,7 +311,7 @@ The least width of a rectangle of height *H* that holds *n* regular hexagons of 
 
 The range is from about 3.031 to 3.25. The packing is the zigzag of Theorem 7 (a) with one change: the first and the last hexagon are turned by the angle θ at which *t* is least, in opposite directions when *n* is odd
 and in the same direction when *n* is even. The number *t*(θ) is the distance from the wall to the centre of the second hexagon when the first one touches the wall and the floor, and the second lies flat at the ceiling with a corner on the line through the upper right side of the first.
-This line separates the two, so their interiors do not meet. They need not touch: for *H* = 7√3/4 and θ = 30° a strip of width 3(2 − √3)/4 ≈ 0.201 lies between them. At θ = 0 it is 1 + *d*, and then the width is that of Theorem 7 (a).
+This line separates the two, so their interiors do not meet. They need not touch: for *H* = 7√3/4 and θ = 30° a strip of width 3(2 − √3)/4 ≈ 0.201 lies between them. At θ = 0 the number *t*(0) is 1 + *d*, and then the width is that of Theorem 7 (a).
 
 **Corollary.** For *n* ≥ 3 and 5√3 − 6 ≤ *H* ≤ 13/4 the formula (*n* − 1)*d* + 2 of Theorem 7 (a) gives the least width exactly when *H* ≤ 15√3/8 ≈ 3.2476.
 
@@ -299,10 +322,10 @@ have points above and below the middle line. So one of the two lies to the left 
 another one to its left is at least *M* from the left wall, and the same holds on the right. Leave out the hexagon with the first mark and the one with the last. The other *n* − 2 marks lie between *M* and *L* − *M* and
 are *d* apart, so *L* ≥ 2*M* + (*n* − 3)*d*.
 
-The key lemma is about two hexagons only. Let θ₂ be the turn of the second one from lying flat, between −30° and 30°. If |sin θ₂| ≥ 0.17, which is a little less than 10°, its chord is so much longer than *d* that a longer segment can be marked, and this makes up for what the first one can gain.
+The key lemma is about two hexagons only. Let θ₂ be the turn of the second one from lying flat, between −30° and 30°. If |sin θ₂| ≥ 0.17, that is |θ₂| ≥ arcsin 0.17 ≈ 9.788°, its chord has a length of at least *d* + 0.768·(5/4 − *d*). A segment of this length can be marked, and this makes up for what the first one can gain.
 If |sin θ₂| ≤ 0.17 and its centre is at most 0.17 above or below the middle line, the discs inside the two hexagons are enough. If |sin θ₂| ≤ 0.17 and its centre is farther from the middle line, it is enough to look at the first hexagon on the floor or at the ceiling, and at the second one
 with its centre 0.17 from the middle line or touching the floor or the ceiling. The discs settle the first of these two places. For the other one, in each of the few ways in which a corner of one hexagon can meet a side of the other, an inequality in the two angles remains. We do not write these out here.
-Lean checks the three cases in [`Rows/HexagonPair.lean`](Rows/HexagonPair.lean#L908-L949).
+Lean checks the three cases in [`Rows/HexagonPair.lean`](Rows/HexagonPair.lean#L908-L978).
 
 **Five hexagons in a 2:1 rectangle.** Here the width is twice the height *s*. For 7√3/4 ≤ *s* ≤ 13/4 Theorem 10 says that five hexagons fit exactly when *s* ≥ *f*(θ) for some θ from 0° to 30°, with
 
@@ -311,10 +334,10 @@ Lean checks the three cases in [`Rows/HexagonPair.lean`](Rows/HexagonPair.lean#L
 Let *m* be the least value of *f* on these angles. Lean proves 3.2487102 < *m* < 3.2487103. So *m* is in the range of Theorem 10, and five hexagons fit at the height *m*. They do not fit at a height *s* < *m*. If they did, they would also fit in the 2:1 rectangle of height *s*′ = max(*s*, 7√3/4), which is at least as large.
 Then *s*′ ≥ *f*(θ) ≥ *m* for some θ, but *s*′ < *m*. So *m* is the least height.
 
-A numerical minimisation gives *m* ≈ 3.248710274875 at θ ≈ 0.1714°. Lean proves only the two bounds above. The packing is not ours:
+A numerical minimisation gives *m* ≈ 3.248710274875 at θ ≈ 0.1714°. For these approximations Lean proves only 3.2487102 < *m* < 3.2487103. The packing is not ours:
 [Friedman's list](https://erich-friedman.github.io/packing/hexindom/) has 3.24870+, found by Yanis Gomes in October 2026.
 
-We do not know what happens between 13/4 and the lower end (12 − 3√3)/2 ≈ 3.402 of Theorem 7 (b), and for *n* ≥ 3 we do not know the true lower end of Theorem 7 (a).
+For *n* ≥ 3 we do not know what happens between 13/4 and the lower end (12 − 3√3)/2 ≈ 3.402 of Theorem 7 (b), and we do not know the true lower end of Theorem 7 (a).
 
 Lean: `Theory.hexagons_with_turned_ends`, `Theory.flat_hexagons_end`, `Theory.five_hexagons_in_domino`, with the details in `Rows/HexagonTips.lean` and `Rows/HexagonPair.lean`.
 
@@ -354,6 +377,6 @@ Full references are in [`references.bib`](references.bib).
 - The certificates treat few pieces and grow quickly with *n*. Section 5 treats every *n*, but only for some heights.
 - The other half of the duality in section 3 is not formalised here. It holds for finite families by linear programming duality. For the infinite
   set of all placements it needs care, because compactness is not given for free. The copies with room to spare do not form a closed set.
-- Theorem 6 ends at the height (5 + 3√2)/2. For octagons in a 2:1 rectangle this leaves *n* ≥ 7 open here. Between the heights 13/4 and (12 − 3√3)/2 we have no formula for hexagons, and the lower ends for three or more hexagons or pentagons are not known.
+- Theorem 6 ends at the height (5 + 3√2)/2. For octagons in a 2:1 rectangle this leaves *n* ≥ 7 open here. Between the heights 13/4 and (12 − 3√3)/2 we have no formula for three or more hexagons, and the lower ends for three or more hexagons or pentagons are not known.
 - Theorem 2 needs a symmetric container. We have no equally simple criterion for two pieces in a triangle, a pentagon or an L.
 - No mathematician outside the project has reviewed this page.
