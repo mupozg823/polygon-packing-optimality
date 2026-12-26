@@ -48,7 +48,7 @@ main section{padding:clamp(2.6rem,6vw,4.6rem) 0 0}
 h2{font-weight:800;font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 1rem}
 h3{font-weight:700;font-size:1.3rem;margin:2.6rem 0 0}
 .text{max-width:42rem}
-.note{color:var(--soft);margin:.1rem 0 1.2rem}
+.note code{overflow-wrap:anywhere}.note{color:var(--soft);margin:.1rem 0 1.2rem}
 .shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2.2rem 2.4rem}
 figure{margin:0;max-width:100%}
 figure svg{display:block;overflow:visible;max-width:100%;height:auto}
@@ -173,6 +173,7 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <div class="text"><h3>Two pieces</h3>
 <p>If a container looks the same after a half turn about its centre, two copies of a convex piece fit exactly when one copy fits without the centre in its interior. The half turn supplies the second copy.</p>
 <p>For two equal rectangles in a disc this settles every shape at once. The smallest radius is √((a/2)² + b²), where a is the long side and b the short one.</p>
+<p class="note">Lean: <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Theory.lean#L24"><code>two_pieces</code></a>, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Theory.lean#L137"><code>two_rectangles_in_disc</code></a></p>
 <label class="field" for="half">Half turn of the second piece</label><input id="half" type="range" min="0" max="180" step="1" value="180">
 <label class="field" for="off">Move the first piece away from the centre</label><input id="off" type="range" min="-0.5" max="0.5" step="0.05" value="0">
 <label class="field" for="ratio">Long side, with short side 1</label><input id="ratio" type="range" min="1" max="4" step="0.01" value="2">
@@ -180,6 +181,7 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 </div></div>
 <h3>Any number of octagons or hexagons</h3>
 <p class="text">In a rectangle of suitable height the shortest packing is a chain, however many pieces there are. Take one piece on the floor and the part of the half-height line inside it. Turn the piece by half a turn about the end of that line, and go on. Each piece takes up exactly the length of its line. The theorem is that no other angle, and no other packing, does better.</p>
+<p class="text note">Lean, with the heights each one needs: <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Theory.lean#L242"><code>octagons_in_rectangle</code></a>, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Theory.lean#L258"><code>hexagons_in_rectangle</code></a>, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Theory.lean#L263"><code>hexagons_in_higher_rectangle</code></a></p>
 <div class="sliders"><p><label class="field" for="kind">Pieces</label><select id="kind"><option value="oct">Octagons</option><option value="flat">Hexagons, lying flat</option><option value="high">Hexagons, on a corner</option></select></p>
 <p><label class="field" for="count">Number of pieces</label><input id="count" type="range" min="2" max="12" step="1" value="6"></p>
 <p><label class="field" for="height">Height: <span id="highsay"></span></label><input id="height" type="range" min="0" max="1000" step="0.1" value="0"></p>

@@ -137,7 +137,7 @@ We do not claim that these are new. Others stated the equivalence for two pieces
 | | |
 |---|---|
 | **Proved in Lean** | The twenty-seven smallest sizes in the table, and the fourteen statements in `Theory.lean`. The formulas for any number of pieces are proved only for the heights given with them. |
-| **Computed, not proved** | The heights for squares, decagons and dodecagons, and the further heights for hexagons and octagons, in [the last table of section 5](THEORY.md#5-one-row-of-points-an-exact-value-for-every-number-of-pieces) of `THEORY.md`. The search with octagons at height 3.657 there. On the web page, the curve over all angles, the coloured maps and the lightest places found. |
+| **Computed, not proved** | The rows for decagons and dodecagons, and those for hexagons and octagons, in [the last table of section 5](THEORY.md#5-one-row-of-points-an-exact-value-for-every-number-of-pieces) of `THEORY.md`. (The row for squares agrees with a Lean theorem by others, named there.) The search with octagons at height 3.657 there. On the web page, the curve over all angles, the coloured maps and the lightest places found. |
 | **Rounded** | Every decimal after ≈. The theorems are about the exact expressions. |
 | **No proof here** | 5 hexagons, and 7 or more octagons, in a 2:1 rectangle. The heights outside the ranges above, apart from the rows of the table. |
 | **Found by others** | The packings, and so the sizes in the table. Our part is the proof that no smaller size works. |
