@@ -82,6 +82,13 @@
 
 ## 증명의 원리
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/steps-ko-dark.svg">
+  <img alt="2:1 직사각형 속 팔각형 4개로 본 증명의 세 장면" src="docs/figures/steps-ko-light.svg">
+</picture>
+
+첫 장면은 가정이다. 있을 수 없는 배치라서 그림에서는 조각이 겹친다. [소개 쪽](https://mupozg823.github.io/polygon-packing-optimality/#why)에서는 문제마다 이 장면을 넘겨 보고, 조각을 모두 직접 넣어 볼 수 있다.
+
 그림의 흰 점에는 무게가 있다. 두 가지를 증명한다.
 
 1. 크기 *s*인 그릇 안에 조금이라도 여유를 두고 놓인 조각은 어디에 어떤 각도로 있어도 무게 합 1 이상의 점을 덮는다. 여유가 있다는 말은 조각을 제 중심에서 살짝 키워도 그릇 안에 든다는 뜻이다.
@@ -102,6 +109,12 @@ lake exe cache get
 lake build                          # 정리 스물일곱 개
 tools/second_kernel.sh octindom4    # 정리 하나를 다른 커널로 다시
 python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
+```
+
+그림과 소개 쪽의 수는 Lean 파일에서 읽는다. 다시 만드는 명령은 이렇다.
+
+```sh
+python3 tools/angles.py && python3 tools/figures.py && python3 tools/pages.py
 ```
 
 `nanoda`는 [`lean-toolchain`](lean-toolchain)에 적힌 Lean에 함께 들어 있어 따로 설치하지 않는다.

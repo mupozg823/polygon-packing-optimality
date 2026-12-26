@@ -103,6 +103,13 @@ We do not claim that these are new. Others stated the equivalence for two pieces
 
 ## How a proof works
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/steps-dark.svg">
+  <img alt="The argument in three pictures, for 4 octagons in a 2:1 rectangle" src="docs/figures/steps-light.svg">
+</picture>
+
+The first picture is an assumption, so it has to show pieces that overlap. [On the web page](https://mupozg823.github.io/polygon-packing-optimality/#why) you can step through it for every problem and try to fit all the pieces yourself.
+
 The white points in the pictures carry weights. Two facts are proved about them:
 
 1. Every copy of the piece that lies inside the container of size *s* with a little room to spare, at any position and angle, covers points of total
@@ -139,6 +146,12 @@ lake exe cache get
 lake build                          # all twenty-seven theorems
 tools/second_kernel.sh octindom4    # one theorem again, with a separate kernel
 python3 tools/check_numbers.py      # elementary numerical test (needs numpy)
+```
+
+The pictures and the numbers on the web page are read from the Lean files. This makes them again:
+
+```sh
+python3 tools/angles.py && python3 tools/figures.py && python3 tools/pages.py
 ```
 
 The proofs differ a lot in size. On GitHub's machines fifteen of the twenty-seven take Lean less than two minutes each, once Mathlib is there. The largest, `penintan4`, has

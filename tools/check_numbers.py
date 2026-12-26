@@ -5,13 +5,16 @@
    and the total weight is < n * need.
    For four theorems a lighter placement is allowed if its centre and angle lie in a stored zone; it still covers >= low,
    and the total weight is < need + (n - 1) * low, so every piece of a packing would have to be in a zone.
+3. Pieces placed at random in a slightly smaller container: some point lies strictly inside two of them, or (four theorems) all centres are in zones.
+4. docs/angles.js, the strip on the web page: every place listed there lies in the container and covers the weight listed, never below the least allowed.
+With --spoiled, test 3 gets a quarter of the points (or no zones) and test 4 gets weights that are 1% too low. The run then succeeds only if both tests reject every row.
 It does not read the half-planes stored in the certificates: Lean proves that those are the pieces and containers
 defined in Optima.lean. A pass is evidence that the files describe the stated problem. It is not a proof; the proof is the Lean theorem.
-Needs numpy.   python3 tools/check_numbers.py [samples per theorem]
+Needs numpy.   python3 tools/check_numbers.py [samples per theorem] [--spoiled]
 """
-import itertools, math, sys
+import itertools, json, math, os, sys
 import numpy as np
-from placements import ROWS, PIECE, load
+from placements import ROOT, ROWS, PIECE, load
 def planes(V):
     V = np.asarray(V, float); E = np.roll(V, -1, 0)-V; N = np.stack([E[:, 1], -E[:, 0]], 1)/np.linalg.norm(E, axis=1)[:, None]
     return N, (N*V).sum(1)
@@ -32,8 +35,42 @@ SIDES = {'octagon': [1]*8, 'hexagon': [1]*6, 'pentagon': [1]*5, 'domino': [2, 1,
          'square': [1]*4, 'tan': [1, math.sqrt(2), 1], 'tri': [1]*3}
 def side_error(piece, V): # a wrong stored rotation (cos² + sin² ≠ 1) shows up here as well
     V = np.asarray(V, float); return np.abs(np.linalg.norm(np.roll(V, -1, 0)-V, axis=1)-SIDES[piece]).max()
-def main(m):
-    rng = np.random.default_rng(1); ok = True
+PERIOD = {'octagon': 45, 'hexagon': 60, 'pentagon': 72, 'domino': 180, 'square': 90, 'tri': 120}
+def fits(d, s, base, Rm, t): # which placements lie in the container of size s, for pieces turned by Rm and moved by t
+    allv = np.vstack(base); V = np.einsum('mij,kj->mki', Rm, allv)+t[:, None]; good = inside(d['box'], s, V) > -1e-9
+    if d['box'] == 'ell': # the piece leaves the open quadrant x, y > 0 free if an edge of the piece or an axis separates them
+        N, h = planes(allv); Nr = np.einsum('mij,kj->mki', Rm, N); good &= ((Nr >= -1e-12).all(-1) & (h+np.einsum('mki,mi->mk', Nr, t) <= 1e-9)).any(-1) | (V.max(1) <= 1e-9).any(-1)
+    return good
+def covered(base, X, Rm, t, slack): # slack > 0 counts the edge, slack < 0 only what is strictly inside
+    Q = np.einsum('mji,mkj->mki', Rm, X[None]-t[:, None]); c = np.zeros(Q.shape[:2], bool)
+    for part in base: N, h = planes(part); c |= (Q@N.T <= h+slack).all(-1)
+    return c
+turn = lambda a: np.stack([np.stack([np.cos(a), -np.sin(a)], -1), np.stack([np.sin(a), np.cos(a)], -1)], -2)
+def stand(V, P): # angle and place of a piece in the packing
+    V, P = np.asarray(V), np.asarray(P); best = (9, 0, 0)
+    for k in range(len(V)):
+        W = np.roll(V, -k, 0); a = math.atan2(*(W[1]-W[0])[::-1])-math.atan2(*(P[1]-P[0])[::-1]); Q = P@turn(np.array([a]))[0].T; t = W[0]-Q[0]; best = min(best, (float(np.abs(Q+t-W).max()), a, tuple(t)))
+    return best
+def board(d, base, X, rng, m):
+    """All n pieces in a container of size f*s, with the points moved in by the factor f: shaken packings, mixed with places at random.
+    Returns the number of boards, and how many have no point strictly inside two pieces although some centre is outside the zones."""
+    many = bad = 0; per = math.radians(PERIOD.get(d['piece'], 360)); O = np.asarray(d['outline']); poses = [stand(V, PIECE[d['piece']]) for V in d['pieces']]; assert max(p[0] for p in poses) < 1e-6
+    for f in (.9, .95, .98, .99, .999):
+        P, Z = [], []
+        for _, a0, t0 in poses:
+            wild = rng.random(m) < .1; big = .5*rng.random(m)**6; th = np.where(wild, rng.uniform(0, 7, m), a0+big*rng.normal(size=m)*(rng.random(m) < .7)); Rm = turn(th); V = np.einsum('mij,kj->mki', Rm, np.vstack(base)); a, b = f*O.min(0)-V.min(1), f*O.max(0)-V.max(1)
+            t = np.where(wild[:, None], a+(b-a)*rng.random((m, 2)), f*np.asarray(t0)+big[:, None]*rng.normal(size=(m, 2))); t = np.minimum(np.maximum(t, a), b); i = fits(d, f*d['s'], base, Rm, t); u = t[i]/f; al = th[i]; z = np.zeros(len(u), bool)
+            for x0, x1, y0, y1, t0_, t1_ in d.get('zones', []): z |= (u[:, 0] >= x0-1e-9) & (u[:, 0] <= x1+1e-9) & (u[:, 1] >= y0-1e-9) & (u[:, 1] <= y1+1e-9) & ((al-t0_+1e-9) % per <= t1_-t0_+2e-9)
+            P.append(covered(base, f*X, Rm[i], t[i], -1e-7)); Z.append(z)
+        if not all(len(p) for p in P): continue
+        pick = [rng.integers(0, len(p), 4*m) for p in P]; twice = (sum(p[i].astype(np.int16) for p, i in zip(P, pick)) > 1).any(1); zone = np.all([z[i] for z, i in zip(Z, pick)], 0); many += 4*m; bad += int((~(twice | zone)).sum())
+    return many, bad
+def strip(d, base, X, W, part, listed, spoiled):
+    """The places in docs/angles.js: inside, and covering what is listed."""
+    N = len(listed['at']); i = [k for k, x in enumerate(listed['at']) if x]; L = np.array([listed['at'][k] for k in i]); th = math.radians(PERIOD.get(d['piece'], 360))*(np.array(i)+.5)/N; t = L[:, 1:]; Rm = turn(th); L[:, 0] *= .99 if spoiled else 1
+    wt = covered(base, X, Rm, t, 1e-9)@W; return bool(fits(d, d['s'], base, Rm, t).all() and np.abs(wt-L[:, 0]).max() < 2e-6 and L[:, 0].min() >= part-1e-6)
+def main(m, spoiled=False):
+    rng = np.random.default_rng(1); ok = True; passed = []; path = f'{ROOT}/docs/angles.js'; angles = json.loads(open(path, encoding='utf-8').read().split('=', 1)[1].rstrip().rstrip(';')) if os.path.exists(path) else {}
     for r in ROWS:
         d = load(r); s, k = d['s'], d['box']; P = [convex(V) for V in d['pieces']]
         fit = min(inside(k, s, np.asarray(V)) for V in d['pieces'])
@@ -45,19 +82,9 @@ def main(m):
             print(f"{r:10} sides {side:.0e} fit {fit:+.1e} gap {sep:+.1e} | packing only | {'ok' if good_row else 'FAIL'}"); continue
         need = d['need']
         W = np.array([p[2] for p in d['points']], float)/need; X = np.array([p[:2] for p in d['points']]); base = convex(PIECE[d['piece']]); allv = np.vstack(base)
-        th = np.concatenate([rng.uniform(0, 2*math.pi, m), rng.integers(0, 48, m)*math.pi/24+rng.choice([0, 1e-3, -1e-3], m)])
-        c, sn = np.cos(th), np.sin(th); Rm = np.stack([np.stack([c, -sn], -1), np.stack([sn, c], -1)], -2)
+        th = np.concatenate([rng.uniform(0, 2*math.pi, m), rng.integers(0, 48, m)*math.pi/24+rng.choice([0, 1e-3, -1e-3], m)]); Rm = turn(th)
         V = np.einsum('mij,kj->mki', Rm, allv); lo, hi = V.min(1), V.max(1); O = np.asarray(d['outline']); a, b = O.min(0)-lo, O.max(0)-hi
-        u = rng.uniform(-.15, 1.15, (len(th), 2)).clip(0, 1); t = a+(b-a)*u
-        good = inside(k, s, V+t[:, None]) > -1e-12
-        if k == 'ell':
-            z = np.stack([np.zeros(len(th))]*2, -1); sepq = np.zeros(len(th), bool)
-            for N, h in [planes(allv)]:
-                Nr = np.einsum('mij,kj->mki', Rm, N); sepq |= ((Nr >= -1e-12).all(-1) & (h+(Nr*t[:, None]).sum(-1) <= 1e-12)).any(-1)
-            hiV = (V+t[:, None]).max(1); good &= sepq | (hiV <= 1e-12).any(-1)
-        Q = np.einsum('mji,mkj->mki', Rm[good], X[None]-t[good][:, None]); cov = np.zeros(Q.shape[:2], bool)
-        for part in base:
-            N, h = planes(part); cov |= (Q@N.T <= h+1e-9).all(-1)
+        u = rng.uniform(-.15, 1.15, (len(th), 2)).clip(0, 1); t = a+(b-a)*u; good = fits(d, s, base, Rm, t); cov = covered(base, X, Rm[good], t[good], 1e-9)
         wt = (cov*W).sum(1); low = wt.min() if good.any() else float('nan'); part, note = 1., ''
         if 'zones' in d:
             part = d['low']/need; per = {'octagon': math.pi/4, 'hexagon': math.pi/3}[d['piece']]; light = wt < 1-1e-12; held = np.zeros(light.sum(), bool); tl, al = t[good][light], th[good][light]
@@ -65,7 +92,9 @@ def main(m):
                 held |= (tl[:, 0] >= x0-1e-9) & (tl[:, 0] <= x1+1e-9) & (tl[:, 1] >= y0-1e-9) & (tl[:, 1] <= y1+1e-9) & ((al-t0+1e-9) % per <= t1-t0+2e-9)
             note = f', {light.sum()} below 1, all in zones' if held.all() else f', {(~held).sum()} below 1 OUTSIDE the zones'; low = low if held.all() else -1.
         good_row = len(P) == d['n'] and side < 1e-9 and fit > -1e-9 and sep > -1e-9 and low >= part-1e-12 and W.sum() < 1+(d['n']-1)*part
-        ok &= bool(good_row)
+        boards, bad = board(dict(d, zones=[]) if spoiled else d, base, X[:(len(X)+3)//4] if spoiled and 'zones' not in d else X, rng, max(300, m//40)); drawn = strip(d, base, X, W, part, angles[r], spoiled) if r in angles else False; good_row &= not bad and drawn
+        passed += [(bad == 0, drawn)]; ok &= bool(good_row); note += f' | {boards} boards, {bad} without a shared point | strip '+('ok' if drawn else 'WRONG' if r in angles else 'MISSING')
         print(f"{r:10} sides {side:.0e} fit {fit:+.1e} gap {sep:+.1e} | total weight {W.sum():.6f} < {1+(d['n']-1)*part:.4g} | {good.sum():7d} placements, least weight {low:.6f}{note} | {'ok' if good_row else 'FAIL'}")
+    if spoiled: ok = not any(any(p) for p in passed); print('every spoiled row was caught' if ok else 'a spoiled row was not caught'); return 0 if ok else 1
     print('all ok' if ok else 'FAILED'); return 0 if ok else 1
-if __name__ == '__main__': sys.exit(main(int(sys.argv[1]) if len(sys.argv) > 1 else 20000))
+if __name__ == '__main__': n = [int(a) for a in sys.argv[1:] if a.isdigit()]; sys.exit(main(n[0] if n else 20000, '--spoiled' in sys.argv))

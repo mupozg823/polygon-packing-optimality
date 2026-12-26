@@ -1,8 +1,8 @@
 // The interactive picture. Everything here is ordinary floating-point geometry for looking at; the proof is the Lean code.
-const INK = {octagon: '#2f6fde', hexagon: '#f0a81c', pentagon: '#e0527a', domino: '#1f9d74', tromino: '#8a5be0'};
-const MANY = {octagon: 'octagons', hexagon: 'hexagons', pentagon: 'pentagons', domino: 'dominoes', tromino: 'L-trominoes'};
-const ONE = {tromino: 'L-tromino'}, PERIOD = {octagon: 45, hexagon: 60, pentagon: 72, domino: 180, tromino: 360};
-const WORD = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+const INK = {octagon: '#2f6fde', hexagon: '#f0a81c', pentagon: '#e0527a', domino: '#1f9d74', tromino: '#8a5be0', square: '#1f9d74', tan: '#8a5be0', tri: '#e0527a'};
+const MANY = {octagon: 'octagons', hexagon: 'hexagons', pentagon: 'pentagons', domino: 'dominoes', tromino: 'L-trominoes', square: 'squares', tan: 'right triangles', tri: 'triangles'};
+const ONE = {tromino: 'L-tromino', tan: 'right triangle', tri: 'triangle'}, PERIOD = {octagon: 45, hexagon: 60, pentagon: 72, domino: 180, tromino: 360, square: 90, tan: 360, tri: 120};
+const WORD = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const NS = 'http://www.w3.org/2000/svg', $ = s => document.querySelector(s), EPS = 1e-7;
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
 const pts = q => q.map(p => p[0].toFixed(5) + ',' + (-p[1]).toFixed(5)).join(' ');
@@ -87,6 +87,7 @@ function show() {
   if ($('#said').textContent !== say) $('#said').textContent = say;
   $('#low').textContent = plain(d) ? '' : `Your lowest so far: ${num(S.low)}. The proof says never below ${d.zones ? least(d)+', and below 1 only in a zone' : 1}.`;
   $('#have').style.width = 100*Math.min(1, t/d.n)+'%';
+  if (S.strip) { const {X, Y, one, per, here, dot} = S.strip, x = X(Math.min(per, degrees())); here.setAttribute('x1', x); here.setAttribute('x2', x); dot.setAttribute('cx', x); dot.setAttribute('cy', Y(t/one)); $('#strip').setAttribute('aria-valuenow', degrees().toFixed(1)); $('#strip').setAttribute('aria-valuetext', `${degrees().toFixed(1)} degrees, this piece covers ${plain(d) ? `${n} pins` : num(t)}`); }
 }
 function place(x, y) { const p = nearest(S.g.R, x, y); if (p) [S.x, S.y] = p; }
 let queued = false;
@@ -120,22 +121,20 @@ function start(k) {
   $('#sum').textContent = `All ${d.points.length} pins together: ${num(Math.floor(T*1000)/1000)}. ${WORD[d.n][0].toUpperCase()+WORD[d.n].slice(1)} ${MANY[d.piece]} would need ${d.n}.`;
   $('#rule').textContent = plain(d) ? `Every pin weighs ${num(d.points[0][2]/d.need)}, so one is enough.` : d.zones ? `A piece outside the ${d.zones.length} red zones covers at least 1, and one inside at least ${least(d)}.` : 'A larger pin weighs more. Every piece needs weight at least 1.';
   document.body.classList.toggle('has-zones', !!d.zones);
-  $('#why').textContent = plain(d) ? `Take the picture above. The container has ${WORD[d.points.length]} pins, and a ${name} of side 1 always covers at least one of them, wherever it goes and however it is turned. We want to fit ${WORD[d.n]} ${MANY[d.piece]}.`
-    : d.zones ? `Take the picture above. A ${name} covers pins that weigh at least 1 together, unless its centre lies in one of the ${d.zones.length} red zones, at an angle that zone allows. There it still covers at least ${least(d)}. If one of the ${WORD[d.n]} ${MANY[d.piece]} were outside the zones, all ${WORD[d.n]} would cover at least 1 + ${d.n-1} × ${least(d)} = ${num(1+(d.n-1)*d.low/d.need)}. All pins weigh only ${num(T)}. So all ${WORD[d.n]} are in zones, and Lean then rules out every choice of zones.`
-    : `Take the picture above. Wherever the ${name} goes and however it is turned, the pins it covers weigh at least 1 together. All pins weigh less than ${WORD[d.n]}, and we want to fit ${WORD[d.n]} ${MANY[d.piece]}.`;
-  angle(degrees());
+  strip();
+  angle(degrees()); document.dispatchEvent(new Event('problem'));
 }
-function drag(node, begin) {
+function drag(node, begin, svg = $('#toy'), focus = () => S.piece.focus({preventScroll: true})) {
   let move = null; const end = () => { move = null; };
-  node.onpointerdown = e => { e.preventDefault(); run++; node.setPointerCapture(e.pointerId); S.piece.focus({preventScroll: true}); move = begin(at(e)); };
-  node.onpointermove = e => { if (move) move(at(e)); }; node.onpointerup = node.onpointercancel = end;
+  node.onpointerdown = e => { e.preventDefault(); run++; node.setPointerCapture(e.pointerId); focus(); move = begin(at(e, svg)); };
+  node.onpointermove = e => { if (move) move(at(e, svg)); }; node.onpointerup = node.onpointercancel = end;
 }
 function keys(e) {
   const f = e.shiftKey ? .1 : 1, m = {ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, .05], ArrowDown: [0, -.05]}[e.key], r = {q: 2, e: -2}[e.key.toLowerCase()];
   if (e.ctrlKey || e.metaKey || e.altKey || !(m || r)) return; e.preventDefault(); run++;
   if (m) { place(S.x+f*m[0], S.y+f*m[1]); show(); } else angle(degrees()+f*r);
 }
-function at(e) { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('#toy').getScreenCTM().inverse()); return [p.x, -p.y]; }
+function at(e, svg) { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, -p.y]; }
 function hunt() { // try many places and angles, then carry the piece to the lightest one
   const {d, b} = S, m = PERIOD[d.piece], me = ++run; let best = null, tries = 0; const end = performance.now()+350;
   while (performance.now() < end || tries < 2000) {
@@ -151,56 +150,47 @@ function hunt() { // try many places and angles, then carry the piece to the lig
   });
 }
 
-// ---------- two rectangles in a disc ----------
-function two() {
-  const a = +$('#ratio').value, r = Math.hypot(a/2, 1), svg = $('#two'); svg.replaceChildren();
-  el('circle', {r, fill: 'var(--tray)', stroke: 'var(--edge)', 'stroke-width': .06}, svg);
-  for (const y of [-1, 0]) el('rect', {x: -a/2, y, width: a, height: 1, fill: INK.domino, 'fill-opacity': y ? 1 : .55, stroke: 'var(--seam)', 'stroke-width': .04}, svg);
-  el('circle', {r: .07, fill: '#fff', stroke: '#131b2b', 'stroke-width': .04}, svg);
-  $('#twosay').textContent = `Two ${a.toFixed(2)} × 1 rectangles need a disc of radius ${r.toFixed(4)}.`;
+// ---------- the lightest place at every angle ----------
+const BOX = {w: 640, h: 150, l: 34, r: 8, t: 14, b: 26};
+function strip() { // values computed in advance by tools/angles.py
+  const {d, k} = S, svg = $('#strip'), L = (window.ANGLES?.[k] || {at: []}).at, N = L.length, per = PERIOD[d.piece], one = plain(d) ? d.points[0][2]/d.need : 1; svg.replaceChildren(); $('#angles').hidden = !N; S.strip = null; if (!N) return;
+  const w = Math.min(BOX.w, Math.max(320, svg.parentNode.clientWidth)); svg.setAttribute('viewBox', `0 0 ${w} ${BOX.h}`);
+  const v = L.map(p => p ? p[0]/one : NaN), low = d.zones ? d.low/d.need : 1, top = Math.max(1.5, ...v.filter(t => t))*1.08, floor = d.zones ? 0.6 : 0.8, X = a => BOX.l+(w-BOX.l-BOX.r)*a/per, Y = t => BOX.t+(BOX.h-BOX.t-BOX.b)*(1-(Math.min(top, t)-floor)/(top-floor));
+  const line = (t, c) => { el('line', {x1: BOX.l, x2: w-BOX.r, y1: Y(t), y2: Y(t), class: c}, svg); el('text', {x: BOX.l-6, y: Y(t)+4, 'text-anchor': 'end'}, svg).textContent = t === 1 ? '1' : '.'+String(Math.floor(t*100)).padStart(2, '0'); };
+  const x = i => X(per*i/N).toFixed(1), runs = []; v.forEach((t, i) => { if (t) { if (!v[i-1]) runs.push([i]); runs.at(-1)[1] = i+1; } }); // no curve where the piece does not fit
+  const along = ([a, b]) => v.slice(a, b).map((t, i) => `${i ? 'H' : 'M'}${x(a+i)}${i ? 'V' : ' '}${Y(t).toFixed(1)}`).join('')+`H${x(b)}`;
+  el('path', {d: runs.map(r => `${along(r)}V${Y(floor)}H${x(r[0])}Z`).join(''), class: 'under'}, svg); line(1, 'need'); el('path', {d: runs.map(along).join(''), class: 'curve'}, svg); if (d.zones) line(low, 'low');
+  for (let i = 0; i <= 4; i++) el('text', {x: X(per*i/4), y: BOX.h-6, 'text-anchor': i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}, svg).textContent = `${+(per*i/4).toFixed(1)}°`;
+  const cross = el('line', {y1: BOX.t, y2: Y(floor), class: 'cross', visibility: 'hidden'}, svg), here = el('line', {y1: BOX.t, y2: Y(floor), class: 'now'}, svg), dot = el('circle', {r: 6, class: 'mine'}, svg);
+  S.strip = {L, N, v, per, one, X, Y, w, here, dot, cross};
+  const idle = plain(d) ? 'The curve is the fewest pins the piece can cover at each angle, and the dot is your piece.' : 'The curve is the lightest place at each angle, and the dot is your piece.';
+  $('#stripsay').textContent = S.idle = idle+` Press the curve to go to that place.`; svg.setAttribute('aria-valuemax', per);
 }
-$('#ratio').oninput = two; two();
-
-// ---------- a zigzag of any length ----------
-const R2 = Math.SQRT2, R3 = Math.sqrt(3), both = q => q.concat(q.map(([x, y]) => [-x, -y])); // half of the corners, then their opposites
-const ZIGZAG = { // corners, half width, half height, step, range of heights, height shown first
-  oct: {name: 'octagons', ink: 'octagon', at: both([[.5, (1+R2)/2], [(1+R2)/2, .5], [(1+R2)/2, -.5], [.5, -(1+R2)/2]]), p: (1+R2)/2, q: (1+R2)/2, step: H => 3+2*R2-H, low: 11/3, high: (5+3*R2)/2, start: 4.508},
-  flat: {name: 'hexagons', ink: 'hexagon', at: both([[1, 0], [.5, -R3/2], [-.5, -R3/2]]), p: 1, q: R3/2, step: H => 3-H/R3, low: 5*R3-6, high: 7*R3/4, start: 22-11*R3},
-  high: {name: 'hexagons', ink: 'hexagon', at: both([[0, 1], [R3/2, .5], [R3/2, -.5]]), p: R3/2, q: 1, step: H => R3*(4-H), low: (12-3*R3)/2, high: 2*R3-.0005, start: (315-42*R3)/71}};
-function row() {
-  const z = ZIGZAG[$('#kind').value], n = +$('#count').value, H = z.low+(z.high-z.low)*$('#height').value/1000, d = z.step(H), L = (n-1)*d+2*z.p, svg = $('#row');
-  const wide = innerWidth < 700 ? Math.max(L, 9) : 11*z.step(z.low)+2*z.p; svg.replaceChildren();
-  svg.setAttribute('viewBox', `-.06 -.06 ${wide+.12} ${z.high+.12}`);
-  el('rect', {width: L, height: H, fill: 'var(--tray)'}, svg);
-  for (let i = 0; i < n; i++) {
-    const x = z.p+i*d, y = i%2 ? z.q : H-z.q;
-    el('polygon', {points: z.at.map(c => `${x+c[0]},${y+c[1]}`).join(' '), fill: INK[z.ink], stroke: 'var(--seam)', 'stroke-width': .05, 'stroke-linejoin': 'round'}, svg);
-  }
-  el('rect', {width: L, height: H, fill: 'none', stroke: 'var(--edge)', 'stroke-width': .08, 'stroke-linejoin': 'round'}, svg);
-  for (let i = 1; i < n; i++) el('circle', {cx: z.p+(i-.5)*d, cy: H/2, r: .13*z.q/1.2071, fill: '#fff', stroke: '#131b2b', 'stroke-width': .045}, svg);
-  $('#height').setAttribute('aria-valuetext', H.toFixed(3));
-  $('#rowsay').textContent = `${n} ${z.name} in a rectangle of height ${H.toFixed(3)} need a width of ${L.toFixed(3)}. ${n-1} ${n > 2 ? 'pins prove' : 'pin proves'} it.`;
-}
-function kind() { const z = ZIGZAG[$('#kind').value]; $('#height').value = Math.round(1000*(z.start-z.low)/(z.high-z.low)); row(); }
-$('#kind').onchange = kind; $('#count').oninput = $('#height').oninput = row; addEventListener('resize', row); kind();
+function peek(e) { const {X, per, N, w} = S.strip, r = $('#strip').getBoundingClientRect(), x = (e.clientX-r.left)/r.width*w; return Math.max(0, Math.min(N-1, Math.floor((x-X(0))/(X(per)-X(0))*N))); }
+function visit(i) { const {L, N, per} = S.strip; run++; i = (i+N)%N; if (!L[i]) return; angle(per*(i+.5)/N); [S.x, S.y] = L[i].slice(1); show(); map(); }
+$('#strip').onpointermove = e => { if (!S.strip) return; const i = peek(e), {X, per, N, v, cross} = S.strip, x = X(per*(i+.5)/N); cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('visibility', 'visible'); $('#stripsay').textContent = !v[i] ? 'The piece does not fit in the container at this angle.' : `At ${(per*(i+.5)/N).toFixed(1)}° the lightest place found ${plain(S.d) ? `covers ${Math.round(v[i])} pin${Math.round(v[i]) === 1 ? '' : 's'}` : `weighs ${num(Math.floor(v[i]*1000+1e-6)/1000)}`}.`; if (e.buttons) visit(i); };
+$('#strip').onpointerleave = () => { if (S.strip) { S.strip.cross.setAttribute('visibility', 'hidden'); $('#stripsay').textContent = S.idle; } };
+$('#strip').onpointerdown = e => { if (S.strip) { $('#strip').setPointerCapture(e.pointerId); visit(peek(e)); } };
+$('#strip').onkeydown = e => { const {N, per} = S.strip, s = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 15, PageDown: -15}[e.key], i = Math.floor(degrees()/per*N+1e-6); if (s) { e.preventDefault(); visit(i+s); } };
+addEventListener('resize', () => { strip(); show(); });
 
 // ---------- wiring ----------
 document.querySelectorAll('figure[data-row]').forEach(f => {
-  const k = f.dataset.row, d = PACK.rows[k]; draw(f.querySelector('svg'), d);
+  const k = f.dataset.row, d = PACK.rows[k]; draw(f.querySelector('svg'), d); if (!d.points.length) return; // proved without pins, so there is nothing to try here
   const b = document.createElement('button'); b.type = 'button'; b.className = 'try'; b.textContent = 'Move a piece in this one'; b.setAttribute('aria-label', `Move a piece in this one: ${f.querySelector('strong').textContent}, s = ${d.s.toFixed(3)}`);
   b.onclick = () => { history.replaceState(null, '', '#'+k); start(k); $('#tool').scrollIntoView({behavior: still.matches ? 'auto' : 'smooth', block: 'start'}); S.piece.focus({preventScroll: true}); };
   f.querySelector('figcaption').append(b);
 });
 const IN = {dom: 'In a 2:1 rectangle', ell: 'In an L made of three squares', squ: 'In a square', hex: 'In a regular hexagon or octagon', oct: 'In a regular hexagon or octagon'};
 for (const f of document.querySelectorAll('figure[data-row]')) {
-  const k = f.dataset.row, d = PACK.rows[k], t = IN[d.box] || 'In triangles'; let g = [...$('#problem').children].find(x => x.label === t);
+  const k = f.dataset.row, d = PACK.rows[k], t = IN[d.box] || 'In triangles'; if (!d.points.length) continue; let g = [...$('#problem').children].find(x => x.label === t);
   if (!g) { g = document.createElement('optgroup'); g.label = t; $('#problem').append(g); }
-  g.append(new Option(`${d.n} ${MANY[d.piece]}${' in '+{dom: 'a 2:1 rectangle', ell: 'an L', tan: 'a right triangle', tri: 'an equilateral triangle', squ: 'a square', oct: 'an octagon', hex: 'a hexagon'}[d.box]}`, k));
+  g.append(new Option(`${d.n} ${MANY[d.piece]}${' in '+{dom: 'a 2:1 rectangle', ell: 'an L', tan: 'a right triangle', tri: 'an equilateral triangle', squ: 'a square', oct: 'an octagon', hex: 'a hexagon', pen: 'a pentagon', cir: 'a circle'}[d.box]}`, k));
 }
 $('#pins').onchange = e => document.body.classList.toggle('pins-off', !e.target.checked);
 $('#problem').onchange = e => { history.replaceState(null, '', '#'+e.target.value); start(e.target.value); };
 $('#turn').oninput = e => { run++; angle(Math.min(+e.target.value, PERIOD[S.d.piece]-1e-6)); };
 $('#map').onchange = map; $('#best').onchange = e => $('#toy').classList.toggle('with-pack', e.target.checked); $('#hunt').onclick = hunt;
-const asked = () => { const k = location.hash.slice(1); return Object.hasOwn(PACK.rows, k) ? k : null; };
+const asked = () => { const k = location.hash.slice(1); return Object.hasOwn(PACK.rows, k) && PACK.rows[k].points.length ? k : null; };
 addEventListener('hashchange', () => { if (asked()) start(asked()); });
 start(asked() || 'hexindom6');

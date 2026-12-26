@@ -61,9 +61,17 @@ table{border-collapse:collapse;width:100%;max-width:58rem}
 th,td{text-align:left;vertical-align:top;padding:.75rem 1.4rem .75rem 0;border-top:1.5px solid var(--tray)}
 th{font-weight:700;width:15rem}
 pre{background:var(--field);padding:1rem 1.2rem;overflow-x:auto;border-radius:6px;font-size:.95rem;line-height:1.5;max-width:58rem}
-.two{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:clamp(1.2rem,4vw,3.5rem);align-items:center}.two svg{width:100%;height:auto;display:block}#twosay,#rowsay{font-weight:700}.sliders{display:flex;flex-wrap:wrap;gap:0 3rem}.sliders input{width:min(20rem,80vw)}#row{width:100%;height:auto;display:block;margin:.6rem 0}
+.two{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:clamp(1.2rem,4vw,3.5rem);align-items:center}.two svg{width:100%;height:auto;display:block}.two h3{margin:0 0 .5rem}.two input{margin-bottom:.6rem}.slim{margin-top:1.4rem;grid-template-columns:minmax(0,15rem) minmax(0,1fr)}#twosay,#rowsay,#gapsay{font-weight:700}#twosay,#gapsay{min-height:3.2em}.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:0 2rem}.sliders p{margin:.4rem 0}#row{width:100%;height:auto;display:block;margin:.6rem 0}
+#angles h3{font-size:1.05rem;margin:1.1rem 0 .2rem}#strip{max-height:none;touch-action:pan-y;cursor:crosshair}#strip text{font-size:12.5px;fill:var(--soft)}.curve{fill:none;stroke:var(--link);stroke-width:2;stroke-linejoin:round}.under{fill:var(--link);fill-opacity:.12}.need{stroke:var(--ink);stroke-width:1.5}.low{stroke:#d63048;stroke-width:1.5;stroke-dasharray:6 4}.cross{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3}.now{stroke:var(--ink);stroke-width:1}.mine{fill:var(--hit);stroke:var(--ink);stroke-width:2}#stripsay{margin:.3rem 0 0;min-height:1.45em}
+.stage .field{margin-top:.6rem}.under-scene{display:grid}.under-scene>*{grid-area:1/1;width:100%}#scenesay{margin:.5rem 0 0;font-weight:700}.pickone{max-width:22rem;margin:0 0 .4rem}#fit{margin-top:clamp(2rem,5vw,3.6rem)}#fit h3{margin:0 0 .5rem;font-size:1.55rem}
+#steps{margin:0 0 1rem;padding:0;list-style:none;counter-reset:s}#steps li{counter-increment:s;position:relative;padding:0 0 .7rem 2.6rem}#steps li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border:1.5px solid var(--edge);border-radius:50%;text-align:center;line-height:1.65rem;font-weight:700}
+#steps li[data-now]:before{background:var(--ink);color:var(--page)}#steps button{border:0;background:none;padding:0;font-weight:700;font-size:1.12rem;text-align:left;cursor:pointer}#steps p{margin:.15rem 0 0;font-size:.97rem;line-height:1.45;color:var(--soft)}#steps li[data-now] p{color:var(--ink)}
+.ledger{position:relative;padding:1.5rem 0 0;margin:.6rem 0 0}.panel .ledger{margin:0 0 .8rem}.row{display:grid;grid-template-columns:1fr auto;font-size:.95rem;line-height:1.3;margin-bottom:.45rem}.row b{font-weight:400;color:var(--soft)}.row span{font-weight:700}.row div{grid-column:1/-1;display:flex;height:1rem;margin-top:.15rem}.row i{box-sizing:border-box;border:1.5px solid var(--edge)}.row i+i{border-left:0}.held{background:var(--hit)}.all{background:var(--tray)}
+.ledger u{position:absolute;top:1.5rem;bottom:.3rem;border-left:2px dashed var(--ink);text-decoration:none}.ledger s{position:absolute;bottom:100%;left:0;transform:translateX(-50%);text-decoration:none;font-weight:700;line-height:1.3}
+#allsaid{font-weight:700;margin:0 0 .4rem;min-height:3.2em}.does{display:flex;flex-wrap:wrap;gap:.6rem}.do{padding:.55rem 1rem;border:1.5px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--page);font-weight:700;cursor:pointer}.quiet{background:none;color:var(--ink)}
+.one,.turner{cursor:grab;touch-action:none;outline:none}.one:active,.turner:active{cursor:grabbing}.one.picked polygon{stroke:var(--ink)}.one:focus-visible polygon{stroke:var(--link);stroke-width:.1}
 footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
-@media (max-width:56rem){.two{grid-template-columns:1fr}.two svg{max-width:20rem}.toy{grid-template-columns:1fr}table,tbody,tr,th,td{display:block;width:auto}td{border:0;padding-top:0}th{padding-bottom:.2rem}}
+@media (max-width:56rem){.two{grid-template-columns:1fr}.two svg{max-width:18rem}.slim svg{max-width:13rem}.toy{grid-template-columns:1fr}table,tbody,tr,th,td{display:block;width:auto}td{border:0;padding-top:0}th{padding-bottom:.2rem}}
 </style>
 </head>
 <body class="">
@@ -71,7 +79,9 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <h1>Twenty-seven containers that cannot get any smaller</h1>
 <p class="lead">How small can a container be and still hold a few equal polygons? For the twenty-seven problems here the exact answer is proved in Lean&nbsp;4. <a href="https://github.com/mupozg823/polygon-packing-optimality">Read the proofs on GitHub</a></p>
 <div class="toy" id="tool">
-<div class="stage"><svg id="toy" role="group" aria-label="A container with pins and one piece you can move"></svg></div>
+<div class="stage"><svg id="toy" role="group" aria-label="A container with pins and one piece you can move"></svg>
+<div id="angles"><h3>Every angle at once</h3><svg id="strip" tabindex="0" role="slider" aria-label="Angle of the piece. Moving along the strip takes the piece to the lightest place found at each angle." aria-valuemin="0"></svg>
+<p class="small" id="stripsay"></p><p class="small">Computed in advance at 180 angles, with rounded numbers. The proof for every angle is the Lean code.</p></div></div>
 <div class="panel">
 <h2>Try to miss the pins</h2>
 <p>Drag the piece, and turn it by the round handle. It has to stay inside the container.</p>
@@ -90,11 +100,28 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 </div></div>
 </div></header>
 <main class="wrap">
-<section class="text"><h2>Why no smaller container works</h2>
-<p id="why"></p>
-<p>Now suppose a smaller container held all the pieces. Enlarge that whole picture until the container has the size shown. Every piece has grown a little, so it contains a copy of the right size, and the pin under that copy is strictly inside the larger piece. Pieces do not overlap, so no two can share a pin, and there are not enough pins.</p>
-<p>Six of the twenty-seven proofs are this simple. The others need pins of different weight. In seventeen of them, every piece that has a little room to spare in the container covers pins with total weight at least 1, and all pins together weigh less than the number of pieces. Lean checks this for every position and every angle, with exact arithmetic.</p>
-<p>The last four are harder: 4 hexagons in a square, 4 hexagons in an octagon, and 4 octagons in a hexagon or in an equilateral triangle. We found no weights that settle these alone. The pins still leave each piece only a few small zones for its centre. For every way to put the four centres into zones, Lean splits the zones further and shows that two pieces would overlap or one would stick out. <a href="#hexinoct4">See the zones for 4 hexagons in an octagon</a></p>
+<section id="why"><h2>Why no smaller container works</h2>
+<p class="pickone"><label class="field" for="problem2">Problem</label><select id="problem2"></select></p>
+<div class="toy">
+<div class="stage"><svg id="scene" role="img" aria-label="The argument in three pictures. The text beside it says what each one shows."></svg>
+<label class="field" for="step">Move through the three pictures</label><input id="step" type="range" min="0" max="200" step="1" value="0">
+<div class="under-scene"><p id="scenesay" role="status"></p><div class="ledger" id="count1" aria-hidden="true"></div></div></div>
+<div class="panel">
+<ol id="steps"><li><button type="button">Suppose a smaller one worked</button><p id="step1"></p></li><li><button type="button">Enlarge it to size s</button><p id="step2"></p></li><li><button type="button">Count the pins</button><p id="step3"></p></li></ol>
+</div></div>
+<div id="fit"><h3 id="alltitle">Try to fit them all</h3>
+<p class="text">Here the container is smaller than s, and the pins move closer together to match. Drag the pieces and turn them by the round handle. A pin turns red when it is inside two pieces.</p>
+<div class="toy">
+<div class="stage"><svg id="all" role="group" aria-label="A container and all the pieces, which you can move"></svg>
+<label class="field" for="size">Size of the container: <span id="sizesay"></span></label><input id="size" type="range" min="900" max="1000" step="1" value="970"></div>
+<div class="panel">
+<p id="allsaid" role="status"></p>
+<div class="ledger" id="count2" aria-hidden="true"></div>
+<p class="small" id="allrule"></p>
+<div class="does"><button type="button" class="do" id="push">Push them apart</button><button type="button" class="do quiet" id="reset">Show the best packing at size s</button></div>
+</div></div></div>
+<div class="text"><p>Six of the twenty-seven proofs only count pins. In seventeen more the pins need different weights. The last four are harder: 4 hexagons in a square, 4 hexagons in an octagon, and 4 octagons in a hexagon or in an equilateral triangle. We found no weights that settle these alone, so Lean also works through every way to put the four centres into <a href="#hexinoct4">the zones</a>.</p>
+<p>The pictures show a few places at a time. The Lean code covers every place and every angle with exact arithmetic.</p></div>
 </section>
 <section><h2>The twenty-seven results</h2>
 <p class="text">Each drawing shows a smallest container, a packing that fits it exactly, and the pins used in the proof. All are drawn at one scale, and every polygon has side&nbsp;1. The packings were found by the people named; the proofs that they cannot be beaten are what this project adds.</p>
@@ -140,21 +167,27 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <!-- /gallery -->
 </section>
 <section id="general"><h2>What holds in general</h2>
-<div class="two"><svg id="two" role="img" aria-labelledby="twosay" viewBox="-2.35 -2.35 4.7 4.7"></svg>
-<div class="text">
-<p>Some answers do not depend on one shape. If a container looks the same after a half turn about its centre, two copies of a convex piece fit exactly when one copy fits without the centre in its interior. The half turn supplies the second copy.</p>
+<div class="two"><svg id="two" role="img" aria-labelledby="twosay"></svg>
+<div class="text"><h3>Two pieces</h3>
+<p>If a container looks the same after a half turn about its centre, two copies of a convex piece fit exactly when one copy fits without the centre in its interior. The half turn supplies the second copy.</p>
 <p>For two equal rectangles in a disc this settles every shape at once. The smallest radius is √((a/2)² + b²), where a is the long side and b the short one.</p>
+<label class="field" for="half">Half turn of the second piece</label><input id="half" type="range" min="0" max="180" step="1" value="180">
+<label class="field" for="off">Move the first piece away from the centre</label><input id="off" type="range" min="-0.5" max="0.5" step="0.05" value="0">
 <label class="field" for="ratio">Long side, with short side 1</label><input id="ratio" type="range" min="1" max="4" step="0.01" value="2">
 <p id="twosay" role="status"></p>
-<p><a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/THEORY.md">Read the theorems and their proofs</a>, including one that says when the method of pins cannot work. The page also names who stated the rule for two pieces before us.</p>
 </div></div>
 <h3>Any number of octagons or hexagons</h3>
-<p class="text">In a rectangle of suitable height, a zigzag is the shortest packing, however many pieces there are. One row of pins at half height proves it: no piece that fits the height can pass between two neighbouring pins. For the 2:1 rectangle this gives the results for 4, 5 and 6 octagons and for 4 and 6 hexagons above a second time.</p>
+<p class="text">In a rectangle of suitable height the shortest packing is a chain, however many pieces there are. Take one piece on the floor and the line across it at half height. Turn the piece by half a turn about the end of that line, and go on. Each piece takes up exactly the length of its line. The theorem is that no other angle, and no other packing, does better.</p>
 <div class="sliders"><p><label class="field" for="kind">Pieces</label><select id="kind"><option value="oct">Octagons</option><option value="flat">Hexagons, lying flat</option><option value="high">Hexagons, on a corner</option></select></p>
 <p><label class="field" for="count">Number of pieces</label><input id="count" type="range" min="2" max="12" step="1" value="6"></p>
-<p><label class="field" for="height">Height of the rectangle</label><input id="height" type="range" min="0" max="1000" step="1" value="0"></p></div>
+<p><label class="field" for="height">Height: <span id="highsay"></span></label><input id="height" type="range" min="0" max="1000" step="0.1" value="0"></p>
+<p><label class="field" for="lean">Turn the pieces: <span id="leansay"></span></label><input id="lean" type="range" min="-100" max="100" step="1" value="0"></p></div>
 <svg id="row" role="img" aria-labelledby="rowsay"></svg>
-<p id="rowsay" role="status"></p></section>
+<p id="rowsay" role="status"></p>
+<div class="two slim"><svg id="gap" role="img" aria-labelledby="gapsay"></svg>
+<div class="text"><p>One row of points proves it. A piece is narrowest at half height when it touches the floor or the ceiling. If it is still too wide there to pass between two neighbouring points, at every angle, then every piece has a point inside it.</p>
+<p id="gapsay" role="status"></p>
+<p>For the 2:1 rectangle this gives the results for 4, 5 and 6 octagons and for 4 and 6 hexagons above a second time. <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/THEORY.md">Read the theorems and their proofs</a>, including the rule for any convex piece and one that says when the method of pins cannot work. The page also names who stated the rule for two pieces before us.</p></div></div></section>
 <section><h2>What has been checked</h2>
 <table>
 <tr><th>The proofs</th><td>Lean 4 accepts all twenty-seven. They use only its three standard axioms, with no gaps and no compiled shortcuts. <a href="https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml">See the public build</a></td></tr>
@@ -177,5 +210,8 @@ lake build</pre>
 </main>
 <footer><div class="wrap text"><p>A person chose the problems, the approach and the standard of checking, and directed the work. AI agents (Claude) wrote the search programs, the Lean code and this page under that direction. The problems and packings come from <a href="https://erich-friedman.github.io/packing/">Erich Friedman’s Packing Center</a>.</p></div></footer>
 <script src="data.js"></script>
+<script src="angles.js"></script>
 <script src="play.js"></script>
+<script src="why.js"></script>
+<script src="general.js"></script>
 </body></html>
