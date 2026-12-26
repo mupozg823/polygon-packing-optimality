@@ -93,6 +93,8 @@ repository adds is the proof that they are optimal. The same table is in [`data/
 - **Two rectangles in a disc.** For all 0 < *b* ≤ *a*, the smallest disc that holds two *a* × *b* rectangles has radius √((*a*/2)² + *b*²).
 - **Octagons in a rectangle, any number of them.** For heights *H* from 11/3 to (5 + 3√2)/2, the least width that holds *n* regular octagons is
   (*n* − 1)(3 + 2√2 − *H*) + 1 + √2. The packing is a zigzag. The proof uses no certificate, and it gives 4, 5 and 6 octagons in a 2:1 rectangle a second time.
+- **Hexagons in a rectangle, any number of them.** Here there are two zigzags. For heights from 5√3 − 6 to 7√3/4 and *n* ≥ 2 the least width is
+  (*n* − 1)(3 − *H*/√3) + 2. For heights from (12 − 3√3)/2 up to, but not including, 2√3 it is √3((*n* − 1)(4 − *H*) + 1). They give 4 and 6 hexagons in a 2:1 rectangle a second time.
 - **When weighted points cannot work.** Suppose *m* copies of the piece have room to spare in the container and no point lies in more than *k* ≥ 1 of
   them. If *m* ≥ *nk*, no choice of points and weights shows that *n* pieces need a container of that size.
 
@@ -159,7 +161,7 @@ You need not trust the certificates or the programs that found them.
 |---|---|
 | Lean build | All twenty-seven pass on the machine where they were written. The first nineteen also pass on GitHub's machines. The eight added on 26 December (`hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`, `hexinoct4`, `octinhex4`, `octintri4`, `penintan4`) are part of the next public run. |
 | Second kernel | `nanoda` accepts the first nineteen in the same [public run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51835369714). Of the eight new ones it has accepted `hexinsqu3`, on the machine where it was written; it has not yet checked the other seven. |
-| General theorems | The same run accepts all nine statements in `Theory.lean` with both kernels. |
+| General theorems | The same run accepted nine statements with both kernels. Since then three about hexagons and two about convex pieces in general were added, and the one about a row of points was made slightly more general. All fourteen pass both kernels on the machine where they were written, and the next public run includes them. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all twenty-seven. This is evidence about the statements, not a proof. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
@@ -191,7 +193,7 @@ One listed decimal differs from ours: the Packing Center gives 4.63338+ for `pen
 | Path | Contents |
 |---|---|
 | `Optima.lean` | Definitions, the twenty-seven statements, axiom check |
-| `Theory.lean`, `Rows.lean`, `THEORY.md` | General theorems, and the method in words |
+| `Theory.lean`, `Rows.lean`, `Rows/`, `THEORY.md` | General theorems, and the method in words |
 | `references.bib` | Earlier work, with identifiers |
 | `Pack2/`, `PackAudit/` | The checker, its proof of correctness, and the certificates (`D_*`, `C_*`). Comments are in Korean. |
 | `tools/` | Second kernel, numerical test, and the scripts that draw the pictures from the Lean files |

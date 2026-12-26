@@ -87,7 +87,8 @@ jobs:
                   hexindom3, hexindom4, hexindom6, hexinl5, penindom4, penindom5, domintan4, domintri5, linsqu3,
                   hexinsqu3, hexinsqu4, hexinsqu5, hexinhex5, hexinoct4, octinhex4, octintri4, penintan4,
                   Theory.two_pieces, Theory.weights_cannot, Theory.no_weight_proof, Theory.measure_cannot, Theory.two_rectangles_in_disc,
-                  Theory.one_row, Theory.octagons_in_rectangle, Theory.octagons_in_shape, Theory.octagons_in_domino]
+                  Theory.one_row, Theory.chain_growth, Theory.chain_exact, Theory.octagons_in_rectangle, Theory.octagons_in_shape, Theory.octagons_in_domino,
+                  Theory.hexagons_in_rectangle, Theory.hexagons_in_higher_rectangle, Theory.hexagons_in_domino]
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1

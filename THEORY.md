@@ -1,7 +1,7 @@
 # Theory
 
 This page states the general results behind the table, with short proofs. Each one names its Lean theorem. The files are
-[`Theory.lean`](Theory.lean), written to be read, [`Rows.lean`](Rows.lean) for section 5, and the checker in `PackAudit/` and `Pack2/`.
+[`Theory.lean`](Theory.lean), written to be read, [`Rows.lean`](Rows.lean) and `Rows/` for section 5, and the checker in `PackAudit/` and `Pack2/`.
 
 **Notation.** The space is a real normed space, in the table the plane. *K* is the piece and *B*(*s*) the container of size *s*. A **copy** of *K* is its
 image under a distance-preserving map of the whole space onto itself, so reflections are allowed. *n* copies **fit** in a set *B* if they can be
@@ -120,11 +120,11 @@ The certificates for 4, 5 and 6 octagons in a 2:1 rectangle turned out to use th
 accident. One argument gives all three, and the exact answer for every *n* in a range of rectangles.
 
 **Theorem 5.** Let *K* be any set in the plane, and take a rectangle of width *L* and height *H* with a horizontal line across it. Suppose every copy of *K* in the
-rectangle contains, in its interior, an open segment of this line of length δ > 0 that ends at least *e* from the left wall and starts at least *e* from the right
+rectangle contains, in its interior, an open segment of this line of length at least δ > 0 that ends at least *e* from the left wall and starts at least *e* from the right
 wall. If *n* ≥ 2 copies fit, then *L* ≥ (*n* − 2)δ + 2*e*.
 
 *Proof.* Suppose *L* is smaller. Then *n* − 1 points on the line, starting a little less than *e* from the left wall with steps a little shorter than δ,
-end less than *e* from the right wall. The segment of a copy cannot lie before the points or after them, and it is too long to lie between two neighbours. So
+end past the last place, *e* from the right wall, where a segment may start. The segment of a copy cannot lie before the points or after them, and it is too long to lie between two neighbours. So
 every copy has one of the *n* − 1 points in its interior, and two copies share one. ∎
 
 Lean: `Theory.one_row`. It turns a question about *n* pieces into one about a single piece, and for a given height only the angle of that piece is left to vary.
@@ -141,7 +141,7 @@ high and equally wide. So its centre is at most (*H* − (1 + √2) cos θ − s
 line within *d*/2 of the centre, measured along the line, lie inside the octagon. That is four inequalities in θ, linear in *H*. A turn by 45° − θ gives the same four, so
 θ ≤ 22.5° is enough. ∎
 
-Lean: `Theory.octagons_in_rectangle`, with the details in [`Rows.lean`](Rows.lean). The proof uses no certificate, and Lean checks it in seconds.
+Lean: `Theory.octagons_in_rectangle`, with the details in [`Rows/Octagon.lean`](Rows/Octagon.lean). The proof uses no certificate, and Lean checks it in seconds.
 
 **Containers of one shape.** For rectangles *q* times as wide as high, the least height is *s* = ((*n* − 1)(3 + 2√2) + 1 + √2)/(*n* − 1 + *q*) whenever this lies in the
 range of Theorem 6 (Lean: `Theory.octagons_in_shape`). For *q* = 2 this is *s* = ((3*n* − 2) + (2*n* − 1)√2)/(*n* + 1), and *n* = 4, 5, 6 lie in the range
@@ -149,14 +149,67 @@ range of Theorem 6 (Lean: `Theory.octagons_in_shape`). For *q* = 2 this is *s* =
 square, which [PolyPack](https://github.com/sinkomr/PolyPack) also proves.
 
 **Why the pattern stops.** For *q* = 2 and *n* = 3 the height would be 3.518, below the range, and there turned octagons do better (3.514, theorem `octindom3`). For
-*n* = 7 it would be 4.673, above (5 + 3√2)/2 ≈ 4.621, and octagons two steps apart would overlap. The upper limit is therefore the true end of this packing. The lower limit 11/3 was
-chosen for convenience. Numerically the formula holds for every *n* down to a height of about 3.6411. Below that, a long zigzag of octagons turned by 22.5° is shorter.
+*n* = 7 it would be 4.673, above (5 + 3√2)/2 ≈ 4.621, and octagons two steps apart would overlap. For *n* ≥ 3 the upper limit is therefore the true end of this packing. The lower limit 11/3 was
+chosen for convenience. A zigzag of octagons turned by 22.5° has the same step at a height of about 3.641103 and a shorter one below, so there the formula fails for large *n*. At height
+3.657 a numerical search with 2 to 7 octagons found nothing better than the formula. We have no proof below 11/3.
 
-**Other shapes.** The certificates for 4 and 6 hexagons in a 2:1 rectangle also use one equally spaced row at half height. A numerical evaluation of Theorem 5 agrees to three decimals with the listed values for 2, 4 and 6 hexagons in
-a 2:1 rectangle and for 2 hexagons in a square. For 3, 5 and 7 hexagons in a 2:1 rectangle it gives less than the listed value. We have not proved a formula for hexagons.
+**Theorem 7.** Regular hexagons of side 1 have two formulas of the same kind.
 
-We have not found Theorem 6 in earlier work, in a short search on 26 December 2026. The same question for equal circles in a strip is
-older. Füredi (1991) calls the narrowest strips trivial and settles the next range of widths.
+(a) Let 5√3 − 6 ≤ *H* ≤ 7√3/4 and *n* ≥ 2. The least width of a rectangle of height *H* that holds *n* hexagons is (*n* − 1)(3 − *H*/√3) + 2.
+
+(b) Let (12 − 3√3)/2 ≤ *H* < 2√3 and *n* ≥ 1. The least width is √3·((*n* − 1)(4 − *H*) + 1).
+
+In decimals the ranges are 2.660 to 3.031 and 3.402 to 3.464. In (a) the hexagons lie flat, with two sides level. In (b) they stand on a corner. Both packings are zigzags in which
+neighbours touch along a sloping side.
+
+*Proof.* Again Theorem 5 at half height, with δ = *d* the step of the zigzag and *e* half of *d* plus half the width of a hexagon in it. By symmetry one side normal is within 30° of the
+horizontal, so one angle θ from 0° to 30° is left. In (a) the points of the line at distance less than (*d* + 2 − *w*)/2 from the centre lie inside the hexagon, where *w* ≤ 2 is
+the width of the turned hexagon. In (b) a segment around the centre is not enough. One of length *d* fits if its middle is moved sideways by
+(7 − 2*H*)·sin θ·(cos θ − √3 sin θ)·(1 + sin θ), at most half of what the hexagon gains in width when it is turned. What remains are three inequalities in θ for each case. ∎
+
+Lean: `Theory.hexagons_in_rectangle` and `Theory.hexagons_in_higher_rectangle`, with the details in [`Rows/Hexagon.lean`](Rows/Hexagon.lean).
+
+For *n* = 2 both limits in (a) are the true ends. Below 5√3 − 6 two hexagons that stand on a corner side by side are narrower. Above 7√3/4 turning both flat hexagons a little by the same angle is. For
+*n* ≥ 3 we do not know the true ends.
+
+In a 2:1 rectangle, (a) covers 4 hexagons and (b) covers 6 (`Theory.hexagons_in_domino`), a second proof of two more values in the table. At *H* = 2√3 two flat hexagons
+fit on top of each other, so (b) cannot go further. For 3 hexagons in a 2:1 rectangle the formula in (a) gives the
+listed value 2.5359, but the height is outside its range. That value is proved with a certificate (`hexindom3`).
+
+For 5 hexagons the formula fails. It would give 3.2487113. If the first and the last hexagon are turned by about 0.17° in opposite directions, height 3.2487103 is enough, and
+[Friedman's list](https://erich-friedman.github.io/packing/hexindom/) has 3.24870+, found by Yanis Gomes in October 2026. So the formula in (a) does not hold everywhere between the two ranges. We have no proof of
+the least height for 5.
+
+**The rule behind both.** The two zigzags are one construction. Take a convex piece *K* in the strip of height *H* and look at its *middle chord*, the segment in which it meets the line at
+half height. Turn the piece by half a turn about the right end of this segment, turn the result about its right end, and go on. The chords then lie end to end along the line. The strip is mapped to itself.
+Neighbours do not overlap, since a line that supports *K* at the common end separates them.
+
+**Theorem 8.** Let a convex piece lie in the strip of height *H* with a middle chord of length *D*. Let it reach at most *m* further to the left and to the right than this chord, and let it have no
+horizontal chord longer than 2*D*. Let *n* ≥ 2.
+
+(a) If every copy in a rectangle of height *H* has a middle chord of length at least *D*, then *n* copies fit in width *nD* + 2*m* and need width *nD*. So the width per piece tends to the shortest middle chord.
+
+(b) If in addition each of these chords ends at least *D* + *m* from the left wall and starts at least *D* + *m* from the right wall, then *nD* + 2*m* is the least width.
+
+*Proof.* For the packing, copies an even number of steps apart are translates of each other by 2*D*, 4*D* and so on. If their interiors met, the piece would have a chord longer than 2*D*. Copies an odd number of steps apart
+are separated by the supporting line. For the lower bounds use Theorem 5 with δ = *D*, and with *e* = *D* in (a) or *e* = *D* + *m* in (b). ∎
+
+Lean: `Theory.chain_growth` and `Theory.chain_exact`, with the packing in [`Rows/Chain.lean`](Rows/Chain.lean). In Theorems 6 and 7, *D* is the step *d* and *m* is half of what the width of the
+piece exceeds *d*. The rule turns the search for such formulas into a question about one piece: which angle gives the shortest middle chord, and does the same angle also come closest to the wall.
+
+**Where the rule seems to apply next.** For regular polygons with side 1 and an even number of sides, (b) gives further formulas. Let *b* be the distance between two opposite sides. We checked the conditions numerically on a grid of heights,
+angles and positions. They are not proved in Lean, except that the case of squares agrees with the theorem in `StripLow.lean` named in section 6.
+
+| Piece | Height of the rectangle | Least width by the rule |
+|---|---|---|
+| square | 1 to 1.828 | *n* |
+| hexagon | 2 to 2.196 | *n*√3 |
+| octagon | 2.414 to 3.093 | *n*(1 + √2) |
+| decagon | 3.236 to 3.565 | *nb*, *b* ≈ 3.078 |
+| dodecagon | 3.732 to 4.355 | *nb*, *b* ≈ 3.732 |
+
+We have not found Theorems 6 to 8 in earlier work, in a short search on 26 December 2026. The same question for equal circles in a strip is
+older. Points at half height have been used for unit squares in a low strip (see section 6). Füredi (1991) calls the narrowest strips trivial and settles the next range of widths.
 
 ## 6. Earlier work and what differs here
 
@@ -176,6 +229,7 @@ older. Füredi (1991) calls the narrowest strips trivial and settles the next ra
 | [evand/square-packing](https://github.com/evand/square-packing) (2026) | Weighted points for 12 squares, with the method credited to Burns and Massaccesi; the duality note named in section 3 |
 | [chelokot/square-packing-archive](https://github.com/chelokot/square-packing-archive) (2026) | Lean proofs for squares in squares, a counterexample to Nagamochi's lemma and a replacement argument for *n*² − 2 squares |
 | [vltanh/lean4-squares-in-circles](https://github.com/vltanh/lean4-squares-in-circles) (2026) | Lean proofs for 1 to 8 unit squares in a disc |
+| [evand/square-packing, `StripLow.lean`](https://github.com/evand/square-packing/blob/main/lean/Sqpack/StripLow.lean) (2026) | Points at half height for unit squares: a Lean proof that *n* squares in a strip of height 1 ≤ *H* < 2√2 − 1 need width *n*. The same argument as Theorem 5, for one shape |
 | Zarzuelo (2026), Nakano (2026) and the repositories named in section 2 | Two pieces in a container with a centre of symmetry, for solids in three and more dimensions |
 | Füredi (1991) | Densest packing of equal circles in a strip, for one range of widths |
 | [wand125/square-packing](https://github.com/wand125/square-packing) | Weighted points, exact certificates and Lean proofs for squares in several containers |
@@ -187,9 +241,9 @@ Full references are in [`references.bib`](references.bib).
 
 ## 7. Limits and open questions
 
-- The method treats few pieces. The certificates grow quickly with *n*.
+- The certificates treat few pieces and grow quickly with *n*. Section 5 treats every *n*, but only for some heights.
 - The other half of the duality in section 3 is not formalised here. It holds for finite families by linear programming duality. For the infinite
-  set of all placements it needs care, because copies with room to spare do not form a compact set and the borderline case can fail.
-- Theorem 6 ends at the height (5 + 3√2)/2. For octagons in a 2:1 rectangle this leaves *n* ≥ 7 open here.
+  set of all placements it needs care, because compactness is not given for free. The copies with room to spare do not form a closed set.
+- Theorem 6 ends at the height (5 + 3√2)/2. For octagons in a 2:1 rectangle this leaves *n* ≥ 7 open here. Theorem 7 leaves a gap between its two ranges, and 5 hexagons in a 2:1 rectangle lie in it.
 - Theorem 2 needs a symmetric container. We have no equally simple criterion for two pieces in a triangle, a pentagon or an L.
 - No mathematician outside the project has reviewed this page.

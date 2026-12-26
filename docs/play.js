@@ -161,20 +161,28 @@ function two() {
 }
 $('#ratio').oninput = two; two();
 
-// ---------- a zigzag of octagons ----------
+// ---------- a zigzag of any length ----------
+const R2 = Math.SQRT2, R3 = Math.sqrt(3), both = q => q.concat(q.map(([x, y]) => [-x, -y])); // half of the corners, then their opposites
+const ZIGZAG = { // corners, half width, half height, step, range of heights, height shown first
+  oct: {name: 'octagons', ink: 'octagon', at: both([[.5, (1+R2)/2], [(1+R2)/2, .5], [(1+R2)/2, -.5], [.5, -(1+R2)/2]]), p: (1+R2)/2, q: (1+R2)/2, step: H => 3+2*R2-H, low: 11/3, high: (5+3*R2)/2, start: 4.508},
+  flat: {name: 'hexagons', ink: 'hexagon', at: both([[1, 0], [.5, -R3/2], [-.5, -R3/2]]), p: 1, q: R3/2, step: H => 3-H/R3, low: 5*R3-6, high: 7*R3/4, start: 22-11*R3},
+  high: {name: 'hexagons', ink: 'hexagon', at: both([[0, 1], [R3/2, .5], [R3/2, -.5]]), p: R3/2, q: 1, step: H => R3*(4-H), low: (12-3*R3)/2, high: 2*R3-.0005, start: (315-42*R3)/71}};
 function row() {
-  const n = +$('#count').value, H = +$('#height').value, w = 1+Math.SQRT2, d = 3+2*Math.SQRT2-H, L = (n-1)*d+w, svg = $('#row'), wide = innerWidth < 700 ? Math.max(L, 9) : 11*2.1618+w; svg.replaceChildren();
-  svg.setAttribute('viewBox', `-.06 -.06 ${wide+.12} 4.75`);
+  const z = ZIGZAG[$('#kind').value], n = +$('#count').value, H = z.low+(z.high-z.low)*$('#height').value/1000, d = z.step(H), L = (n-1)*d+2*z.p, svg = $('#row');
+  const wide = innerWidth < 700 ? Math.max(L, 9) : 11*z.step(z.low)+2*z.p; svg.replaceChildren();
+  svg.setAttribute('viewBox', `-.06 -.06 ${wide+.12} ${z.high+.12}`);
   el('rect', {width: L, height: H, fill: 'var(--tray)'}, svg);
   for (let i = 0; i < n; i++) {
-    const x = w/2+i*d, y = i%2 ? w/2 : H-w/2;
-    el('polygon', {points: [[.5, w/2], [w/2, .5], [w/2, -.5], [.5, -w/2], [-.5, -w/2], [-w/2, -.5], [-w/2, .5], [-.5, w/2]].map(p => `${x+p[0]},${y+p[1]}`).join(' '), fill: INK.octagon, stroke: 'var(--seam)', 'stroke-width': .05, 'stroke-linejoin': 'round'}, svg);
+    const x = z.p+i*d, y = i%2 ? z.q : H-z.q;
+    el('polygon', {points: z.at.map(c => `${x+c[0]},${y+c[1]}`).join(' '), fill: INK[z.ink], stroke: 'var(--seam)', 'stroke-width': .05, 'stroke-linejoin': 'round'}, svg);
   }
   el('rect', {width: L, height: H, fill: 'none', stroke: 'var(--edge)', 'stroke-width': .08, 'stroke-linejoin': 'round'}, svg);
-  for (let i = 1; i < n; i++) el('circle', {cx: w/2+(i-.5)*d, cy: H/2, r: .13, fill: '#fff', stroke: '#131b2b', 'stroke-width': .045}, svg);
-  $('#rowsay').textContent = `${n} octagons in a rectangle of height ${H.toFixed(3)} need a width of ${L.toFixed(3)}. ${n-1} ${n > 2 ? 'pins prove' : 'pin proves'} it.`;
+  for (let i = 1; i < n; i++) el('circle', {cx: z.p+(i-.5)*d, cy: H/2, r: .13*z.q/1.2071, fill: '#fff', stroke: '#131b2b', 'stroke-width': .045}, svg);
+  $('#height').setAttribute('aria-valuetext', H.toFixed(3));
+  $('#rowsay').textContent = `${n} ${z.name} in a rectangle of height ${H.toFixed(3)} need a width of ${L.toFixed(3)}. ${n-1} ${n > 2 ? 'pins prove' : 'pin proves'} it.`;
 }
-$('#count').oninput = $('#height').oninput = row; addEventListener('resize', row); row();
+function kind() { const z = ZIGZAG[$('#kind').value]; $('#height').value = Math.round(1000*(z.start-z.low)/(z.high-z.low)); row(); }
+$('#kind').onchange = kind; $('#count').oninput = $('#height').oninput = row; addEventListener('resize', row); kind();
 
 // ---------- wiring ----------
 document.querySelectorAll('figure[data-row]').forEach(f => {

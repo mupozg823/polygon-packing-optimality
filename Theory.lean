@@ -1,7 +1,9 @@
 import PackAudit.Weights
 import PackAudit.Statement2
 import Pack2.Defs3
-import Rows
+import Rows.Chain
+import Rows.Octagon
+import Rows.Hexagon
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
@@ -205,20 +207,44 @@ theorem two_rectangles_in_disc {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
 theorem def_rect (a b : ℝ) : Rows.rect a b = {z : ℂ | 0 ≤ z.re ∧ z.re ≤ a ∧ 0 ≤ z.im ∧ z.im ≤ b} := rfl
 
 /-- **One row of points.** Suppose that every copy of `K` in the rectangle of width `L` and height `H` contains in its interior an open segment of
-length `δ` on the line at height `y`, which ends at least `e` from the left wall and starts at least `e` from the right wall. If `n + 2` copies fit, then
-`L ≥ n*δ + 2*e`. Nothing is asked of the shape of `K`. -/
+length at least `δ` on the line at height `y`, which ends at least `e` from the left wall and starts at least `e` from the right wall. If `n + 2` copies fit,
+then `L ≥ n*δ + 2*e`. Nothing is asked of the shape of `K`. -/
 theorem one_row {K : Set ℂ} {L H y δ e : ℝ} (hδ : 0 < δ) {n : ℕ}
-    (chord : ∀ f : ℂ ≃ᵢ ℂ, f '' K ⊆ Rows.rect L H → ∃ x, e ≤ x + δ ∧ x ≤ L - e ∧ ∀ t, x < t → t < x + δ → (⟨t, y⟩ : ℂ) ∈ interior (f '' K))
+    (chord : ∀ f : ℂ ≃ᵢ ℂ, f '' K ⊆ Rows.rect L H →
+      ∃ x x', x + δ ≤ x' ∧ e ≤ x' ∧ x ≤ L - e ∧ ∀ t, x < t → t < x' → (⟨t, y⟩ : ℂ) ∈ interior (f '' K))
     (h : Fits (n+2) K (Rows.rect L H)) : n*δ + 2*e ≤ L := Rows.row_bound hδ chord h
+
+/-- **The growth rule for convex pieces.** `P` is convex, lies in the strip of height `H` and meets the middle line exactly from `l` to `l + D`. It reaches at most
+`m` further on both sides and has no horizontal chord longer than `2*D`. If every copy in a rectangle of height `H` has a middle chord of length at least `D`, then
+`n + 2` copies fit in width `(n+2)*D + 2*m` and need width `(n+2)*D`. -/
+theorem chain_growth {P : Set ℂ} {H l D m : ℝ} (n : ℕ) (cv : Convex ℝ P) (hD : 0 < D)
+    (inside : ∀ z ∈ P, l - m ≤ z.re ∧ z.re ≤ l + D + m ∧ 0 ≤ z.im ∧ z.im ≤ H)
+    (left : (⟨l, H/2⟩ : ℂ) ∈ P) (right : (⟨l+D, H/2⟩ : ℂ) ∈ P) (left' : (⟨l, H/2⟩ : ℂ) ∉ interior P) (right' : (⟨l+D, H/2⟩ : ℂ) ∉ interior P)
+    (short : ∀ z ∈ interior P, z + ((2*D : ℝ) : ℂ) ∉ interior P) (ne : (interior P).Nonempty)
+    (chord : ∀ L, ∀ f : ℂ ≃ᵢ ℂ, f '' P ⊆ Rows.rect L H →
+      ∃ x, 0 ≤ x ∧ x + D ≤ L ∧ ∀ t, x < t → t < x + D → (⟨t, H/2⟩ : ℂ) ∈ interior (f '' P)) :
+    Fits (n+2) P (Rows.rect ((n+2)*D + 2*m) H) ∧ ∀ L, Fits (n+2) P (Rows.rect L H) → (n+2)*D ≤ L :=
+  Rows.growth n cv hD inside left right left' right' short ne chord
+
+/-- **The exact rule for convex pieces.** If in addition the middle chord of every copy ends at least `D + m` from the left wall and starts at least `D + m` from the
+right wall, then `(n+2)*D + 2*m` is the least width. -/
+theorem chain_exact {P : Set ℂ} {H l D m : ℝ} (n : ℕ) (cv : Convex ℝ P) (hD : 0 < D)
+    (inside : ∀ z ∈ P, l - m ≤ z.re ∧ z.re ≤ l + D + m ∧ 0 ≤ z.im ∧ z.im ≤ H)
+    (left : (⟨l, H/2⟩ : ℂ) ∈ P) (right : (⟨l+D, H/2⟩ : ℂ) ∈ P) (left' : (⟨l, H/2⟩ : ℂ) ∉ interior P) (right' : (⟨l+D, H/2⟩ : ℂ) ∉ interior P)
+    (short : ∀ z ∈ interior P, z + ((2*D : ℝ) : ℂ) ∉ interior P) (ne : (interior P).Nonempty)
+    (chord : ∀ L, ∀ f : ℂ ≃ᵢ ℂ, f '' P ⊆ Rows.rect L H →
+      ∃ x x', x + D ≤ x' ∧ D + m ≤ x' ∧ x ≤ L - (D + m) ∧ ∀ t, x < t → t < x' → (⟨t, H/2⟩ : ℂ) ∈ interior (f '' P)) :
+    IsLeast {L : ℝ | Fits (n+2) P (Rows.rect L H)} ((n+2)*D + 2*m) :=
+  Rows.criterion n cv hD inside left right left' right' short ne chord
 
 /-- **Octagons in a rectangle, any number of them.** For every height `H` with `11/3 ≤ H ≤ (5+3√2)/2`, the least width that holds `n + 1` regular octagons
 of side 1 is `n*(3+2√2-H) + 1+√2`. -/
 theorem octagons_in_rectangle (n : ℕ) {H : ℝ} (h1 : 11/3 ≤ H) (h2 : H ≤ (5+3*√2)/2) :
-    IsLeast {L : ℝ | Fits (n+1) octagon (Rows.rect L H)} (n*(3+2*√2-H) + (1+√2)) := Rows.octagons n h1 h2
+    IsLeast {L : ℝ | Fits (n+1) octagon (Rows.rect L H)} (n*(3+2*√2-H) + (1+√2)) := Rows.Octagon.octagons n h1 h2
 
 /-- The same for containers of one shape, `q` times as wide as high: `s` is the least height whenever it solves the linear equation and lies in the range. -/
 theorem octagons_in_shape (n : ℕ) {q s : ℝ} (hq : 0 < q) (hs : s*(n+q) = n*(3+2*√2) + (1+√2)) (h1 : 11/3 ≤ s) (h2 : s ≤ (5+3*√2)/2) :
-    IsLeast {s : ℝ | Fits (n+1) octagon (Rows.rect (q*s) s)} s := Rows.octagons_ratio n hq hs h1 h2
+    IsLeast {s : ℝ | Fits (n+1) octagon (Rows.rect (q*s) s)} s := Rows.Octagon.octagons_ratio n hq hs h1 h2
 
 /-- 4, 5 and 6 octagons in a 2:1 rectangle at once, with no certificate. The values agree with `octindom4`, `octindom5` and `octindom6` in `Optima.lean`. -/
 theorem octagons_in_domino {n : ℕ} (h : n = 3 ∨ n = 4 ∨ n = 5) : IsLeast {s : ℝ | Fits (n+1) octagon (dom s)} ((n*(3+2*√2) + (1+√2))/(n+2)) := by
@@ -226,6 +252,28 @@ theorem octagons_in_domino {n : ℕ} (h : n = 3 ∨ n = 4 ∨ n = 5) : IsLeast {
   have r2 : √2 < 1.4143 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
   exact octagons_in_shape n (q := 2) (s := (n*(3+2*√2) + (1+√2))/(n+2)) (by norm_num) (by field_simp)
     (by rcases h with rfl | rfl | rfl <;> push_cast <;> linarith) (by rcases h with rfl | rfl | rfl <;> push_cast <;> linarith)
+
+/-- **Hexagons in a rectangle, lying flat.** For every height `H` with `5√3-6 ≤ H ≤ 7√3/4`, the least width that holds `n + 2` regular hexagons
+of side 1 is `(n+1)*(3-H/√3) + 2`. -/
+theorem hexagons_in_rectangle (n : ℕ) {H : ℝ} (h1 : 5*√3-6 ≤ H) (h2 : H ≤ 7*√3/4) :
+    IsLeast {L : ℝ | Fits (n+2) hexagon (Rows.rect L H)} ((n+1)*(3-H/√3) + 2) := Rows.Hexagon.hexagons_flat n h1 h2
+
+/-- **Hexagons in a rectangle, on a corner.** For every height `H` with `(12-3√3)/2 ≤ H < 2√3`, the least width that holds `n + 1` regular hexagons
+of side 1 is `√3*(n*(4-H)+1)`. At `H = 2√3` two flat hexagons fit on top of each other and the formula ends. -/
+theorem hexagons_in_higher_rectangle (n : ℕ) {H : ℝ} (h1 : (12-3*√3)/2 ≤ H) (h2 : H < 2*√3) :
+    IsLeast {L : ℝ | Fits (n+1) hexagon (Rows.rect L H)} (√3*(n*(4-H)+1)) := Rows.Hexagon.hexagons_high n h1 h2
+
+/-- 4 and 6 hexagons in a 2:1 rectangle, one from each formula, with no certificate. The values agree with `hexindom4` and `hexindom6` in `Optima.lean`. -/
+theorem hexagons_in_domino : IsLeast {s : ℝ | Fits 4 hexagon (dom s)} (22-11*√3) ∧ IsLeast {s : ℝ | Fits 6 hexagon (dom s)} ((315-42*√3)/71) := by
+  have hr : √3^2 = 3 := Real.sq_sqrt (by norm_num)
+  have r1 : 1.732 < √3 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have r2 : √3 < 1.7321 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  constructor
+  · have e : 3/√3 = √3 := by rw [div_eq_iff (by linarith)]; linarith
+    refine Rows.Hexagon.flat_ratio 2 (q := 2) (by norm_num) ?_ (by linarith) (by linarith)
+    push_cast; rw [show ((2:ℝ)+1)/√3 = √3 by rw [← e]; norm_num]; linear_combination (-11)*hr
+  · refine Rows.Hexagon.high_ratio 5 (q := 2) (by norm_num) ?_ (by linarith) (by linarith)
+    push_cast; linear_combination (-(210/71))*hr
 
 /-- info: 'Theory.two_pieces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms two_pieces
@@ -239,10 +287,20 @@ theorem octagons_in_domino {n : ℕ} (h : n = 3 ∨ n = 4 ∨ n = 5) : IsLeast {
 #guard_msgs in #print axioms two_rectangles_in_disc
 /-- info: 'Theory.one_row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms one_row
+/-- info: 'Theory.chain_growth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms chain_growth
+/-- info: 'Theory.chain_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms chain_exact
 /-- info: 'Theory.octagons_in_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms octagons_in_rectangle
 /-- info: 'Theory.octagons_in_shape' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms octagons_in_shape
 /-- info: 'Theory.octagons_in_domino' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms octagons_in_domino
+/-- info: 'Theory.hexagons_in_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms hexagons_in_rectangle
+/-- info: 'Theory.hexagons_in_higher_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms hexagons_in_higher_rectangle
+/-- info: 'Theory.hexagons_in_domino' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms hexagons_in_domino
 end Theory

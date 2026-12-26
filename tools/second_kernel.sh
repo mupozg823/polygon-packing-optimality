@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."; mkdir -p out
 bin="$(lake env lean --print-prefix)/bin"
 defs=$(sed -n 's/^theorem \(def_[a-z]*\).*/Optima.\1/p' Optima.lean)
 for n in "$@"; do
-  case "$n" in Theory.*) mod=Theory; full=$n; use="Packing.Fits Packing.box Packing.cir Packing.octagon Packing.dom Theory.def_rect";; *) mod=Optima; full=Optima.$n; use=$defs;; esac
+  case "$n" in Theory.*) mod=Theory; full=$n; use="Packing.Fits Packing.box Packing.cir Packing.octagon Packing.hexagon Packing.dom Theory.def_rect";; *) mod=Optima; full=Optima.$n; use=$defs;; esac
   # shellcheck disable=SC2086
   lake env "$bin/leanexport" $mod -- "$full" $use > "out/$n.export"
   python3 - "$n" "$full" $use <<'P'
