@@ -4,8 +4,8 @@ import Rows.HexagonTips
 /-!
 # Three or more regular pentagons in a rectangle of height at least 2.26
 
-The packing is the chain of `Rows/Pentagon.lean`. Below the range proved there the middle chord of a single piece no longer suffices: a piece at the wall can be turned so that its chord is shorter.
-A second piece makes up for it. In every piece we choose a segment of length `D` on the middle line, and we show that its middle is at least `D + φ/2` away from a wall behind another piece (`key`).
+The packing is the chain of `Rows/Pentagon.lean`. Below the range proved there one piece at a time is not enough: a piece with a side flat against
+the wall no longer reaches `(D+φ)/2` far at half height. The next piece makes up for it. In every piece we choose a segment of length `D` on the middle line, and we show that its middle is at least `D + φ/2` away from a wall behind another piece (`key`).
 The segments do not overlap, so the count in `Rows/HexagonTips.lean` gives the bound.
 -/
 open Real Packing Set
