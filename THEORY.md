@@ -206,7 +206,7 @@ No larger interval of heights will do for either formula. Just outside each of t
 
 Lean: `Theory.two_flat_hexagons`, `Theory.two_hexagons_on_corner`, `Theory.two_hexagon_intervals` and `Theory.two_hexagons_outside`, with the details in [`Rows/HexagonTwo.lean`](Rows/HexagonTwo.lean). There `high_two_iff` settles the second formula under the condition *H* < 5 − 2/√3, and `high_two_all` adds the heights from there on.
 
-*Proof outline.* No hexagon fits below the height √3, and none fits into a width less than √3. At the height √3 both hexagons lie flat, side by side, and need the width 4. For every other height outside the ranges there is a narrower packing. For the first formula:
+*Proof outline.* No hexagon fits below the height √3, and none fits into a width less than √3. At the height √3 both hexagons lie flat, side by side, and need the width 4. The first formula, height by height:
 
 - √3 < *H* < 2: both flat hexagons turn a little, the opposite way from the case above 7√3/4.
 - 2 ≤ *H* < 5√3 − 6: two hexagons that stand on a corner side by side need only the width 2√3, and 2√3 < 5 − *H*/√3 says exactly that *H* < 5√3 − 6.
@@ -214,21 +214,21 @@ Lean: `Theory.two_flat_hexagons`, `Theory.two_hexagons_on_corner`, `Theory.two_h
   the rectangle has the width *w*(θ) = 2 cos θ + [√3 − (*H* − √3 cos θ − sin θ)·sin(π/6 + θ)]/cos(π/6 + θ). At θ = 0 the centres are 3 − *H*/√3 > 1 apart across and *H* − √3 > 0 apart in height, so both hexagons are inside the four walls. Along the two facing sides the centres are 2*H*/√3 − 3 apart, which lies between 1/2 and 1. The sides have length 1, so they touch along a segment of positive length.
   All these inequalities are strict, so they still hold for every small enough θ > 0. Now *w*(0) = 5 − *H*/√3, and the right derivative is *w*′(0+) = (7√3 − 4*H*)/3 < 0. So a small turn makes the packing narrower. How small it has to be depends on *H*. (Lean uses one explicit angle for each *H* instead of the derivative.)
 - 2√3 ≤ *H* < 3√3: two flat hexagons on top of each other need the width 2.
-- *H* ≥ 4: two hexagons on a corner, on top of each other, have the width √3. No packing is narrower. The formula gives √3 only at *H* = 5√3 − 3.
+- *H* ≥ 4: two hexagons on a corner, on top of each other, have the width √3. No packing is narrower. The formula gives √3 only at *H* = 5√3 − 3. Below that height it gives more, and above it less than any packing needs.
 
-For the second formula:
+The second formula, height by height:
 
 - √3 ≤ *H* < 3: flat hexagons side by side need the width 4, and from the height 2 on hexagons on a corner need 2√3.
 - 3 ≤ *H* < 13/4: both hexagons turn a little away from the corner position.
 - 2√3 ≤ *H* < 5 − 2/√3: two flat hexagons on top of each other need the width 2.
 - 5 − 2/√3 ≤ *H* < 4: two hexagons on a corner, on top of each other, turn a little. At *H* = 5 − 2/√3 the formula gives 2, so the flat pair is not enough there.
 - *H* = 4: without the turn they have the width √3, which is also what the formula gives.
-- *H* > 4: the formula gives less than √3.
+- *H* > 4: the formula gives less than √3, and no packing is that narrow.
 
 The lower bound for 13/4 ≤ *H* < 2√3 uses the centre of the rectangle. One of the two hexagons does not have it in its interior. So the centre lies on or beyond one of the sides of this hexagon. For each of the three pairs of sides this is an inequality between the turn and the size of the rectangle.
 
 For
-*n* ≥ 3 the upper end is 15√3/8, by Theorem 10 below. We do not know the true lower end.
+*n* ≥ 3 the upper end of the range in (a) is 15√3/8, by Theorem 10 below. We do not know its true lower end.
 
 In a 2:1 rectangle, (a) covers 4 hexagons and (b) covers 6 (`Theory.hexagons_in_domino`), a second proof of two more values in the table. At *H* = 2√3 two flat hexagons
 fit on top of each other, so (b) cannot go further. For 3 hexagons in a 2:1 rectangle the formula in (a) gives the

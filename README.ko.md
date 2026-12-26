@@ -160,7 +160,7 @@
 git clone https://github.com/mupozg823/polygon-packing-optimality
 cd polygon-packing-optimality
 lake exe cache get
-lake build                          # 정리 스물일곱 개, GitHub의 기기 한 대로 15시간쯤
+lake build                          # 표의 값과 일반 정리 모두, GitHub의 기기 한 대로 15시간쯤
 tools/second_kernel.sh octindom4    # 정리 하나를 다른 커널로 다시
 python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
 ```
@@ -173,15 +173,16 @@ python3 tools/angles.py && python3 tools/figures.py && python3 tools/pages.py
 
 `nanoda`는 [`lean-toolchain`](lean-toolchain)에 적힌 Lean에 함께 들어 있어 따로 설치하지 않는다. 디스크는 11GB쯤 필요하고, 인증서를 컴파일할 때 프로세스 하나가 메모리를 7GB까지 쓴다. 문제마다 걸리는 시간은 [`data/costs.csv`](data/costs.csv)에 있다.
 
-사람이 읽고 확인할 파일은 [`Optima.lean`](Optima.lean) 하나다. 정의와 주장이 모두 들어 있다.
+표의 값을 확인할 때 사람이 읽을 파일은 [`Optima.lean`](Optima.lean) 하나다. 정의와 가장 작은 크기 스물일곱 개가 모두 들어 있다. 일반 정리 스물일곱 개는 [`Theory.lean`](Theory.lean)에 있다.
 
 ## 어디까지 확인했나
 
-- Lean은 증명을 만든 기기에서 정리 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. GitHub의 기기에서도 스물일곱 개 모두 통과했다([공개 실행 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313), 커밋 4541912). 첫 시도에서 작업 하나가 Lean 설치 파일을 받지 못했고(HTTP 503), 두 번째 시도에서 같은 커밋으로 그 작업과 뒤따르는 작업을 돌렸다.
-- Rust로 따로 만든 검사기 `nanoda`도 같은 공개 실행에서 스물일곱 개를 모두 받아들였다. 정리마다 걸린 시간과 파일 크기는 앞선 [공개 실행 51856146953](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953)에서 읽어 [`data/costs.csv`](data/costs.csv)에 적었다.
+- Lean은 증명을 만든 기기에서 표의 값 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. GitHub의 기기에서도 스물일곱 개 모두 통과했다([공개 실행 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313), 커밋 4541912). 첫 시도에서 작업 하나가 Lean 설치 파일을 받지 못했고(HTTP 503), 두 번째 시도에서 같은 커밋으로 그 작업과 뒤따르는 작업을 돌렸다.
+- Rust로 따로 만든 검사기 `nanoda`도 같은 공개 실행에서 표의 값 스물일곱 개를 모두 받아들였다. 정리마다 걸린 시간과 파일 크기는 앞선 [공개 실행 51856146953](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953)에서 읽어 [`data/costs.csv`](data/costs.csv)에 적었다.
 - 당시 커밋 4541912의 [`Theory.lean`](Theory.lean)에 있던 선언 14개를 두 커널이 확인했다([공개 실행 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313)). 이후 추가한 정리는 이 실행의 검증 대상에 포함되지 않았다. 말로 푼 설명은 [`THEORY.md`](THEORY.md)에 있다.
 - 그 뒤에 추가한 9개는 2026년 12월 27일에 커밋 337afdf에서 확인했다. 공개 실행이 아니라 로컬 기기에서 돌렸다. Lean 4.36.0과 `nanoda_bin` 0.4.17이 9개를 모두 받아들였고 표준 공리 셋만 썼다: `hexagons_with_turned_ends`, `flat_hexagons_end`, `five_hexagons_in_domino`, `pentagons_in_rectangle`, `three_pentagons_in_rectangle`, `pentagons_in_domino`, `two_pieces_strip`, `two_pentagons_in_hexagon`, `two_pentagons_in_octagon`.
 - 정육각형 두 개에 관한 4개는 337afdf 뒤에 추가했고 위 9개에 들지 않는다: `two_flat_hexagons`, `two_hexagons_on_corner`, `two_hexagon_intervals`, `two_hexagons_outside`. 같은 두 프로그램이 로컬 기기에서 2026년 12월 27일에 받아들였다.
+- `Theory.lean`의 일반 정리 스물일곱 개 전체는 2026년 12월 27일에 커밋 b0bc0f3에서 두 커널을 통과했다. 이것도 공개 실행이 아니라 로컬 기기에서 돌렸다. `Optima.lean`의 값 스물일곱 개까지 드는 전체 빌드는 거기서 다시 돌리지 않았다.
 - 로컬 확인을 다시 하려면 `lake build Theory`를 돌린 뒤 `tools/second_kernel.sh Theory.flat_hexagons_end`를 돌린다. `Theory.lean`의 다른 정리도 이름 앞에 `Theory.`를 붙여 넣는다.
 - 간단한 수치 시험도 했다. 스물일곱 개 모두에서 배치, 변의 길이, 무작위로 놓은 조각이 정리 문장과 맞았다. 문장이 뜻대로 적혔는지 보는 시험이고 증명은 아니다.
 - 2026년 12월 27일에 다른 AI 모델 둘(GPT, Gemini)이 서로의 결과를 보지 않고 정리 문장, 그림 자료, 설명 글을 대조했다. 정리 문장과 자료에서는 흠을 찾지 못했다. 설명 글에서는 잘못을 찾았고 고쳤다. 이 대조는 증명도 외부 심사도 아니다.

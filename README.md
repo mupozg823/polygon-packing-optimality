@@ -199,7 +199,7 @@ You need [Lean's installer](https://lean-lang.org/install) and about 11 GB of di
 git clone https://github.com/mupozg823/polygon-packing-optimality
 cd polygon-packing-optimality
 lake exe cache get
-lake build                          # all twenty-seven theorems, about 15 hours on one of GitHub's machines
+lake build                          # the table and the general theorems, about 15 hours on one of GitHub's machines
 tools/second_kernel.sh octindom4    # one theorem again, with a separate kernel
 python3 tools/check_numbers.py      # elementary numerical test (needs numpy)
 ```
@@ -216,7 +216,7 @@ certificates needs up to 7 GB of memory for one process.
 
 ## What you have to trust
 
-- **The statements.** [`Optima.lean`](Optima.lean) is the one file to read. It spells out every definition and all twenty-seven claims.
+- **The statements.** For the table, [`Optima.lean`](Optima.lean) is the one file to read. It spells out every definition and all twenty-seven smallest sizes. The twenty-seven general theorems are in [`Theory.lean`](Theory.lean).
 - **A proof checker.** Lean's kernel, and the axioms `propext`, `Classical.choice` and `Quot.sound`. The build fails if a proof uses any other axiom.
   There is no `sorry` and no `native_decide`. The public build also gives every theorem, with the definitions, to `nanoda`, a checker written in Rust that shares no code
   with Lean's kernel.
@@ -226,13 +226,14 @@ You need not trust the certificates or the programs that found them.
 ## State of the work
 
 <!-- state -->
-| Check | State on 26 December 2026 |
+| Check | State on 27 December 2026 |
 |---|---|
-| Lean build | All twenty-seven pass on the machine where they were written and on GitHub's machines, in [public run 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313) (commit 4541912). In its first attempt one job could not download the Lean installer (HTTP 503). The second attempt ran that job, and the ones that wait for it, on the same commit. |
-| Second kernel | `nanoda` accepts all twenty-seven in the same run. |
+| Lean build | All twenty-seven values in the table pass on the machine where they were written and on GitHub's machines, in [public run 51892296313](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313) (commit 4541912). In its first attempt one job could not download the Lean installer (HTTP 503). The second attempt ran that job, and the ones that wait for it, on the same commit. |
+| Second kernel | `nanoda` accepts all twenty-seven values in the same run. |
 | General theorems | Both kernels checked the 14 declarations in `Theory.lean` at commit 4541912. [This run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313) did not cover the declarations added later. |
 | Nine later theorems | Checked on 27 December 2026 at commit 337afdf on a local machine, not in a public run. Lean 4.36.0 and `nanoda_bin` 0.4.17 accept all nine, with only the three standard axioms: `hexagons_with_turned_ends`, `flat_hexagons_end`, `five_hexagons_in_domino`, `pentagons_in_rectangle`, `three_pentagons_in_rectangle`, `pentagons_in_domino`, `two_pieces_strip`, `two_pentagons_in_hexagon`, `two_pentagons_in_octagon`. |
 | Four theorems about two hexagons | Added after 337afdf and not among those nine: `two_flat_hexagons`, `two_hexagons_on_corner`, `two_hexagon_intervals`, `two_hexagons_outside`. The same two programs accept them, also on a local machine on 27 December 2026. |
+| All general theorems together | On 27 December 2026 all twenty-seven theorems in `Theory.lean` passed both kernels on a local machine at commit b0bc0f3, again not in a public run. The full build was not repeated there. It also includes the twenty-seven values in `Optima.lean`. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all twenty-seven. This is evidence about the statements, not a proof. |
 | Cross-check by other AI models | On 27 December 2026 two models (GPT and Gemini) compared the statements, the picture data and the text, each without seeing the other's work. They found no fault in the statements or the data. They found mistakes in the explanations, which are corrected. This is not a proof and not an outside review. |
 | Review by a mathematician outside the project | Not done. |
