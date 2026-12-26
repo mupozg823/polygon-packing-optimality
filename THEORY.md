@@ -200,8 +200,9 @@ Lean: `Theory.hexagons_in_rectangle` and `Theory.hexagons_in_higher_rectangle`, 
 For *n* = 2 both limits in (a) are the true ends. This part is proved in words only, not in Lean. The formula gives the width 5 − *H*/√3.
 
 - Below 5√3 − 6: for 2 ≤ *H* < 5√3 − 6 two hexagons that stand on a corner side by side need only the width 2√3, and 2√3 < 5 − *H*/√3 says exactly that *H* < 5√3 − 6.
-- Above 7√3/4: turn the first hexagon by a small angle θ and keep it against the left wall and the floor. The second one is its image under a half turn about the centre of the rectangle. The two face each other with parallel sides, and a line separates them as soon as
-  the rectangle has the width *w*(θ) = 2 cos θ + [√3 − (*H* − √3 cos θ − sin θ)·sin(30° + θ)]/cos(30° + θ). Here *w*(0) = 5 − *H*/√3 and *w*′(0) = (4/3)(7√3/4 − *H*). For *H* > 7√3/4 this is negative, so a small turn makes the packing narrower.
+- Above 7√3/4: fix a height with 7√3/4 < *H* < 2√3. Turn the first hexagon by a small angle θ ≥ 0, in radians, and keep it against the left wall and the floor. The second one is its image under a half turn about the centre of the rectangle. The two face each other with parallel sides, and a line in that direction separates them if
+  the rectangle has the width *w*(θ) = 2 cos θ + [√3 − (*H* − √3 cos θ − sin θ)·sin(π/6 + θ)]/cos(π/6 + θ). At θ = 0 the centres are 3 − *H*/√3 > 1 apart across and *H* − √3 > 0 apart in height, so both hexagons are inside the four walls. Along the two facing sides the centres are 2*H*/√3 − 3 apart, which lies between 1/2 and 1. The sides have length 1, so they touch along a segment of positive length.
+  All these inequalities are strict, so they still hold for every small enough θ > 0. Now *w*(0) = 5 − *H*/√3, and the right derivative is *w*′(0+) = (7√3 − 4*H*)/3 < 0. So a small turn makes the packing narrower. How small it has to be depends on *H*, and we do not claim that *w*(θ) is the width of a packing for *H* ≥ 2√3.
 
 For
 *n* ≥ 3 the upper end is 15√3/8, by Theorem 10 below. We do not know the true lower end.
