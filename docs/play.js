@@ -61,7 +61,7 @@ const weigh = (d, g, x, y) => { let t = 0; for (const [u, v, w] of d.points) if 
 let S, run = 0;
 const plain = d => d.points.every(p => p[2] === d.points[0][2] && p[2] >= d.need); // one pin is enough
 const num = (x, k = 3) => (Math.round(x*10**k)/10**k).toFixed(k); // every rounded number goes to the nearest decimal and is shown with ≈
-const about = (x, k = 3) => Math.abs(x-num(x, k)) < 1e-9 ? `${+num(x, k)}` : `≈ ${num(x, k)}`;
+const about = (x, k = 3) => Math.abs(x-num(x, k)) < 1e-9 ? `${+num(x, k)}` : `≈\u00a0${num(x, k)}`;
 function ratio(p, q) { // the exact fraction, then its decimals
   let a = p, b = q; while (b) [a, b] = [b, a%b]; p /= a; q /= a; const t = about(p/q);
   return q === 1 ? `${p}` : q < 1000 ? `${p}/${q} ${t[0] === '≈' ? t : `= ${t}`}` : t;
@@ -168,7 +168,8 @@ function strip() { // values computed in advance by tools/angles.py
   const {d, k} = S, svg = $('#strip'), L = (window.ANGLES?.[k] || {at: []}).at, N = L.length, per = PERIOD[d.piece], one = plain(d) ? d.points[0][2]/d.need : 1; svg.replaceChildren(); $('#angles').hidden = !N; S.strip = null; if (!N) return;
   const w = Math.min(BOX.w, Math.max(320, svg.parentNode.clientWidth)); svg.setAttribute('viewBox', `0 0 ${w} ${BOX.h}`);
   const v = L.map(p => p ? p[0]/one : NaN), low = d.zones ? d.low/d.need : 1, top = Math.max(1.5, ...v.filter(t => t))*1.08, floor = d.zones ? 0.6 : 0.8, X = a => BOX.l+(w-BOX.l-BOX.r)*a/per, Y = t => BOX.t+(BOX.h-BOX.t-BOX.b)*(1-(Math.min(top, t)-floor)/(top-floor));
-  const line = (t, c) => { el('line', {x1: BOX.l, x2: w-BOX.r, y1: Y(t), y2: Y(t), class: c}, svg); el('text', {x: BOX.l-6, y: Y(t)+4, 'text-anchor': 'end'}, svg).textContent = t === 1 ? '1' : num(t).slice(1); };
+  const near = d.zones && Y(low)-Y(1) < 14 ? (14-Y(low)+Y(1))/2 : 0; // keep the two labels apart
+  const line = (t, c) => { el('line', {x1: BOX.l, x2: w-BOX.r, y1: Y(t), y2: Y(t), class: c}, svg); el('text', {x: BOX.l-6, y: Y(t)+4+(t === 1 ? -near : near), 'text-anchor': 'end'}, svg).textContent = t === 1 ? '1' : num(t).slice(1); };
   const x = i => X(per*i/N).toFixed(1), runs = []; v.forEach((t, i) => { if (t) { if (!v[i-1]) runs.push([i]); runs.at(-1)[1] = i+1; } }); // no curve where the piece does not fit
   const along = ([a, b]) => v.slice(a, b).map((t, i) => `${i ? 'H' : 'M'}${x(a+i)}${i ? 'V' : ' '}${Y(t).toFixed(1)}`).join('')+`H${x(b)}`;
   el('path', {d: runs.map(r => `${along(r)}V${Y(floor)}H${x(r[0])}Z`).join(''), class: 'under'}, svg); line(1, 'need'); el('path', {d: runs.map(along).join(''), class: 'curve'}, svg); if (d.zones) line(low, 'low');
