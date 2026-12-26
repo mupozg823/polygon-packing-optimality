@@ -7,6 +7,8 @@ const list = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and 
 const deg = a => `${+(a*180/Math.PI).toFixed(1)}°`.replace('-', '−');
 const choices = (id, rows, go) => { const s = $(id), all = [...$('#problem').options]; rows.forEach(k => s.append(new Option(all.find(o => o.value === k).textContent, k))); s.onchange = () => go(s.value); return s; };
 
+const print = (svg, u, least = 11) => Math.max(u, least*svg.viewBox.baseVal.width/svg.clientWidth); // the size of a number in the drawing, never below 11 pixels
+
 // ---------- one piece ----------
 let K;
 function readCells(k) { // the numbers are a+b√d
@@ -44,11 +46,11 @@ function openCells(k) {
   el('polygon', {points: pts(p.d.outline), fill: 'var(--tray)'}, svg); K.room = el('g', {}, svg); el('polygon', {points: pts(p.d.outline), fill: 'none', stroke: 'var(--edge)', 'stroke-width': .06*size, 'stroke-linejoin': 'round'}, svg);
   K.piece = el('g', {class: 'one', tabindex: 0, role: 'application', 'aria-label': `${ONE[p.d.piece] || p.d.piece}. Arrow keys move it, Q and E turn it.`}, svg); K.body = el('polygon', {fill: INK[p.d.piece], stroke: INK[p.d.piece], 'stroke-width': .03*size, 'stroke-linejoin': 'round'}, K.piece); K.marks = el('g', {'pointer-events': 'none'}, svg); K.lines = el('g', {'pointer-events': 'none'}, svg);
   K.dot = el('circle', {r: .045*size, fill: 'var(--ink)', 'pointer-events': 'none'}, svg);
-  const near = Math.min(...p.sites.flatMap((q, i) => p.sites.slice(i+1).map(o => Math.hypot(q[0]-o[0], q[1]-o[1])))), r = Math.min(.13*size, .45*near), beside = r < .09*size; // pins close together are small, with the number next to them
+  const near = Math.min(...p.sites.flatMap((q, i) => p.sites.slice(i+1).map(o => Math.hypot(q[0]-o[0], q[1]-o[1])))), font = print(svg, .17*size), want = .77*font, r = Math.min(want, .45*near), beside = r < .7*want; // pins close together are small, with the number next to them
   K.pin = p.sites.map(([x, y], j) => {
     let u = 0, v = 0; if (beside) { for (const [e, f] of p.sites) { const o = Math.hypot(x-e, y-f); if (o && o < .5*size) { u += (x-e)/o; v += (y-f)/o; } } const o = Math.hypot(u, v); [u, v] = o > .1 ? [u/o, v/o] : [0, 1]; }
-    const c = el('circle', {cx: x, cy: -y, r, stroke: '#131b2b', 'stroke-width': .27*r, 'pointer-events': 'none'}, svg), off = r+.12*size;
-    el('text', {x: x+u*off, y: -y-v*off+.06*size, 'text-anchor': 'middle', 'font-size': .17*size, 'font-weight': 700, fill: beside ? 'var(--ink)' : '#131b2b', 'pointer-events': 'none'}, svg).textContent = j+1; return c;
+    const c = el('circle', {cx: x, cy: -y, r, stroke: '#131b2b', 'stroke-width': .27*r, 'pointer-events': 'none'}, svg), off = r+.7*font;
+    el('text', {x: x+u*off, y: -y-v*off+.35*font, 'text-anchor': 'middle', 'font-size': font, 'font-weight': 700, fill: beside ? 'var(--ink)' : '#131b2b', 'pointer-events': 'none'}, svg).textContent = j+1; return c;
   });
   drag(K.piece, q => { const o = [K.x-q[0], K.y-q[1]]; return r => moveCell(r[0]+o[0], r[1]+o[1]); }, svg, () => K.piece.focus({preventScroll: true}));
   K.piece.onkeydown = e => { const f = e.shiftKey ? .01 : .05, m = {ArrowLeft: [-f, 0], ArrowRight: [f, 0], ArrowUp: [0, f], ArrowDown: [0, -f]}[e.key], r = {q: 2, e: -2}[e.key.toLowerCase()]; if (e.ctrlKey || e.metaKey || e.altKey || !(m || r)) return; e.preventDefault(); if (m) moveCell(K.x+m[0], K.y+m[1]); else turnCell(K.a+r*Math.PI/180); };
@@ -88,7 +90,8 @@ function drawCell() {
   const P = PACK.piece[d.piece], named = j => K.edges.findIndex(([x, y, h]) => [P[j], P[(j+1)%P.length]].every(p => Math.abs(x*p[0]+y*p[1]-h) < 1e-6*Math.max(1, h))); // Lean numbers the sides in its own order
   const V = put(K, turned(P, a)); K.body.setAttribute('points', pts(V)); K.body.setAttribute('fill-opacity', clear ? .3 : .12);
   for (const [e, n] of sides) { const j = P.findIndex((_, j) => named(j) === e), p = V[j], q = V[(j+1)%V.length]; el('line', {x1: p[0], y1: -p[1], x2: q[0], y2: -q[1], stroke: HUES[n], 'stroke-width': .08*size, 'stroke-linecap': 'round'}, K.marks); }
-  if (s.outs.length || !clear) V.forEach((_, j) => { const m = [0, 1].map(i => 1.1*(V[j][i]+V[(j+1)%V.length][i])/2-.1*[K.x, K.y][i]); el('text', {x: m[0], y: -m[1]+.045*size, 'text-anchor': 'middle', 'font-size': .13*size, fill: 'var(--ink)'}, K.marks).textContent = named(j)+1; });
+  const small = print($('#cells'), .13*size), busy = new Set([...s.outs.map(o => o[1]), ...sides.map(q => q[0]), ...(s.q > 2 ? [s.q-3] : [])]); // where the drawing is small, only the sides this case is about
+  if (busy.size) V.forEach((_, j) => { if (small > .131*size && !busy.has(named(j))) return; const m = [0, 1].map(i => (1+.77*small)*(V[j][i]+V[(j+1)%V.length][i])/2-.77*small*[K.x, K.y][i]); el('text', {x: m[0], y: -m[1]+.35*small, 'text-anchor': 'middle', 'font-size': small, fill: 'var(--ink)'}, K.marks).textContent = named(j)+1; });
   K.dot.setAttribute('cx', K.x); K.dot.setAttribute('cy', -K.y);
   K.pin.forEach((e, j) => e.setAttribute('fill', s.ins.includes(j) ? 'var(--hit)' : '#fff'));
   $('#cellstep').value = i+1; $('#cellturn').value = a*180/Math.PI; $('#cellno').textContent = `${i+1} of ${steps.length}`; $('#cellstep').setAttribute('aria-valuetext', `case ${i+1} of ${steps.length}`); $('#cellprev').disabled = !i; $('#cellnext').disabled = i === steps.length-1;
@@ -110,12 +113,12 @@ function openZones(k) {
   $('#zonestep').max = z.length; $('#zonesum').textContent = `There are ${Math.round(ways).toLocaleString('en')} ways to put ${WORD[d.n]} centres into the ${m} zones. ${two} cases of two centres rule out all but ${z.length-two} of them, and Lean goes through those one by one.`; goZones(0);
 }
 function goZones(i) {
-  const {d, size, z, two} = G; G.i = i = Math.max(0, Math.min(z.length-1, i)); const [c, X] = z[i], n = c.length, Q = X.map(([x, y, a]) => put({x, y}, turned(PACK.piece[d.piece], a)));
+  const {d, size, z, two} = G; G.i = i = Math.max(0, Math.min(z.length-1, i)); const font = print($('#zones'), .19*size), [c, X] = z[i], n = c.length, Q = X.map(([x, y, a]) => put({x, y}, turned(PACK.piece[d.piece], a)));
   G.zone.forEach((e, j) => e.setAttribute('class', 'zone'+(c.includes(j) ? ' on' : '')));
-  G.all.replaceChildren(); G.name.replaceChildren(); Q.forEach((q, j) => { el('polygon', {points: pts(q), fill: INK[d.piece], 'fill-opacity': .72, stroke: 'var(--seam)', 'stroke-width': .03*size, 'stroke-linejoin': 'round'}, G.all); el('circle', {cx: X[j][0], cy: -X[j][1], r: .15*size, fill: '#fff', stroke: '#131b2b', 'stroke-width': .03*size}, G.name); el('text', {x: X[j][0], y: -X[j][1]+.065*size, 'text-anchor': 'middle', 'font-size': .19*size, 'font-weight': 700, fill: '#131b2b'}, G.name).textContent = j+1; });
+  G.all.replaceChildren(); G.name.replaceChildren(); Q.forEach((q, j) => { el('polygon', {points: pts(q), fill: INK[d.piece], 'fill-opacity': .72, stroke: 'var(--seam)', 'stroke-width': .03*size, 'stroke-linejoin': 'round'}, G.all); el('circle', {cx: X[j][0], cy: -X[j][1], r: .79*font, fill: '#fff', stroke: '#131b2b', 'stroke-width': .16*font}, G.name); el('text', {x: X[j][0], y: -X[j][1]+.35*font, 'text-anchor': 'middle', 'font-size': font, 'font-weight': 700, fill: '#131b2b'}, G.name).textContent = j+1; });
   const pairs = []; Q.forEach((p, u) => Q.forEach((q, v) => { if (u < v) { const o = clip(p, q); if (o.length && area(o) > 2e-5) pairs.push([u+1, v+1, o]); } })); crossed(G.over, pairs.map(p => p[2]));
   for (const [,, o] of pairs) if (area(o) < .05*size*size) { const m = middle(o); el('circle', {cx: m[0], cy: -m[1], r: .2*size, fill: 'none', stroke: RED, 'stroke-width': .035*size}, G.over); } // a ring where the overlap is hard to see
-  $('#zonesaid').textContent = n === 2 ? 'Two centres here are too close. The pieces always overlap.' : pairs.length ? `No pair is ruled out here, but ${WORD[n]} pieces do not fit. Overlapping: ${pairs.map(p => `${p[0]} and ${p[1]}`).join(', ')}.` : `At size s ${WORD[n]} pieces just fit here.`;
+  $('#zonesaid').textContent = n === 2 ? 'Two centres here are too close. The pieces always overlap.' : pairs.length ? `At size s no pair is ruled out here, but ${WORD[n]} pieces do not fit in these zones at these turns. Overlapping: ${pairs.map(p => `${p[0]} and ${p[1]}`).join(', ')}.` : `At size s ${WORD[n]} pieces just fit in these zones.`;
   $('#zonewhy').textContent = pairs.length ? 'The drawing is the smallest overlap we found.' : 'Lean shows that with room around all the pieces two of them would overlap.';
   $('#zoneturn').textContent = `Allowed turns: ${c.map((j, q) => `piece ${q+1} from ${deg(d.zones[j][4])} to ${deg(d.zones[j][5])}`).join(', ')}.`;
   $('#zonestep').value = i+1; $('#zoneno').textContent = `${i+1} of ${z.length}`; $('#zonestep').setAttribute('aria-valuetext', `case ${i+1} of ${z.length}`); $('#zoneprev').disabled = !i; $('#zonenext').disabled = i === z.length-1;
@@ -126,3 +129,4 @@ $('#zonestep').oninput = e => goZones(e.target.value-1); $('#zoneprev').onclick 
 const follow = () => { const k = location.hash.slice(1); if (Object.hasOwn(CHECKS.cells, k)) { $('#cellrow').value = k; openCells(k); } if (Object.hasOwn(CHECKS.zones, k)) { $('#zonerow').value = k; openZones(k); } };
 { const size = k => CHECKS.cells[k].arcs.join('').length, k = Object.keys(CHECKS.cells).sort((x, y) => size(x)-size(y))[0]; $('#cellrow').value = k; openCells(k); } // start with the shortest
  openZones(Object.keys(CHECKS.zones)[0]); follow(); addEventListener('hashchange', follow);
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; const {i, a} = K; openCells(K.k); K.a = a; goCase(i); goZones(G.i); });

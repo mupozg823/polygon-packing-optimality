@@ -70,7 +70,7 @@ pre{background:var(--field);padding:1rem 1.2rem;overflow-x:auto;border-radius:6p
 .ledger u{position:absolute;top:1.5rem;bottom:.3rem;border-left:2px dashed var(--ink);text-decoration:none}.ledger s{position:absolute;bottom:100%;left:0;transform:translateX(-50%);text-decoration:none;font-weight:700;line-height:1.3;white-space:nowrap}
 #allsaid{font-weight:700;margin:0 0 .4rem;min-height:3.2em}.does{display:flex;flex-wrap:wrap;gap:.6rem}.do{padding:.55rem 1rem;border:1.5px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--page);font-weight:700;cursor:pointer}.quiet{background:none;color:var(--ink)}
 .one,.turner{cursor:grab;touch-action:none;outline:none}.one:active,.turner:active{cursor:grabbing}.one.picked polygon{stroke:var(--ink)}.one:focus-visible polygon{stroke:var(--link);stroke-width:.1}
-.cell{fill:var(--link);fill-opacity:.2;stroke:var(--page)}.cell.chosen{fill:var(--hit);fill-opacity:.85}#cellsum,#zonesum{margin-top:.6rem}.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;margin-bottom:.9rem}.stepper button{padding:.4rem .8rem;border:1.5px solid var(--ink);border-radius:6px;background:none;font-weight:700;cursor:pointer}.stepper button:disabled{opacity:.4;cursor:default}.toy .stepno{margin:.9rem 0 .25rem}.toy .verdict{font-weight:700;margin:0 0 .4rem}.tell{min-height:7.5rem}#cases h3{margin:1.8rem 0 .4rem;font-size:1.55rem}#cases .text{margin:0 0 .4rem}#cases .toy{align-items:start}#cases .panel{padding-top:1rem}#cellwhere{margin-top:.6rem;min-height:4.4em}
+.cell{fill:var(--link);fill-opacity:.2;stroke:var(--page)}.cell.chosen{fill:var(--hit);fill-opacity:.85}#cellsum,#zonesum{margin-top:.6rem}.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;margin-bottom:.9rem}.stepper button{padding:.4rem .8rem;border:1.5px solid var(--ink);border-radius:6px;background:none;font-weight:700;cursor:pointer}.stepper button:disabled{opacity:.4;cursor:default}.toy .stepno{margin:.9rem 0 .25rem}.toy .verdict{font-weight:700;margin:0 0 .4rem}.tell{min-height:7.5rem}#cases h3{margin:1.8rem 0 .4rem;font-size:1.55rem}#cases .text{margin:0 0 .4rem}#cases .toy{align-items:start}#cases .panel{padding-top:1rem}#cases .pickone{margin:.8rem 0 .2rem}#cellwhere{margin-top:.6rem;min-height:4.4em}
 #celllines{list-style:none;margin:0 0 .5rem;padding:0;font-size:.95rem;line-height:1.4}#celllines li{border-left:.3rem solid var(--c);padding-left:.6rem;margin-bottom:.25rem}
 footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 @media (max-width:56rem){.two{grid-template-columns:1fr}.two svg{max-width:18rem}.slim svg{max-width:13rem}.toy{grid-template-columns:1fr}table,tbody,tr,th,td{display:block;width:auto}td{border:0;padding-top:0}th{padding-bottom:.2rem}}
@@ -129,23 +129,23 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <p class="text">A computer cannot try every place and angle one at a time, so the proof cuts them into finitely many cases and settles each as a whole. Here you can step through them. The drawing shows one angle at a time and is only an illustration. The proof is the Lean code.</p>
 <h3>One piece and the pins</h3>
 <p class="text">Each blue area holds the centres that belong to one case. Drag the piece, or step through the cases.</p>
+<p class="pickone"><label class="field" for="cellrow">Problem, for the proofs short enough to show</label><select id="cellrow"></select></p>
 <div class="toy">
 <div class="stage"><svg id="cells" role="group" aria-label="A container with numbered pins and the centres that each case allows"></svg>
 <p class="field stepno">Case <span id="cellno"></span></p><div class="stepper"><button type="button" id="cellprev" aria-label="Previous case of one piece">Back</button><input id="cellstep" type="range" min="1" step="1" value="1" aria-label="Case of one piece"><button type="button" id="cellnext" aria-label="Next case of one piece">Next</button></div>
 <div class="tell"><p class="verdict" id="cellsaid" role="status"></p><ul id="celllines"></ul></div></div>
 <div class="panel">
-<label class="field" for="cellrow">Problem, for the proofs short enough to show</label><select id="cellrow"></select>
 <p class="small" id="cellsum"></p>
 <label class="field" for="cellturn">Turn: <span id="cellangle"></span></label><input id="cellturn" type="range" min="0" step="0.1" value="0">
 <p class="small" id="cellwhere"></p></div></div>
 <h3>Four centres in the zones</h3>
-<p class="text">In four problems the weights only show that every centre is in a zone and turned within its limits. The rest is about pieces that get in each other’s way.</p>
+<p class="text">In four problems the weights only show that every centre is in a zone and turned within its limits. The rest is about pieces that get in each other’s way. The container is drawn at size s, where four pieces fit in some of these cases, but only just.</p>
+<p class="pickone"><label class="field" for="zonerow">Problem</label><select id="zonerow"></select></p>
 <div class="toy">
 <div class="stage"><svg id="zones" role="img" aria-labelledby="zonesaid"></svg>
 <p class="field stepno">Case <span id="zoneno"></span></p><div class="stepper"><button type="button" id="zoneprev" aria-label="Previous case of the zones">Back</button><input id="zonestep" type="range" min="1" step="1" value="1" aria-label="Case of the zones"><button type="button" id="zonenext" aria-label="Next case of the zones">Next</button></div>
 <div class="tell"><p class="verdict" id="zonesaid" role="status"></p><p class="small" id="zonewhy"></p></div></div>
 <div class="panel">
-<label class="field" for="zonerow">Problem</label><select id="zonerow"></select>
 <p class="small" id="zonesum"></p>
 <p class="small" id="zoneturn"></p></div></div>
 </section>
