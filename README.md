@@ -123,11 +123,19 @@ repository adds is the proof that they are optimal. The same table is in [`data/
 - **Hexagons in a rectangle, any number of them.** Here there are two zigzags. For heights from 5√3 − 6 to 7√3/4 and *n* ≥ 2 the least width is
   (*n* − 1)(3 − *H*/√3) + 2. For heights from (12 − 3√3)/2 up to, but not including, 2√3 and *n* ≥ 1 it is √3((*n* − 1)(4 − *H*) + 1). They give 4 and 6 hexagons in a 2:1 rectangle a second time.
   Lean: [`hexagons_in_rectangle`](Theory.lean#L261), [`hexagons_in_higher_rectangle`](Theory.lean#L266), [`hexagons_in_domino`](Theory.lean#L270).
+- **Three or more hexagons.** For *n* ≥ 3 the first of these formulas holds up to the height 15√3/8. Above that, up to 13/4, a zigzag whose first and last hexagon are turned a little is the narrowest packing.
+  This settles 5 hexagons in a 2:1 rectangle: the least height is the least value of an explicit function of the angle, and it lies between 3.2487102 and 3.2487103. Yanis Gomes found this packing (October 2026).
+  Lean: [`flat_hexagons_end`](Theory.lean#L292), [`hexagons_with_turned_ends`](Theory.lean#L288), [`five_hexagons_in_domino`](Theory.lean#L300).
+- **Pentagons in a rectangle, any number of them.** Let φ be the golden ratio. For heights from √5φ²/(1 + tan 54°) ≈ 2.463 to φ³ sin 36° ≈ 2.490 and *n* ≥ 2 the least width is (*n* − 1)(φ³ − *H* tan 54°) + φ.
+  For *n* ≥ 3 this holds from the height 2.26 on. It gives 4 and 5 pentagons in a 2:1 rectangle a second time.
+  Lean: [`pentagons_in_rectangle`](Theory.lean#L305), [`three_pentagons_in_rectangle`](Theory.lean#L309), [`pentagons_in_domino`](Theory.lean#L313).
+- **Two pentagons.** The smallest regular hexagon that holds two regular pentagons of side 1 has side √(5 + 2√5)/2 ≈ 1.538842. The smallest regular octagon has side √(2 − √2)·√(5 + 2√5)/2 ≈ 1.177778.
+  Both follow from a bound by the least width of the piece. Lean: [`two_pieces_strip`](Theory.lean#L350), [`two_pentagons_in_hexagon`](Theory.lean#L355), [`two_pentagons_in_octagon`](Theory.lean#L365).
 - **When weighted points cannot work.** Suppose *m* copies of the piece have room to spare in the container and no point lies in more than *k* ≥ 1 of
   them. If *m* ≥ *nk*, no points and weights can have both properties used below: a total less than *n*, and weight at least 1 under every copy with room to spare. Proofs that use more than these two facts are not excluded.
   Lean: [`no_weight_proof`](Theory.lean#L103).
 
-In Lean these rows hold *n* + 1 or *n* + 2 pieces, so that *n* can be any natural number. The step they share, for any convex piece, is [`chain_exact`](Theory.lean#L234).
+In Lean these rows hold *n* + 1, *n* + 2 or *n* + 3 pieces, so that *n* can be any natural number. The step they share, for any convex piece, is [`chain_exact`](Theory.lean#L234).
 
 We do not claim that these are new. Others stated the equivalence for two pieces in November 2026, and two unit squares in a disc already had a Lean proof.
 [`THEORY.md`](THEORY.md) names the sources.
@@ -136,10 +144,10 @@ We do not claim that these are new. Others stated the equivalence for two pieces
 
 | | |
 |---|---|
-| **Proved in Lean** | The twenty-seven smallest sizes in the table, and the fourteen statements in `Theory.lean`. The formulas for any number of pieces are proved only for the heights given with them. |
-| **Computed, not proved** | The rows for decagons and dodecagons, and those for hexagons and octagons, in [the last table of section 5](THEORY.md#5-one-row-of-points-an-exact-value-for-every-number-of-pieces) of `THEORY.md`. (The row for squares agrees with a Lean theorem by others, named there.) The search with octagons at height 3.657 there. On the web page, the curve over all angles, the coloured maps and the lightest places found. |
+| **Proved in Lean** | The twenty-seven smallest sizes in the table, and the twenty-three statements in `Theory.lean`. The formulas for any number of pieces are proved only for the heights given with them. |
+| **Computed, not proved** | The rows for decagons and dodecagons, and those for hexagons and octagons, in [the last table of section 5](THEORY.md#5-one-row-of-points-an-exact-value-for-every-number-of-pieces) of `THEORY.md`. (The row for squares agrees with a Lean theorem by others, named there.) The searches with octagons at height 3.657 and with pentagons below height 2.26 there. That two pieces fit in the general family of [section 2](THEORY.md#2-two-pieces), apart from the two pentagon cases above. On the web page, the curve over all angles, the coloured maps and the lightest places found. |
 | **Rounded** | Every decimal after ≈. The theorems are about the exact expressions. |
-| **No proof here** | 5 hexagons, and 7 or more octagons, in a 2:1 rectangle. The heights outside the ranges above, apart from the rows of the table. |
+| **No proof here** | 7 or more octagons in a 2:1 rectangle. The heights outside the ranges above, apart from the rows of the table. |
 | **Found by others** | The packings, and so the sizes in the table. Our part is the proof that no smaller size works. |
 
 ## How a proof works

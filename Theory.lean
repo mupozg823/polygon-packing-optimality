@@ -279,12 +279,12 @@ theorem hexagons_in_domino : IsLeast {s : ℝ | Fits 4 hexagon (dom s)} (22-11*�
     push_cast; linear_combination (-(210/71))*hr
 
 /-- The place of the second hexagon behind a first one turned by `θ`: how far its centre is from the wall when the first one touches the wall and the floor
-and the second one lies flat at the ceiling and touches the first. -/
+and the second one lies flat at the ceiling with a corner on the line through the upper right side of the first. This line separates the two. They need not touch. -/
 theorem def_tip (H θ : ℝ) : Rows.Tips.tip H θ = Real.cos θ + (√3+(√3*Real.cos θ+Real.sin θ)
     -(H-√3/2-(√3*Real.cos θ+Real.sin θ)/2)*(Real.cos θ+√3*Real.sin θ))/(√3*Real.cos θ-Real.sin θ) := rfl
 
 /-- **Three or more hexagons in a rectangle, up to height 13/4.** From `7√3/4` on, `n + 3` regular hexagons of side 1 fit into width `L` exactly when they fit
-in a zigzag whose first and last hexagon are turned by one angle `θ` between 0° and 30° and whose other hexagons lie flat. -/
+in a zigzag whose other hexagons lie flat and whose first and last one are turned by one angle `θ` between 0° and 30°, in opposite directions if the number of hexagons is odd and in the same direction if it is even. -/
 theorem hexagons_with_turned_ends (n : ℕ) {H L : ℝ} (h1 : 7*√3/4 ≤ H) (h2 : H ≤ 13/4) :
     Fits (n+3) hexagon (Rows.rect L H) ↔ ∃ θ ∈ Set.Icc 0 (Real.pi/6), 2*Rows.Tips.tip H θ + n*(3-H/√3) ≤ L := Rows.Tips.hexagons_tips n h1 h2
 

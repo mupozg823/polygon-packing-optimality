@@ -493,7 +493,7 @@ theorem pack {n : ℕ} {c s H D X L : ℝ} (hu : c^2+s^2 = 1) (hs : 0 ≤ s) (hc
 
 /-! ## The exact width -/
 
-/-- How far from the wall the centre of the second hexagon can stand when the first one is turned by θ: the first touches the wall and the floor, the second lies flat at the ceiling and touches the first. -/
+/-- How far from the wall the centre of the second hexagon can stand when the first one is turned by θ: the first touches the wall and the floor, the second lies flat at the ceiling with a corner on the line through the upper right side of the first. This line separates the two. They need not touch: see H = 7√3/4 and θ = 30°. -/
 noncomputable def tip (H θ : ℝ) : ℝ := cos θ + (√3+(√3*cos θ+sin θ)-(H-√3/2-(√3*cos θ+sin θ)/2)*(cos θ+√3*sin θ))/(√3*cos θ-sin θ)
 
 theorem angle {θ : ℝ} (h : θ ∈ Icc 0 (π/6)) : 0 ≤ sin θ ∧ √3*sin θ ≤ cos θ ∧ 1 ≤ √3*cos θ-sin θ ∧ cos θ^2+sin θ^2 = 1 := by

@@ -72,6 +72,27 @@ Center as trivial. The case *a* = *b* = 1 already has a Lean proof in [vltanh/le
 ([Theorem 5.1](https://github.com/vltanh/lean4-squares-in-circles/blob/main/docs/proof/05-two.md), September 2026), which also shows that the packing is
 unique. The theorem is here because it covers all side lengths at once.
 
+**A bound from the width.** This one is about the Euclidean plane. Let *K* be convex with an interior, let *R* ≥ 0, and let *B* be symmetric about 0 with no point farther than *R* from 0. If two copies of *K* fit in *B*, then *R* is at least the least width of *K*,
+the smallest distance between two parallel lines with *K* between them. Indeed, by Theorem 2 one copy fits without having 0 in its interior. A line through 0 has this copy on one side, and no point of *B* is farther than *R* from this line.
+
+Lean: `Theory.two_pieces_strip`.
+
+**Two pentagons.** The least width of a regular pentagon of side 1 is its height √(5 + 2√5)/2 ≈ 1.5388. The pieces have side 1. They may be turned and reflected freely and may touch, but their interiors must not meet. *s* is the side of the container. A regular hexagon of side *s* has circumradius *s*, and a regular octagon of side *s* has circumradius *s*/√(2 − √2). So two pentagons need
+at least
+
+| Container | Least side | ≈ |
+|---|---|---|
+| regular hexagon | √(5 + 2√5)/2 | 1.538842 |
+| regular octagon | √(2 − √2)·√(5 + 2√5)/2 | 1.177778 |
+
+and these sizes are enough: one pentagon stands on a line through the centre and its top is a corner of the container. The other one is its image under a half turn.
+
+Lean: `Theory.two_pentagons_in_hexagon`, `Theory.two_pentagons_in_octagon`.
+
+The same picture gives a candidate for every regular *n*-gon with odd *n* in a regular *m*-gon with even *m* > *n*: the side sin(π/*m*)/tan(π/(2*n*)). Only the two cases in the table are proved in Lean. For the others the two claims have different support.
+That nothing smaller works follows from the bound above and the known fact that the least width of a regular *n*-gon of side 1 with odd *n* is its height 1/(2·tan(π/(2*n*))). That the pieces fit is not proved. We checked it only in
+floating point, for odd *n* from 3 to 15 and even *m* up to 400.
+
 ## 3. When weights cannot work
 
 The search for weights is a linear program, and its dual gives a certificate of failure.
@@ -177,15 +198,14 @@ the width of the turned hexagon. In (b) a segment around the centre is not enoug
 Lean: `Theory.hexagons_in_rectangle` and `Theory.hexagons_in_higher_rectangle`, with the details in [`Rows/Hexagon.lean`](Rows/Hexagon.lean).
 
 For *n* = 2 both limits in (a) are the true ends. Just below 5√3 − 6 two hexagons that stand on a corner side by side are narrower. Just above 7√3/4 turning both flat hexagons a little by the same angle is. For
-*n* ≥ 3 we do not know the true ends.
+*n* ≥ 3 the upper end is 15√3/8, by Theorem 10 below. We do not know the true lower end.
 
 In a 2:1 rectangle, (a) covers 4 hexagons and (b) covers 6 (`Theory.hexagons_in_domino`), a second proof of two more values in the table. At *H* = 2√3 two flat hexagons
 fit on top of each other, so (b) cannot go further. For 3 hexagons in a 2:1 rectangle the formula in (a) gives the
 listed value 2.5359, but the height is outside its range. That value is proved with a certificate (`hexindom3`).
 
 For 5 hexagons the formula fails. It would give 3.2487113. If the first and the last hexagon are turned by about 0.17° in opposite directions, height 3.2487103 is enough, and
-[Friedman's list](https://erich-friedman.github.io/packing/hexindom/) has 3.24870+, found by Yanis Gomes in October 2026. So the formula in (a) does not hold everywhere between the two ranges. We have no proof of
-the least height for 5.
+[Friedman's list](https://erich-friedman.github.io/packing/hexindom/) has 3.24870+, found by Yanis Gomes in October 2026. Theorem 10 below settles this case.
 
 **The rule behind both.** The two zigzags are one construction. Take a convex piece *K* in the strip of height *H* and look at its *middle chord*, the segment in which it meets the line at
 half height. Turn the piece by half a turn about the right end of this segment, turn the result about its right end, and go on. The chords then lie end to end along the line. The strip is mapped to itself.
@@ -218,7 +238,80 @@ The lower ends are exact: at a smaller height the piece cannot stand so that its
 | decagon | 1 + √5 to 3.565 | *nb*, *b* ≈ 3.078 |
 | dodecagon | 2 + √3 to 4.355 | *n*(2 + √3) |
 
-We have not found Theorems 6 to 8 in earlier work, in a short search on 26 December 2026. The same question for equal circles in a strip is
+**Theorem 9.** Let √5φ²/(1 + tan 54°) ≤ *H* ≤ φ³·sin 36° and *n* ≥ 2, where φ = (1 + √5)/2. The least width of a rectangle of height *H* that holds *n* regular
+pentagons of side 1 is (*n* − 1)(φ³ − *H*·tan 54°) + φ.
+
+The range is from about 2.463452 to about 2.489898. The packing is the chain of Theorem 8: pentagons alternately on the floor and, upside down, at the ceiling, each touching the next along a sloping side.
+
+*Proof outline.* A pentagon standing on a side has a middle chord of length *D* = φ³ − *H*·tan 54° and is φ wide. The upper limit on *H* says exactly that 2*D* ≥ φ, so pentagons
+two steps apart do not overlap. For the lower bound use Theorem 5 at half height with δ = *D* and *e* = (*D* + φ)/2. Reflections in the two axes of the rectangle leave turns by 0° ≤ θ ≤ 18°.
+The segment runs from *e* to the left of the rightmost corner to *e* to the right of the leftmost corner. Its length is 2*e* − φ cos θ ≥ *D*. What remains is that its two ends lie in the pentagon:
+five inequalities in θ, one for each side. One of them is an equality at θ = 0° for every *H*, and also at θ = 18° for the least *H*.
+
+For *n* = 2 the lower limit *H*₀ is the true end. This part is proved in words only, not in Lean. Let *H* be a little less than *H*₀. Turn a pentagon by 18° so that a side lies flat against the right wall, and stand it on the floor. The second one is its image
+under a half turn about the left end of its middle chord. The two need only the width *D* + φ − 4*g*(*H*₀ − *H*)/φ with *g* = (2φ − 1)·sin 36°/5, which is less than *D* + φ.
+
+Lean: `Theory.pentagons_in_rectangle`, with the details in `Rows/Pentagon.lean`.
+
+**Three or more pentagons.** For *n* ≥ 3 the formula of Theorem 9 holds on the longer range 2.26 ≤ *H* ≤ φ³·sin 36°.
+
+*Proof outline.* Put *D* = φ³ − *H*·tan 54°. Below the range of Theorem 9 a pentagon with a side flat against the side wall no longer reaches (*D* + φ)/2 far at half height, so one piece at a time is not enough. Every piece is higher than *H*/2, so it has points above and below the line at half height.
+Hence two pieces lie side by side: a line separates them, and it is not level, so at every height one is to the left of the other. In each piece choose a segment of length *D* at half height, with middle μ. The segments do not overlap, so
+the middles are at least *D* apart. The key step is that μ is at least *D* + φ/2 away from a side wall whenever another piece stands between. Every piece except the leftmost satisfies this on the left, and every piece except the rightmost on the right.
+So *n* − 2 middles lie in an interval of length *L* − 2*D* − φ and are *D* apart, which gives *L* ≥ (*n* − 1)*D* + φ.
+
+For the key step let *u* be the amount by which *H* is below the range of Theorem 9, and look at the second piece. Reflections in the two axes of the rectangle bring it to a turn by 0° ≤ θ ≤ 18°. Let its lowest corner then be *v* above the floor.
+If sin θ ≥ 0.6*u* or *v* ≥ 0.3*u* − sin θ/2, it contains a segment of length *D* + 2*u*·tan 18° at half height, and a piece at the wall reaches at half height at least (*D* + φ)/2 − *u*·tan 18° far. Take for μ the middle of the longer segment.
+Otherwise the second piece is nearly upright and nearly on the floor. Then μ is ε·sin θ/2 to the right of its centre, where ε = 1, or ε = −1 if the reflections exchanged left and right.
+The first piece can be on either side. It is measured at the height of the outermost corner of the second piece on that side, and there it reaches far enough.
+Every condition says that a point lies in a pentagon. It is linear in *H* and in the height of the piece, so only the ends of the ranges matter, and there it is an inequality in θ alone.
+
+The limit 2.26 is where this proof stops. We do not know where the formula begins to hold. A numerical search at a few heights between 2.14 and 2.24 found nothing narrower than the formula
+at the sampled heights from 2.19 on for 3, 4 and 5 pentagons, and at 2.20, 2.22 and 2.24 for 7. It found something narrower at 2.18 for 3, 4 and 7 pentagons and at 2.1775 for 5. It does not say what happens between the sampled heights.
+
+In a 2:1 rectangle Theorem 9 covers 5 pentagons and this range covers 4, a second proof of two values in the table.
+
+Lean: `Theory.three_pentagons_in_rectangle`, `Theory.pentagons_in_domino`, with the details in `Rows/PentagonLow.lean`.
+
+**Theorem 10.** Let 7√3/4 ≤ *H* ≤ 13/4 and *n* ≥ 3. Put *d* = 3 − *H*/√3, and for an angle θ from 0° to 30°
+
+*t*(θ) = cos θ + [√3/2 + cos(30° − θ) − (*H* − √3/2 − cos(30° − θ))·sin(30° + θ)] / cos(30° + θ).
+
+The least width of a rectangle of height *H* that holds *n* regular hexagons of side 1 is 2*M* + (*n* − 3)*d*, where *M* is the least value of *t*.
+
+The range is from about 3.031 to 3.25. The packing is the zigzag of Theorem 7 (a) with one change: the first and the last hexagon are turned by the angle θ at which *t* is least, in opposite directions when *n* is odd
+and in the same direction when *n* is even. The number *t*(θ) is the distance from the wall to the centre of the second hexagon when the first one touches the wall and the floor, and the second lies flat at the ceiling with a corner on the line through the upper right side of the first.
+This line separates the two, so their interiors do not meet. They need not touch: for *H* = 7√3/4 and θ = 30° a strip of width 3(2 − √3)/4 ≈ 0.201 lies between them. At θ = 0 it is 1 + *d*, and then the width is that of Theorem 7 (a).
+
+**Corollary.** For *n* ≥ 3 and 5√3 − 6 ≤ *H* ≤ 13/4 the formula (*n* − 1)*d* + 2 of Theorem 7 (a) gives the least width exactly when *H* ≤ 15√3/8 ≈ 3.2476.
+
+The number 15√3/8 is where the derivative of *t* at θ = 0, which is (2/√3)(15/4 − 2*H*/√3), changes its sign.
+
+*Proof outline.* Every hexagon in the rectangle meets the middle line in a segment of length at least *d*. Mark one piece of length *d* in it and call its middle the mark of the hexagon. Two hexagons are separated by a line, and this line is not level, because both hexagons
+have points above and below the middle line. So one of the two lies to the left of the other at every height, and their marks are at least *d* apart. The key lemma says that the marks can be chosen so that the mark of every hexagon with
+another one to its left is at least *M* from the left wall, and the same holds on the right. Leave out the hexagon with the first mark and the one with the last. The other *n* − 2 marks lie between *M* and *L* − *M* and
+are *d* apart, so *L* ≥ 2*M* + (*n* − 3)*d*.
+
+The key lemma is about two hexagons only. Let θ₂ be the turn of the second one from lying flat, between −30° and 30°. If |sin θ₂| ≥ 0.17, which is a little less than 10°, its chord is so much longer than *d* that a longer segment can be marked, and this makes up for what the first one can gain.
+If |sin θ₂| ≤ 0.17 and its centre is at most 0.17 above or below the middle line, the discs inside the two hexagons are enough. If |sin θ₂| ≤ 0.17 and its centre is farther from the middle line, it is enough to look at the first hexagon on the floor or at the ceiling, and at the second one
+with its centre 0.17 from the middle line or touching the floor or the ceiling. The discs settle the first of these two places. For the other one, in each of the few ways in which a corner of one hexagon can meet a side of the other, an inequality in the two angles remains. We do not write these out here.
+Lean checks the three cases in [`Rows/HexagonPair.lean`](Rows/HexagonPair.lean#L908-L949).
+
+**Five hexagons in a 2:1 rectangle.** Here the width is twice the height *s*. For 7√3/4 ≤ *s* ≤ 13/4 Theorem 10 says that five hexagons fit exactly when *s* ≥ *f*(θ) for some θ from 0° to 30°, with
+
+*f*(θ) = ((cos θ + 3)*a* + (√3 + √3 cos θ + sin θ)(1 + *b*/2)) / ((1 + 1/√3)*a* + *b*), *a* = √3 cos θ − sin θ, *b* = cos θ + √3 sin θ.
+
+Let *m* be the least value of *f* on these angles. Lean proves 3.2487102 < *m* < 3.2487103. So *m* is in the range of Theorem 10, and five hexagons fit at the height *m*. They do not fit at a height *s* < *m*. If they did, they would also fit in the 2:1 rectangle of height *s*′ = max(*s*, 7√3/4), which is at least as large.
+Then *s*′ ≥ *f*(θ) ≥ *m* for some θ, but *s*′ < *m*. So *m* is the least height.
+
+A numerical minimisation gives *m* ≈ 3.248710274875 at θ ≈ 0.1714°. Lean proves only the two bounds above. The packing is not ours:
+[Friedman's list](https://erich-friedman.github.io/packing/hexindom/) has 3.24870+, found by Yanis Gomes in October 2026.
+
+We do not know what happens between 13/4 and the lower end (12 − 3√3)/2 ≈ 3.402 of Theorem 7 (b), and for *n* ≥ 3 we do not know the true lower end of Theorem 7 (a).
+
+Lean: `Theory.hexagons_with_turned_ends`, `Theory.flat_hexagons_end`, `Theory.five_hexagons_in_domino`, with the details in `Rows/HexagonTips.lean` and `Rows/HexagonPair.lean`.
+
+We have not found Theorems 6 to 10 in earlier work, in short searches on 26 and 27 December 2026. The same question for equal circles in a strip is
 older. Points at half height have been used for unit squares in a low strip (see section 6). Füredi (1991) calls the narrowest strips trivial and settles the next range of widths.
 
 ## 6. Earlier work and what differs here
@@ -254,6 +347,6 @@ Full references are in [`references.bib`](references.bib).
 - The certificates treat few pieces and grow quickly with *n*. Section 5 treats every *n*, but only for some heights.
 - The other half of the duality in section 3 is not formalised here. It holds for finite families by linear programming duality. For the infinite
   set of all placements it needs care, because compactness is not given for free. The copies with room to spare do not form a closed set.
-- Theorem 6 ends at the height (5 + 3√2)/2. For octagons in a 2:1 rectangle this leaves *n* ≥ 7 open here. Theorem 7 leaves a gap between its two ranges, and 5 hexagons in a 2:1 rectangle lie in it.
+- Theorem 6 ends at the height (5 + 3√2)/2. For octagons in a 2:1 rectangle this leaves *n* ≥ 7 open here. Between the heights 13/4 and (12 − 3√3)/2 we have no formula for hexagons, and the lower ends for three or more hexagons or pentagons are not known.
 - Theorem 2 needs a symmetric container. We have no equally simple criterion for two pieces in a triangle, a pentagon or an L.
 - No mathematician outside the project has reviewed this page.
