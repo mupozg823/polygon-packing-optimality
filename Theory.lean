@@ -4,7 +4,9 @@ import Pack2.Defs3
 import Rows.Chain
 import Rows.Octagon
 import Rows.Hexagon
+import Rows.HexagonTips
 import Rows.Pentagon
+import Rows.TwoPieces
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
@@ -276,6 +278,28 @@ theorem hexagons_in_domino : IsLeast {s : ℝ | Fits 4 hexagon (dom s)} (22-11*�
   · refine Rows.Hexagon.high_ratio 5 (q := 2) (by norm_num) ?_ (by linarith) (by linarith)
     push_cast; linear_combination (-(210/71))*hr
 
+/-- The place of the second hexagon behind a first one turned by `θ`: how far its centre is from the wall when the first one touches the wall and the floor
+and the second one lies flat at the ceiling and touches the first. -/
+theorem def_tip (H θ : ℝ) : Rows.Tips.tip H θ = Real.cos θ + (√3+(√3*Real.cos θ+Real.sin θ)
+    -(H-√3/2-(√3*Real.cos θ+Real.sin θ)/2)*(Real.cos θ+√3*Real.sin θ))/(√3*Real.cos θ-Real.sin θ) := rfl
+
+/-- **Three or more hexagons in a rectangle, up to height 13/4.** From `7√3/4` on, `n + 3` regular hexagons of side 1 fit into width `L` exactly when they fit
+in a zigzag whose first and last hexagon are turned by one angle `θ` between 0° and 30° and whose other hexagons lie flat. -/
+theorem hexagons_with_turned_ends (n : ℕ) {H L : ℝ} (h1 : 7*√3/4 ≤ H) (h2 : H ≤ 13/4) :
+    Fits (n+3) hexagon (Rows.rect L H) ↔ ∃ θ ∈ Set.Icc 0 (Real.pi/6), 2*Rows.Tips.tip H θ + n*(3-H/√3) ≤ L := Rows.Tips.hexagons_tips n h1 h2
+
+/-- For three or more hexagons the formula of `hexagons_in_rectangle` holds up to the height `15√3/8` and fails above it, up to 13/4. -/
+theorem flat_hexagons_end (n : ℕ) {H : ℝ} (h1 : 5*√3-6 ≤ H) (h2 : H ≤ 13/4) :
+    IsLeast {L : ℝ | Fits (n+3) hexagon (Rows.rect L H)} ((n+2)*(3-H/√3) + 2) ↔ H ≤ 15*√3/8 := Rows.Tips.hexagons_flat_iff n h1 h2
+
+/-- The height of the 2:1 rectangle around five hexagons whose first and last one are turned by `θ`. -/
+theorem def_five (θ : ℝ) : Rows.Tips.five θ = ((Real.cos θ+3)*(√3*Real.cos θ-Real.sin θ) + (√3+√3*Real.cos θ+Real.sin θ)*(1+(Real.cos θ+√3*Real.sin θ)/2))
+    / ((1+1/√3)*(√3*Real.cos θ-Real.sin θ) + (Real.cos θ+√3*Real.sin θ)) := rfl
+
+/-- **Five hexagons in a 2:1 rectangle.** The least height is the least value of `five`. It lies between 3.2487102 and 3.2487103. -/
+theorem five_hexagons_in_domino : ∃ θ ∈ Set.Icc 0 (Real.pi/6), (∀ φ ∈ Set.Icc 0 (Real.pi/6), Rows.Tips.five θ ≤ Rows.Tips.five φ) ∧
+    IsLeast {s : ℝ | Fits 5 hexagon (dom s)} (Rows.Tips.five θ) ∧ 3.2487102 < Rows.Tips.five θ ∧ Rows.Tips.five θ < 3.2487103 := Rows.Tips.five_hexagons
+
 /-- **Pentagons in a rectangle.** `φ` is the golden ratio. For every height `H` with `√5φ²/(1+tan 54°) ≤ H ≤ φ³·sin 36°`, the least width that holds `n + 2` regular
 pentagons of side 1 is `(n+1)*(φ³-H·tan 54°) + φ`. -/
 theorem pentagons_in_rectangle (n : ℕ) {H : ℝ} (h1 : √5*Real.goldenRatio^2/(1+Real.tan (3*Real.pi/10)) ≤ H) (h2 : H ≤ Real.goldenRatio^3*Real.sin (Real.pi/5)) :
@@ -305,6 +329,32 @@ theorem pentagons_in_domino : IsLeast {s : ℝ | Fits 5 pentagon (dom s)} ((-105
     have := mul_le_mul a2.le r2.le (by linarith) (by norm_num)
     linarith
 
+/-- **A bound for two pieces.** Let `K` be convex with an interior and let `B` be symmetric about 0 and reach at most `R` from 0. If two copies of `K` fit in `B`, then `K` fits
+in a strip of height `R`. So `R` is at least the least width of `K`. -/
+theorem two_pieces_strip {K B : Set ℂ} (hK : Convex ℝ K) (ne : (interior K).Nonempty) (hB : ∀ x ∈ B, -x ∈ B) {R : ℝ} (R0 : 0 ≤ R) (hR : ∀ z ∈ B, z.re^2+z.im^2 ≤ R^2)
+    (h : Fits 2 K B) : ∃ g : ℂ ≃ᵢ ℂ, ∀ z ∈ g '' K, 0 ≤ z.im ∧ z.im ≤ R :=
+  Rows.Two.strip (fun f => by simpa using hK.affine_image (f.toRealAffineIsometryEquiv.toAffineEquiv : ℂ →ᵃ[ℝ] ℂ)) ne R0 hR ((two_pieces hK hB).1 h)
+
+/-- Two regular pentagons in a regular hexagon. -/
+theorem two_pentagons_in_hexagon : IsLeast {s : ℝ | Fits 2 pentagon (hex s)} (√(5+2*√5)/2) := by
+  have sym : ∀ s : ℝ, ∀ x ∈ hex s, -x ∈ hex s := by
+    rintro s x ⟨h1, h2, h3⟩
+    refine ⟨by simpa using h1, ?_, ?_⟩
+    · rw [Complex.neg_re, Complex.neg_im, show √3 * -x.re + -x.im = -(√3*x.re+x.im) by ring, abs_neg]; exact h2
+    · rw [Complex.neg_re, Complex.neg_im, show √3 * -x.re - -x.im = -(√3*x.re-x.im) by ring, abs_neg]; exact h3
+  rw [Rows.Two.tall]
+  exact ⟨(two_pieces Rows.Two.pentagon_convex (sym _)).2 Rows.Two.hexagon_case.1, fun s hs => Rows.Two.hexagon_case.2 s ((two_pieces Rows.Two.pentagon_convex (sym s)).1 hs)⟩
+
+/-- Two regular pentagons in a regular octagon. -/
+theorem two_pentagons_in_octagon : IsLeast {s : ℝ | Fits 2 pentagon (oct s)} (√(2-√2)*(√(5+2*√5)/2)) := by
+  have sym : ∀ s : ℝ, ∀ x ∈ oct s, -x ∈ oct s := by
+    rintro s x ⟨h1, h2, h3, h4⟩
+    refine ⟨by simpa using h1, by simpa using h2, ?_, ?_⟩
+    · rw [Complex.neg_re, Complex.neg_im, show -x.re + -x.im = -(x.re+x.im) by ring, abs_neg]; exact h3
+    · rw [Complex.neg_re, Complex.neg_im, show -x.re - -x.im = -(x.re-x.im) by ring, abs_neg]; exact h4
+  rw [Rows.Two.tall]
+  exact ⟨(two_pieces Rows.Two.pentagon_convex (sym _)).2 Rows.Two.octagon_case.1, fun s hs => Rows.Two.octagon_case.2 s ((two_pieces Rows.Two.pentagon_convex (sym s)).1 hs)⟩
+
 /-- info: 'Theory.two_pieces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms two_pieces
 /-- info: 'Theory.weights_cannot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -333,8 +383,20 @@ theorem pentagons_in_domino : IsLeast {s : ℝ | Fits 5 pentagon (dom s)} ((-105
 #guard_msgs in #print axioms hexagons_in_higher_rectangle
 /-- info: 'Theory.hexagons_in_domino' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms hexagons_in_domino
+/-- info: 'Theory.hexagons_with_turned_ends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms hexagons_with_turned_ends
+/-- info: 'Theory.flat_hexagons_end' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms flat_hexagons_end
+/-- info: 'Theory.five_hexagons_in_domino' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms five_hexagons_in_domino
 /-- info: 'Theory.pentagons_in_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms pentagons_in_rectangle
 /-- info: 'Theory.pentagons_in_domino' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms pentagons_in_domino
+/-- info: 'Theory.two_pieces_strip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms two_pieces_strip
+/-- info: 'Theory.two_pentagons_in_hexagon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms two_pentagons_in_hexagon
+/-- info: 'Theory.two_pentagons_in_octagon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms two_pentagons_in_octagon
 end Theory
