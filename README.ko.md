@@ -110,8 +110,8 @@ python3 tools/check_numbers.py      # 간단한 수치 시험(numpy 필요)
 
 ## 어디까지 확인했나
 
-- Lean은 증명을 만든 기기에서 정리 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. 처음 열아홉 개는 GitHub의 기기에서도 통과했다. 12월 26일에 더한 여덟 개(`hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`, `hexinoct4`, `octinhex4`, `octintri4`, `penintan4`)는 다음 공개 실행부터 함께 검사한다.
-- Rust로 따로 만든 검사기 `nanoda`도 처음 열아홉 개를 모두 받아들였다. 새 여덟 개 가운데 `hexinsqu3`은 만든 기기에서 이 검사를 통과했고, 나머지 일곱 개는 아직 거치지 않았다. 두 검사가 모두 통과한 [공개 실행](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51835369714)을 볼 수 있다. 정리마다 걸린 시간과 파일 크기는 [`data/costs.csv`](data/costs.csv)에 있다.
+- Lean은 증명을 만든 기기에서 정리 스물일곱 개를 모두 받아들였다. 표준 공리 셋만 쓰고 `sorry`와 `native_decide`는 없다. 12월 26일에 더한 여덟 개(`hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`, `hexinoct4`, `octinhex4`, `octintri4`, `penintan4`)를 포함해 모두 GitHub의 기기에서도 통과했다.
+- Rust로 따로 만든 검사기 `nanoda`도 스물일곱 개를 모두 받아들였다. 두 검사가 모두 통과한 [공개 실행](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953)을 볼 수 있다. 처음 열아홉 개의 검사 시간과 파일 크기는 [`data/costs.csv`](data/costs.csv)에 있다.
 - 높이 *H*가 11/3 이상 (5 + 3√2)/2 이하인 직사각형에서는 정팔각형이 몇 개든 가장 작은 너비가 (*n* − 1)(3 + 2√2 − *H*) + 1 + √2임을 정리 하나로 증명했다. 인증서를 쓰지 않으며, 표의 2:1 직사각형 속 4·5·6개가 여기서도 나온다.
 - [`THEORY.md`](THEORY.md)의 일반 정리 아홉 개도 같은 공개 실행에서 두 검사를 모두 통과했다.
 - 외부 수학자의 심사는 아직 받지 않았다.

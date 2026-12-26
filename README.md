@@ -1,6 +1,6 @@
 # Twenty-seven containers that cannot get any smaller
 
-[Public build: the first nineteen values and nine general theorems passed, each with two independent kernels](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51835369714). Eight more values were added on 26 December 2026; [what has been checked so far](#state-of-the-work)
+[Public build: all twenty-seven values and nine general theorems passed, each with two independent kernels](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953). [What has been checked so far](#state-of-the-work)
 
 How small can a container be and still hold *n* equal polygons, turned as you like and without overlap? This repository answers twenty-seven such
 questions exactly. Each answer is a theorem in Lean 4: the packing fits at size *s*, and at no smaller size does any packing fit.
@@ -157,8 +157,8 @@ You need not trust the certificates or the programs that found them.
 <!-- state -->
 | Check | State on 26 December 2026 |
 |---|---|
-| Lean build | All twenty-seven pass on the machine where they were written. The first nineteen also pass on GitHub's machines. The eight added on 26 December (`hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`, `hexinoct4`, `octinhex4`, `octintri4`, `penintan4`) are part of the next public run. |
-| Second kernel | `nanoda` accepts the first nineteen in the same [public run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51835369714). Of the eight new ones it has accepted `hexinsqu3`, on the machine where it was written; it has not yet checked the other seven. |
+| Lean build | All twenty-seven pass on the machine where they were written. They also pass on GitHub's machines, in this [public run](https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51856146953), with the eight added on 26 December (`hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`, `hexinoct4`, `octinhex4`, `octintri4`, `penintan4`). |
+| Second kernel | `nanoda` accepts all twenty-seven in the same run. |
 | General theorems | The same run accepts all nine statements in `Theory.lean` with both kernels. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all twenty-seven. This is evidence about the statements, not a proof. |
 | Review by a mathematician outside the project | Not done. |
