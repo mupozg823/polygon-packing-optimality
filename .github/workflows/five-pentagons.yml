@@ -1,0 +1,22 @@
+name: Five pentagons
+
+on:
+  push:
+    branches: [main]
+    paths: ['five-pentagons/**', 'tools/pictures/**', 'docs/more.js', '.github/workflows/five-pentagons.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Exact check of the proof for five pentagons in a square
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: cd five-pentagons && sha256sum -c SHA256SUMS
+      - run: python3 -IBS five-pentagons/verify.py
+      - name: The web page uses the numbers of this proof
+        run: python3 -B tools/pictures/more.py && git diff --exit-code docs/more.js

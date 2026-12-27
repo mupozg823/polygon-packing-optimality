@@ -114,7 +114,7 @@
 - **원판 속 직사각형 두 개.** 0 < *b* ≤ *a*이면 *a* × *b* 직사각형 두 개를 담는 가장 작은 원판의 반지름은 √((*a*/2)² + *b*²)이다. Lean: [`two_rectangles_in_disc`](Theory.lean#L141)
 - **직사각형 속 정팔각형, 몇 개든.** 높이 *H*가 11/3 이상 (5 + 3√2)/2 이하이면 정팔각형 *n* ≥ 1개의 가장 작은 너비는 (*n* − 1)(3 + 2√2 − *H*) + 1 + √2이다. 인증서를 쓰지 않으며, 표의 2:1 직사각형 속 4·5·6개가 여기서도 나온다. Lean: [`octagons_in_rectangle`](Theory.lean#L246), [`octagons_in_domino`](Theory.lean#L254)
 - **직사각형 속 정육각형, 몇 개든.** 같은 꼴의 식이 두 개다. *H*가 5√3 − 6 이상 7√3/4 이하이고 *n* ≥ 2이면 (*n* − 1)(3 − *H*/√3) + 2이고, (12 − 3√3)/2 이상 2√3 미만이고 *n* ≥ 1이면 √3((*n* − 1)(4 − *H*) + 1)이다. 표의 2:1 직사각형 속 4개와 6개가 여기서도 나온다. Lean: [`hexagons_in_rectangle`](Theory.lean#L262), [`hexagons_in_higher_rectangle`](Theory.lean#L267), [`hexagons_in_domino`](Theory.lean#L271)
-- **정육각형 두 개.** *n* = 2이면 두 식은 5 − *H*/√3과 √3(5 − *H*)이고, 식이 맞는 높이를 모두 안다. 첫 식이 가장 작은 너비인 높이는 정확히 5√3 − 6 ≤ *H* ≤ 7√3/4와 외딴 두 높이 √3, 5√3 − 3이다. 둘째 식은 정확히 13/4 ≤ *H* < 2√3과 외딴 높이 4이다. 위의 범위보다 길다. 두 구간 모두 더 넓힐 수 없다. Lean: [`two_flat_hexagons`](Theory.lean#L306), [`two_hexagons_on_corner`](Theory.lean#L311), [`two_hexagon_intervals`](Theory.lean#L314), [`two_hexagons_outside`](Theory.lean#L320)
+- **정육각형 두 개.** *n* = 2이면 두 식은 5 − *H*/√3과 √3(5 − *H*)이고, 식이 맞는 높이를 모두 안다. 첫 식이 가장 작은 너비인 높이는 정확히 5√3 − 6 ≤ *H* ≤ 7√3/4와 외딴 두 높이 √3, 5√3 − 3이다. 둘째 식은 정확히 13/4 ≤ *H* < 2√3과 외딴 높이 4이다. 위의 범위보다 길다. 두 구간 모두 더 넓힐 수 없다. [웹에서 보기](https://mupozg823.github.io/polygon-packing-optimality/#pairs). Lean: [`two_flat_hexagons`](Theory.lean#L306), [`two_hexagons_on_corner`](Theory.lean#L311), [`two_hexagon_intervals`](Theory.lean#L314), [`two_hexagons_outside`](Theory.lean#L320)
 - **정육각형 세 개 이상.** *n* ≥ 3이면 위의 첫 식은 높이 5√3 − 6부터 15√3/8까지 성립한다. 그보다 높고 13/4 이하이면 첫 조각과 마지막 조각을 조금 돌린 지그재그가 가장 좁다. 이것으로 2:1 직사각형 속 5개도 풀린다. 가장 작은 높이는 각도의 식 하나가 갖는 최솟값이고 3.2487102와 3.2487103 사이에 있다. 이 배치는 Yanis Gomes가 찾았다(2026년 10월). Lean: [`flat_hexagons_end`](Theory.lean#L293), [`hexagons_with_turned_ends`](Theory.lean#L289), [`five_hexagons_in_domino`](Theory.lean#L301)
 - **직사각형 속 정오각형, 몇 개든.** φ를 황금비라 하자. *H*가 √5φ²/(1 + tan 54°) ≈ 2.463 이상 φ³ sin 36° ≈ 2.490 이하이고 *n* ≥ 2이면 가장 작은 너비는 (*n* − 1)(φ³ − *H* tan 54°) + φ이다. *n* ≥ 3이면 높이 2.26부터 φ³ sin 36°까지 성립한다. 표의 2:1 직사각형 속 4개와 5개가 여기서도 나온다. Lean: [`pentagons_in_rectangle`](Theory.lean#L327), [`three_pentagons_in_rectangle`](Theory.lean#L331), [`pentagons_in_domino`](Theory.lean#L335)
 - **정오각형 두 개.** 한 변이 1인 정오각형 두 개를 담는 가장 작은 정육각형의 변은 √(5 + 2√5)/2 ≈ 1.538842이고, 가장 작은 정팔각형의 변은 √(2 − √2)·√(5 + 2√5)/2 ≈ 1.177778이다. 둘 다 조각의 가장 좁은 폭으로 얻는 하계에서 나온다. Lean: [`two_pieces_strip`](Theory.lean#L372), [`two_pentagons_in_hexagon`](Theory.lean#L377), [`two_pentagons_in_octagon`](Theory.lean#L387)
@@ -128,9 +128,37 @@
 |---|---|
 | **Lean으로 증명한 것** | 표의 가장 작은 크기 스물일곱 개와 `Theory.lean`의 정리 스물일곱 개. 조각이 몇 개든 쓰는 식은 함께 적은 높이에서만 증명했다. |
 | **셈으로만 확인한 것** | `THEORY.md` [5절의 마지막 표](THEORY.md#5-one-row-of-points-an-exact-value-for-every-number-of-pieces)에 있는 정육각형, 정팔각형, 정십각형, 정십이각형 줄. 같은 표의 정사각형 줄은 다른 사람의 Lean 정리와 맞고, 출처를 그 글에 적었다. 같은 절에서 정팔각형을 높이 3.657에, 정오각형을 2.26보다 낮은 높이에 넣어 본 탐색. [2절](THEORY.md#2-two-pieces)의 일반적인 두 조각 배치가 들어간다는 것(위의 정오각형 두 경우는 빼고). 소개 쪽의 각도 곡선, 색칠한 지도, 가장 가벼운 자리. |
+| **말로 증명하고 Python 프로그램으로 확인한 것** | [정오각형 다섯 개](#정사각형-속-정오각형-다섯-개)를 담는 가장 작은 정사각형. |
 | **반올림한 것** | ≈ 뒤와 「소수」 칸의 수. 정리는 정확한 식에 대한 것이다. |
 | **여기에 증명이 없는 것** | 2:1 직사각형 속 정팔각형 7개 이상. 위에 적은 범위 밖의 높이(표에 있는 줄은 빼고). |
 | **다른 사람이 찾은 것** | 배치, 곧 표에 적힌 크기. 여기서 더한 것은 그보다 작게는 안 된다는 증명이다. |
+
+## 정사각형 속 정오각형 다섯 개
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/five-pentagons-ko-dark.svg">
+  <img alt="그림 세 칸: 정오각형 다섯 개의 배치, 중심이 있을 칸, 가운데 중심의 모든 자리를 막는 네 구역" src="docs/figures/five-pentagons-ko-light.svg">
+</picture>
+
+셋째 그림은 최소보다 1% 작은 정사각형에서 노란 칸을 키운 것이고, 가운데 조각의 각도는 하나로 정했다. 네 구역은 구석마다 막는 가운데 중심의 자리이고, 합치면 칸을 모두 덮는다. 증명은 모든 각도를 다룬다.
+
+한 변이 1인 정오각형 다섯 개를 담는 가장 작은 정사각형의 변은
+
+$$S=\frac{29+15\sqrt5}{4}-(6+3\sqrt5)\cos18^\circ\approx3.549034755$$
+
+이다. **이 증명은 Lean 증명이 아니고** `nanoda`로 검사하지도 않았다. 말로 쓴 논증이고, 유한한 경우는 Python 프로그램이 정확한 산술로 확인한다. 위 표의 스물일곱 값에도 들지 않는다.
+
+- **먼저 알려진 것:** 다섯 개가 들어간다는 사실. Jonathan Viquerat이 2026년 4월에 찾은 배치가 [Friedman의 목록](https://erich-friedman.github.io/packing/peninsqu/) 5번에 3.54903+로 실려 있다. [MinMax Arena P86, *n* = 5](https://minmaxarena.com/en/problems/pentagons-in-square/p86-n5-v1)에 2026년 12월 27일 현재 실린 답안은 근호로 적은 좌표이고 *S*를 정확히 이룬다. 그 식을 누가 언제 처음 올렸는지는 모른다. 우리가 그린 배치는 Friedman 목록의 그림과 맞지만, 그 목록에는 대조할 좌표가 없다.
+- **여기서 더한 것:** 위치와 다섯 조각의 회전을 저마다 마음대로 골라도 더 작은 정사각형에는 들어가지 않는다는 증명.
+- **주장하지 않는 것:** 가장 먼저 나온 증명이라는 것. 2026년 12월 27일까지 찾아본 곳에서는 앞선 증명을 찾지 못했다. [Berthold 등](https://arxiv.org/abs/2605.04850)은 부동소수로 셈하는 프로그램으로 작은 경우 몇 개를 풀었다고 적었는데, 어느 경우인지는 적지 않았다.
+
+[증명 읽기](five-pentagons/proof.md)([영어](PENTAGONS.md)) · [자료 안내](five-pentagons/README.md) · [웹에서 움직여 보기](https://mupozg823.github.io/polygon-packing-optimality/#five). Python 3.10 이상만 있으면 몇 초 안에 다시 확인할 수 있다.
+
+```sh
+cd five-pentagons
+sha256sum -c SHA256SUMS      # macOS에서는 shasum -a 256 -c SHA256SUMS
+python3 -IBS verify.py       # 마지막 줄이 PASS로 시작해야 한다
+```
 
 ## 증명의 원리
 
@@ -188,6 +216,7 @@ python3 tools/angles.py && python3 tools/figures.py && python3 tools/pages.py
 - 로컬 확인을 다시 하려면 `lake build Theory`를 돌린 뒤 `tools/second_kernel.sh Theory.flat_hexagons_end`를 돌린다. `Theory.lean`의 다른 정리도 이름 앞에 `Theory.`를 붙여 넣는다.
 - 간단한 수치 시험도 했다. 스물일곱 개 모두에서 배치, 변의 길이, 무작위로 놓은 조각이 정리 문장과 맞았다. 문장이 뜻대로 적혔는지 보는 시험이고 증명은 아니다.
 - 2026년 12월 27일에 다른 AI 모델 둘(GPT, Gemini)이 서로의 결과를 보지 않고 정리 문장, 그림 자료, 설명 글을 대조했다. 정리 문장과 자료에서는 흠을 찾지 못했다. 설명 글에서는 잘못을 찾았고 고쳤다. 이 대조는 증명도 외부 심사도 아니다.
+- 정사각형 속 정오각형 다섯 개는 Python 검산기가 로컬 기기에서 `PASS`로 끝났고(2026년 12월 27일), 파일이 바뀔 때마다 [공개 실행](https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/five-pentagons.yml)에서 다시 돈다. 증명을 쓰지 않은 AI 에이전트가 단계를 다시 유도해 보았고 구멍을 찾지 못했다. Lean과 `nanoda`는 이 증명을 검사하지 않았다.
 - 외부 수학자의 심사는 아직 받지 않았다.
 - 조사일인 2026년 12월 26일 기준으로 이 스물일곱 값의 앞선 증명을 찾지 못했다. 다만 [Berthold 등(2026)](https://arxiv.org/abs/2605.04850)은 부동소수로 셈하는 전역 최적화 프로그램이 정삼각형부터 정칠각형까지의 조각과 그릇에서 조각 1~2개, 그리고 5개 이하의 몇 경우에 최적성을 보였다고 적었다. 어느 경우인지는 적지 않았다. `hexinsqu3`, `hexinsqu4`, `hexinsqu5`, `hexinhex5`가 그 안에 있을 수 있다. 찾아본 곳은 Packing Center, GitHub, arXiv, Zenodo, Crossref, zbMATH 일부, Stack Exchange, MinMax Arena다. MathSciNet, 종이책, 퍼즐 잡지, Lean Zulip은 보지 못했다. 앞선 증명을 알고 있다면 이슈로 알려 달라. 출처를 적겠다.
 - 목록의 소수와 다른 줄이 하나 있다. Packing Center는 `penintan4`를 4.63338+로 적었고, 정확한 최솟값은 약 4.6333900809이다. 차이는 0.0000001만큼 작을 수 있다. 까닭은 모른다.
@@ -196,7 +225,7 @@ python3 tools/angles.py && python3 tools/figures.py && python3 tools/pages.py
 - 비슷한 문제를 Lean으로 증명한 작업으로 [wand125/square-packing](https://github.com/wand125/square-packing), [chelokot/square-packing-archive](https://github.com/chelokot/square-packing-archive), [PolyPack](https://github.com/sinkomr/PolyPack)이 있다. PolyPack은 정사각형 안의 정팔각형 2개와 5개 등을 증명한다.
 - 일반 정리도 새롭다고 하지 않는다. 두 조각 정리와 같은 동치는 2026년 11월에 다른 사람들이 먼저 적었고, 원판 속 단위 정사각형 2개는 [Lean 증명](https://github.com/vltanh/lean4-squares-in-circles)이 이미 있다. 출처는 [`THEORY.md`](THEORY.md)에 있다.
 
-같은 기준(정확한 값의 Lean 정리)에 이른 결과를 차례로 더한다.
+표에는 같은 기준(정확한 값의 Lean 정리)에 이른 결과를 차례로 더한다.
 
 ## 누가 무엇을 했나
 

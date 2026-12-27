@@ -126,7 +126,7 @@ repository adds is the proof that they are optimal. The same table is in [`data/
   (*n* − 1)(3 − *H*/√3) + 2. For heights from (12 − 3√3)/2 up to, but not including, 2√3 and *n* ≥ 1 it is √3((*n* − 1)(4 − *H*) + 1). They give 4 and 6 hexagons in a 2:1 rectangle a second time.
   Lean: [`hexagons_in_rectangle`](Theory.lean#L262), [`hexagons_in_higher_rectangle`](Theory.lean#L267), [`hexagons_in_domino`](Theory.lean#L271).
 - **Two hexagons.** For *n* = 2 the two formulas are 5 − *H*/√3 and √3(5 − *H*), and we know every height at which they are right. The first one gives the least width exactly for 5√3 − 6 ≤ *H* ≤ 7√3/4 and at the two single heights √3 and 5√3 − 3.
-  The second one does so exactly for 13/4 ≤ *H* < 2√3, a longer range than above, and at the single height 4. No larger interval will do.
+  The second one does so exactly for 13/4 ≤ *H* < 2√3, a longer range than above, and at the single height 4. No larger interval will do. [See it on the web page](https://mupozg823.github.io/polygon-packing-optimality/#pairs).
   Lean: [`two_flat_hexagons`](Theory.lean#L306), [`two_hexagons_on_corner`](Theory.lean#L311), [`two_hexagon_intervals`](Theory.lean#L314), [`two_hexagons_outside`](Theory.lean#L320).
 - **Three or more hexagons.** For *n* ≥ 3 the first of these formulas holds from the height 5√3 − 6 up to 15√3/8. Above that, up to 13/4, a zigzag whose first and last hexagon are turned a little is the narrowest packing.
   This settles 5 hexagons in a 2:1 rectangle: the least height is the least value of an explicit function of the angle, and it lies between 3.2487102 and 3.2487103. Yanis Gomes found this packing (October 2026).
@@ -152,9 +152,37 @@ We do not claim that these are new. Others stated the equivalence for two pieces
 |---|---|
 | **Proved in Lean** | The twenty-seven smallest sizes in the table, and the twenty-seven statements in `Theory.lean`. The formulas for any number of pieces are proved only for the heights given with them. |
 | **Computed, not proved** | The rows for decagons and dodecagons, and those for hexagons and octagons, in [the last table of section 5](THEORY.md#5-one-row-of-points-an-exact-value-for-every-number-of-pieces) of `THEORY.md`. (The row for squares agrees with a Lean theorem by others, named there.) The searches with octagons at height 3.657 and with pentagons below height 2.26 there. That two pieces fit in the general family of [section 2](THEORY.md#2-two-pieces), apart from the two pentagon cases above. On the web page, the curve over all angles, the coloured maps and the lightest places found. |
+| **Proved in words, checked by a Python program** | The smallest square around [five pentagons](#five-pentagons-in-a-square). |
 | **Rounded** | Every decimal after ≈. The theorems are about the exact expressions. |
 | **No proof here** | 7 or more octagons in a 2:1 rectangle. The heights outside the ranges above, apart from the rows of the table. |
 | **Found by others** | The packings, and so the sizes in the table. Our part is the proof that no smaller size works. |
+
+## Five pentagons in a square
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/five-pentagons-dark.svg">
+  <img alt="Three pictures: the packing of five pentagons, the cells for their centres, and the four regions that rule out every place for the middle centre" src="docs/figures/five-pentagons-light.svg">
+</picture>
+
+The third picture enlarges the yellow cell for a square 1% smaller than the least one, at one turn of the middle pentagon. Each of the four regions holds the middle centres that one corner rules out, and together they cover the cell. The proof treats all turns.
+
+The smallest square that holds five regular pentagons of side 1 has side
+
+$$S=\frac{29+15\sqrt5}{4}-(6+3\sqrt5)\cos18^\circ\approx3.549034755.$$
+
+**This proof is not in Lean** and was not given to `nanoda`. It is an argument in words, with a Python program that checks its finite cases in exact arithmetic. It is not one of the twenty-seven values in the table.
+
+- **Known before:** that five pentagons fit. Jonathan Viquerat's packing of April 2026 is number 5 on [Friedman's page](https://erich-friedman.github.io/packing/peninsqu/), with the side 3.54903+. The answer shown at [MinMax Arena, P86, *n* = 5](https://minmaxarena.com/en/problems/pentagons-in-square/p86-n5-v1), read on 27 December 2026, has coordinates with square roots that reach *S* exactly. We do not know who wrote those expressions or when they first appeared. Our drawing agrees with the picture on Friedman's page, but that page gives no coordinates to compare.
+- **Added here:** no smaller square works, for all positions and for all five turns chosen independently.
+- **Not claimed:** that this is the earliest proof. We have not found an earlier one in the places we searched by 27 December 2026. [Berthold and others](https://arxiv.org/abs/2605.04850) report that solvers in floating-point arithmetic settled some small cases, and do not say which.
+
+[Read the proof](PENTAGONS.md) ([Korean](five-pentagons/proof.md)) or [try it on the web page](https://mupozg823.github.io/polygon-packing-optimality/#five). To repeat the check you need Python 3.10 or later and nothing else. It takes a few seconds:
+
+```sh
+cd five-pentagons
+sha256sum -c SHA256SUMS      # on macOS: shasum -a 256 -c SHA256SUMS
+python3 -IBS verify.py       # the last line must begin with PASS
+```
 
 ## How a proof works
 
@@ -238,6 +266,7 @@ You need not trust the certificates or the programs that found them.
 | All general theorems together | On 27 December 2026 all twenty-seven theorems in `Theory.lean` passed both kernels on a local machine at commit b0bc0f3, again not in a public run. The full build was not repeated there. It also includes the twenty-seven values in `Optima.lean`. |
 | Numerical test | Packings, side lengths and random placements agree with the statements for all twenty-seven. This is evidence about the statements, not a proof. |
 | Cross-check by other AI models | On 27 December 2026 two models (GPT and Gemini) compared the statements, the picture data and the text, each without seeing the other's work. They found no fault in the statements or the data. They found mistakes in the explanations, which are corrected. This is not a proof and not an outside review. |
+| Five pentagons in a square | The Python program finishes with `PASS` on a local machine (27 December 2026) and runs [in public](https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/five-pentagons.yml) at every change. An AI agent that did not write the proof worked through its steps again and found no gap. Neither Lean nor `nanoda` has checked it. |
 | Review by a mathematician outside the project | Not done. |
 <!-- /state -->
 
@@ -270,13 +299,14 @@ One listed decimal differs from ours: the Packing Center gives 4.63338+ for `pen
 | Path | Contents |
 |---|---|
 | `Optima.lean` | Definitions, the twenty-seven statements, axiom check |
+| `five-pentagons/`, [`PENTAGONS.md`](PENTAGONS.md) | Five pentagons in a square: the proof in words, the Python program that checks it, and checksums. Not in Lean. |
 | `Theory.lean`, `Rows.lean`, `Rows/`, `THEORY.md` | General theorems, and the method in words |
 | `references.bib` | Earlier work, with identifiers |
 | `Pack2/`, `PackAudit/` | The checker, its proof of correctness, and the certificates (`D_*`, `C_*`). Comments are in Korean. |
 | `tools/` | Second kernel, numerical test, and the scripts that draw the pictures from the Lean files |
 | `docs/` | The web page |
 
-More results will be added as they reach the same standard: a Lean theorem with the exact value.
+More results will be added to the table as they reach the same standard: a Lean theorem with the exact value.
 
 ## Who did what
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>Five unit regular pentagons in the proof frame</title>
+<desc>Dots mark centres. Orange marks two point contacts and two shared edge segments.</desc>
+<rect x="20" y="20" width="600" height="600" fill="white"/>
+<polygon points="421.72159,235.46997 260.93592,183.22754 161.56492,320.00000 260.93592,456.77246 421.72159,404.53003" stroke="#19364b" stroke-width="2" fill="#a2d6ce"/>
+<circle cx="305.37599" cy="320.00000" r="4" fill="#19364b"/>
+<polygon points="567.75757,20.00000 398.69752,20.00000 346.45509,180.78566 483.22754,280.15667 620.00000,180.78566" stroke="#19364b" stroke-width="2" fill="#dfebf4"/>
+<circle cx="483.22754" cy="136.34560" r="4" fill="#19364b"/>
+<polygon points="180.78566,20.00000 20.00000,72.24243 20.00000,241.30248 180.78566,293.54491 280.15667,156.77246" stroke="#19364b" stroke-width="2" fill="#dfebf4"/>
+<circle cx="136.34560" cy="156.77246" r="4" fill="#19364b"/>
+<polygon points="180.78566,346.45509 20.00000,398.69752 20.00000,567.75757 180.78566,620.00000 280.15667,483.22754" stroke="#19364b" stroke-width="2" fill="#dfebf4"/>
+<circle cx="136.34560" cy="483.22754" r="4" fill="#19364b"/>
+<polygon points="483.22754,359.84333 346.45509,459.21434 398.69752,620.00000 567.75757,620.00000 620.00000,459.21434" stroke="#19364b" stroke-width="2" fill="#dfebf4"/>
+<circle cx="483.22754" cy="503.65440" r="4" fill="#19364b"/>
+<circle cx="421.72159" cy="235.46997" r="5" fill="#b83e1f"/>
+<path d="M 260.93592,183.22754 L 180.78566,293.54491" stroke="#b83e1f" stroke-linecap="round" stroke-width="5"/>
+<path d="M 180.78566,346.45509 L 260.93592,456.77246" stroke="#b83e1f" stroke-linecap="round" stroke-width="5"/>
+<circle cx="421.72159" cy="404.53003" r="5" fill="#b83e1f"/>
+<rect x="20" y="20" width="600" height="600" fill="none" stroke="#132c41" stroke-width="3"/></svg>

@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--page:#fff;--tray:#dfe6f1;--ink:#22304a;--soft:#55627b;--edge:#22304a;--seam:#fff;--link:#1d56bd;--hit:#ffd84d;--field:#eef2f8;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--page:#131b2b;--tray:#24314a;--ink:#eef2fa;--soft:#a9b5cb;--edge:#aebcd6;--seam:#131b2b;--link:#8fb8ff;--field:#1a2438}}
+:root{--page:#fff;--tray:#dfe6f1;--ink:#22304a;--soft:#55627b;--edge:#22304a;--seam:#fff;--link:#1d56bd;--hit:#ffd84d;--field:#eef2f8;--blue:#1d56bd;--red:#c2263d;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--page:#131b2b;--tray:#24314a;--ink:#eef2fa;--soft:#a9b5cb;--edge:#aebcd6;--seam:#131b2b;--link:#8fb8ff;--field:#1a2438;--blue:#6ea4ff;--red:#ff7d8c}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.6 "Schibsted Grotesk","Avenir Next","Segoe UI",sans-serif}
 a{color:var(--link);text-underline-offset:.18em}
@@ -75,6 +75,10 @@ pre{background:var(--field);padding:1rem 1.2rem;overflow-x:auto;border-radius:6p
 .one,.turner{cursor:grab;touch-action:none;outline:none}.one:active,.turner:active{cursor:grabbing}.one.picked polygon{stroke:var(--ink)}.one:focus-visible polygon{stroke:var(--link);stroke-width:.1}
 .cell{fill:var(--link);fill-opacity:.2;stroke:var(--page)}.cell.chosen{fill:var(--hit);fill-opacity:.85}#cellsum,#zonesum{margin-top:.6rem}.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;margin-bottom:.9rem}.stepper button{padding:.4rem .8rem;border:1.5px solid var(--ink);border-radius:6px;background:none;font-weight:700;cursor:pointer}.stepper button:disabled{opacity:.4;cursor:default}.toy .stepno{margin:.9rem 0 .25rem}.toy .verdict{font-weight:700;margin:0 0 .4rem}.tell{min-height:7.5rem}#cases h3{margin:1.8rem 0 .4rem;font-size:1.55rem}#cases .text{margin:0 0 .4rem}#cases .toy{align-items:start}#cases .panel{padding-top:1rem}#cases .pickone{margin:.8rem 0 .2rem}#cellwhere{margin-top:.6rem;min-height:4.4em}
 #celllines{list-style:none;margin:0 0 .5rem;padding:0;font-size:.95rem;line-height:1.4}#celllines li{border-left:.3rem solid var(--c);padding-left:.6rem;margin-bottom:.25rem}
+#five>.two{margin-top:2.4rem}h3.big{margin:clamp(2rem,5vw,3.6rem) 0 .5rem;font-size:1.55rem}#five .small,#pairs~.two .small{font-size:.95rem;line-height:1.45;color:var(--soft)}.verdict5{font-weight:700;min-height:3.2em;margin:0 0 .4rem}.formula5{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center;font-size:1.12rem;margin:.2rem 0 1rem}.formula5 math{font-size:1.3rem}
+#fivemap{width:min(100%,15rem);max-height:none;touch-action:pan-y;cursor:crosshair}.grab{cursor:grab;touch-action:none}.grab:active{cursor:grabbing}
+#pairchart{display:block;width:100%;touch-action:pan-y;cursor:crosshair}#pairchart text{font-size:13px;fill:var(--soft)}#pairchart .name{font-weight:700;fill:var(--ink)}.rule{stroke:var(--tray)}.formula{fill:none;stroke-width:1.5;stroke-dasharray:6 5}.proved{fill:none;stroke-width:9;stroke-linecap:butt;opacity:.75}.least{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+#pairgo{margin-bottom:2rem}#pairgo .do{padding:.4rem .8rem;font-weight:500}#pairs~.two{align-items:start}#pairsay{list-style:none;margin:0 0 1rem;padding:0}#pairsay li{border-left:.3rem solid var(--c);padding-left:.7rem;margin-bottom:.6rem;min-height:3.2em}
 footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 @media (max-width:56rem){.two{grid-template-columns:1fr}.two svg{max-width:18rem}.slim svg{max-width:13rem}.toy{grid-template-columns:1fr}table,tbody,tr,th,td{display:block;width:auto}td{border:0;padding-top:0}th{padding-bottom:.2rem}}
 </style>
@@ -83,7 +87,7 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <header class="hero"><div class="wrap">
 <h1>Twenty-seven containers that cannot get any smaller</h1>
 <p class="lead">How small can a container be and still hold a few equal polygons? For the twenty-seven problems here the exact answer is proved in Lean&nbsp;4. <a href="https://github.com/mupozg823/polygon-packing-optimality">Read the proofs on GitHub</a>, or start with the <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/README.ko.md" lang="ko" hreflang="ko" style="white-space:nowrap">한국어 안내</a>.</p>
-<p class="by">By <span lang="ko">박재석</span>. <a href="#credits">Who did what</a></p>
+<p class="by">By <span lang="ko">박재석</span>. <a href="#credits">Who did what</a>. Also on this page: <a href="#five">five pentagons in a square</a> and <a href="#pairs">two hexagons at every height</a>.</p>
 <div id="claim"><div><p id="claimof"></p><p id="claimis"></p></div><div><p id="claimsay"></p><p id="claimlean"></p></div></div>
 <div class="toy" id="tool">
 <div class="stage"><svg id="toy" role="group" aria-label="A container with pins and one piece you can move"></svg>
@@ -197,6 +201,32 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 </div>
 <!-- /gallery -->
 </section>
+<section id="five"><h2>Five pentagons in a square</h2>
+<div class="text"><p>The smallest square that holds five regular pentagons of side 1 has the side</p>
+<p class="formula5"><math><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><mn>29</mn><mo>+</mo><mn>15</mn><msqrt><mn>5</mn></msqrt></mrow><mn>4</mn></mfrac><mo>−</mo><mo stretchy="false">(</mo><mn>6</mn><mo>+</mo><mn>3</mn><msqrt><mn>5</mn></msqrt><mo stretchy="false">)</mo><mi>cos</mi><mspace width=".2em"/><mn>18°</mn></mrow></math> <span>≈ 3.549034755</span></p>
+<p>A packing of this size was known before. What is added here is the other half: no smaller square works, wherever the five are placed and however each one is turned. This proof is not in Lean. It is an argument in words with a short program that checks its finitely many cases in exact arithmetic. <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/PENTAGONS.md">Read the proof</a>, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/five-pentagons/proof.md" lang="ko" hreflang="ko">증명(한국어)</a>, or <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/five-pentagons/verify.py">the program</a>.</p></div>
+<div class="two"><svg id="fivefit" role="img" aria-label="Five pentagons in the smallest square. The middle one touches the other four, and each of those touches two walls."></svg>
+<div class="text"><h3>The square is big enough</h3>
+<p>Each outer pentagon touches two walls and the middle one. Touching places are marked in yellow. Each dashed line keeps an outer pentagon apart from the middle one. The coordinates are exact, and the program checks every wall and every pair.</p>
+<p class="small">Jonathan Viquerat’s packing of April 2026 is number 5 on <a href="https://erich-friedman.github.io/packing/peninsqu/">Friedman’s page</a>, with the side 3.54903+. The answer shown at <a href="https://minmaxarena.com/en/problems/pentagons-in-square/p86-n5-v1">MinMax Arena, P86, n = 5</a>, read on 27 December 2026, gives coordinates with square roots that reach S exactly. We do not know who wrote those expressions or when they first appeared.</p></div></div>
+<div class="two"><svg id="fivecells" role="img" aria-labelledby="casesaid"></svg>
+<div class="text"><h3>Where the five centres have to be</h3>
+<p>Suppose a smaller square worked. Its centres lie in these nine cells, and no cell is large enough for two. So the centres take five different cells, which leaves 126 choices. The program rules out 110 of them. In the other 16 one pentagon is in the middle and one is in each quarter.</p>
+<p class="field">Choice <span id="caseno"></span></p><div class="stepper"><button type="button" id="caseprev" aria-label="Previous choice of cells">Back</button><input id="casestep" type="range" min="1" step="1" value="1" aria-label="Choice of five cells"><button type="button" id="casenext" aria-label="Next choice of cells">Next</button></div>
+<p class="verdict5" id="casesaid" role="status"></p>
+<p class="small">A part is ruled out when two pentagons with centres there would have no line between them, given the walls.</p></div></div>
+<h3 class="big">One corner always fails</h3>
+<p class="text">Now the middle pentagon has to leave room in all four corners at once. Move it, turn it, and change the square. Each corner piece is pushed against its two walls and turned so that it leaves the most room.</p>
+<div class="toy"><div class="stage"><svg id="fivebox" role="img" aria-labelledby="fivesaid"></svg></div>
+<div class="panel"><p class="verdict5" id="fivesaid" role="status"></p>
+<p class="field">Places for the centre of the middle pentagon</p><svg id="fivemap" tabindex="0" role="application" aria-label="Map of the places for the centre of the middle pentagon. Arrow keys move it, with Shift in larger steps."></svg>
+<p class="small" id="fiveleft"></p>
+<label class="field" for="fivesize">Side of the square: <span id="sizefive"></span></label><input id="fivesize" type="range" min="960" max="1040" step="1" value="985">
+<label class="field" for="fiveturn">Turn of the middle pentagon: <span id="turnfive"></span></label><input id="fiveturn" type="range" min="0" max="9" step="0.1" value="0">
+<button type="button" class="do quiet" id="fiveshow">Show the packing at size S</button></div></div>
+<div class="text"><p>Each blue region holds the centres that one corner rules out. Below size S the four regions cover the map. That is the lower bound.</p>
+<p class="small">The sliders show one turn at a time and use rounded numbers, so they illustrate the proof and do not replace it. The proof treats all turns from 0° to 9° together. Every other turn is one of these after a quarter turn or a reflection of the square. For each corner only three or four directions of the dashed line matter, which makes 108 combinations. For each combination the program finds three lines that cannot all leave room, by exact arithmetic with polynomials.</p></div>
+</section>
 <section id="general"><h2>What holds in general</h2>
 <div class="two"><svg id="two" role="img" aria-labelledby="twosay"></svg>
 <div class="text"><h3>Two pieces</h3>
@@ -220,12 +250,21 @@ footer{margin-top:5rem;padding:2rem 0 3rem;background:var(--field)}
 <div class="two slim"><svg id="gap" role="img" aria-labelledby="gapsay"></svg>
 <div class="text"><p>For the first three theorems one row of points is the proof. A piece is narrowest at half height when it touches the floor or the ceiling. If at every angle it is still too wide there to fit between two neighbouring points, or between a wall and the point next to it, then every piece has a point inside it.</p>
 <p id="gapsay" role="status"></p>
-<p>For the 2:1 rectangle this gives the results for 4, 5 and 6 octagons and for 4 and 6 hexagons above a second time. <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/THEORY.md">Read the theorems and their proofs</a>, including the rule for any convex piece and one that says when the method of pins cannot work. The page also names who stated the rule for two pieces before us.</p></div></div></section>
+<p>For the 2:1 rectangle this gives the results for 4, 5 and 6 octagons and for 4 and 6 hexagons above a second time. <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/THEORY.md">Read the theorems and their proofs</a>, including the rule for any convex piece and one that says when the method of pins cannot work. The page also names who stated the rule for two pieces before us.</p></div></div>
+<h3 id="pairs" class="big">Two hexagons at every height</h3>
+<p class="text">For two hexagons the two formulas become 5 − H/√3 and √3(5 − H). The thick parts and the dots are the heights at which a formula gives the least width. Lean proves that there are no others. Move the height past an end and a narrower packing appears.</p>
+<svg id="pairchart" role="img" aria-label="Chart of the width against the height, with the two formulas and the least width for two hexagons"></svg>
+<label class="field" for="pairslide">Height: <span id="pairh"></span></label><input id="pairslide" type="range" min="0" max="1000" step="1" value="0">
+<p class="field">Go to a height in the theorems</p><div class="does" id="pairgo"></div>
+<div class="two"><svg id="pairview" role="img" aria-labelledby="pairw"></svg>
+<div class="text"><p class="verdict5" id="pairw" role="status"></p><ul id="pairsay"></ul>
+<p class="small">The black curve and the packing are computed with rounded numbers: by the theorem on two pieces it is enough to turn one hexagon and keep the centre of the rectangle, the white point, out of its inside. The heights and the statements are from Lean: <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Theory.lean#L306"><code>two_flat_hexagons</code></a>, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Theory.lean#L311"><code>two_hexagons_on_corner</code></a>, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Theory.lean#L314"><code>two_hexagon_intervals</code></a>, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Theory.lean#L320"><code>two_hexagons_outside</code></a>.</p></div></div></section>
 <section><h2>What has been checked</h2>
 <table>
 <tr><th>The proofs</th><td>Lean 4 accepts all twenty-seven. They use only its three standard axioms, with no gaps and no compiled shortcuts. <a href="https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/lean.yml">See the public build</a></td></tr>
 <tr><th>A second kernel</th><td><!-- kernel -->nanoda, a separate checker written in Rust, accepts all twenty-seven as well, in the same public run. <a href="https://github.com/mupozg823/polygon-packing-optimality/actions/runs/51892296313">See the run</a><!-- /kernel --></td></tr>
 <tr><th>The statements</th><td>One file, <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Optima.lean">Optima.lean</a>, spells out every definition and all twenty-seven claims. A separate program also tests the drawings and random placements against them.</td></tr>
+<tr><th>Five pentagons in a square</th><td>Not in Lean and not part of the twenty-seven. <a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/five-pentagons">A program in Python</a> checks the finite cases in exact arithmetic, and the steps around it are proved in words. <a href="https://github.com/mupozg823/polygon-packing-optimality/actions/workflows/five-pentagons.yml">See the public run of the program</a></td></tr>
 <tr><th>Not proved</th><td>The curves over all angles, the coloured maps and the lightest places on this page are computed with rounded numbers. They illustrate the theorems. The formulas for any number of octagons or hexagons are proved for the heights stated with them. Outside these heights we have proofs for some cases only. For three or more hexagons the formula for flat ones also holds up to the height 15√3/8 (<a href="https://github.com/mupozg823/polygon-packing-optimality/blob/main/Theory.lean#L293"><code>flat_hexagons_end</code></a>).</td></tr>
 <tr><th>Not yet done</th><td>No mathematician outside the project has reviewed this work.</td></tr>
 </table>
@@ -251,4 +290,6 @@ lake exe cache get
 <script src="general.js"></script>
 <script src="checks.js"></script>
 <script src="cases.js"></script>
+<script src="more.js"></script>
+<script src="five.js"></script>
 </body></html>
