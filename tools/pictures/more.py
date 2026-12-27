@@ -56,8 +56,8 @@ def number(t):
     assert re.fullmatch(r'[\d√*/+\-]+', t), t; return eval(re.sub(r'√(\d+)', r'sqrt(\1)', t), {'sqrt': sqrt})
 for w in two.values(): w['at'] = [number(w['from']), number(w['to']), *map(number, w['single'])]
 
-near = lambda x: round(x, 12)+0
-deep = lambda v: [deep(x) for x in v] if isinstance(v, (list, tuple)) else near(v) if isinstance(v, float) else v
+near = lambda x: round(x, 12)+0 # twelve decimals, so that every machine writes the same file
+deep = lambda v: {k: deep(x) for k, x in v.items()} if isinstance(v, dict) else [deep(x) for x in v] if isinstance(v, (list, tuple)) else near(v) if isinstance(v, float) else v
 five = {'S': S, 'T': T, 'R': R, 'r': r, 'E': E, 'lines': lines, 'pieces': [[turn(p) for p in V] for V in Q], 'middle': turn(poses[0][:2]), 'touch': touching, 'walls': walls,
         'cells': [[y/1000, Y/1000, -X/1000, -x/1000] for x, X, y, Y in cells], 'cases': cases, 'splits': total[1], 'leaves': total[0]}
 
