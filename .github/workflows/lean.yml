@@ -3,7 +3,7 @@ name: Proofs
 on:
   push:
     branches: [main]
-    paths-ignore: ['docs/**', '**.md']
+    paths-ignore: ['docs/**', '**.md', '**.cff', '**.bib', 'five-pentagons/**', '.github/workflows/five-pentagons.yml']
   workflow_dispatch:
 
 permissions:

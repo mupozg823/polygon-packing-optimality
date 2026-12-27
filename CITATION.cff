@@ -3,8 +3,10 @@ message: If you use this work, please cite it as below.
 title: "Twenty-seven containers that cannot get any smaller: exact optima for polygon packings in Lean 4"
 type: software
 authors:
-  - alias: mupozg823
-date-released: 2026-12-25
+  - family-names: 박
+    given-names: 재석
+    alias: mupozg823
+date-released: 2026-12-27
 license: Apache-2.0
 url: https://mupozg823.github.io/polygon-packing-optimality/
 repository-code: https://github.com/mupozg823/polygon-packing-optimality

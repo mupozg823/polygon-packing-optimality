@@ -7,6 +7,8 @@ questions exactly. Each answer is a theorem in Lean 4: the packing fits at size 
 
 **[Move a piece and try to miss the pins](https://mupozg823.github.io/polygon-packing-optimality/)** · [한국어](README.ko.md)
 
+Author: 박재석. [Who did what](#who-did-what)
+
 ## Follow one result to its proof
 
 Take four regular octagons in a rectangle twice as wide as high.
@@ -278,7 +280,9 @@ More results will be added as they reach the same standard: a Lean theorem with 
 
 ## Who did what
 
-A person chose the problems, the approach and the standard of checking, and directed the work. AI agents (Claude) wrote the search programs, the Lean
-code and the text under that direction. Two other models (GPT and Gemini) were asked to find faults in the claims.
+- **박재석**, the author, chose the problems, set the direction of the research and the standard of checking, and directed the work.
+- **AI agents (Claude)** wrote the search programs, the Lean code and the text under that direction.
+- **Two other models (GPT and Gemini)** were asked to find faults in the claims.
+- **The packings** were found by the people named in the table and are listed at [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/). They are not ours.
 
 Licence: [Apache 2.0](LICENSE). To cite, see [`CITATION.cff`](CITATION.cff).

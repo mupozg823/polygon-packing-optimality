@@ -2,6 +2,8 @@
 
 [English](README.md) · [직접 조각을 움직여 보기](https://mupozg823.github.io/polygon-packing-optimality/)
 
+저자: 박재석. [누가 무엇을 했나](#누가-무엇을-했나)
+
 같은 다각형 *n*개를 겹치지 않게 담는 가장 작은 그릇은 얼마나 작을까? 조각은 마음대로 돌려도 된다. 이 저장소는 그런 문제 스물일곱 개에 정확한 답을 준다.
 답은 모두 Lean 4 정리다. 크기 *s*에는 들어가고, 그보다 작은 크기에는 어떤 배치도 들어가지 않는다.
 
@@ -198,6 +200,9 @@ python3 tools/angles.py && python3 tools/figures.py && python3 tools/pages.py
 
 ## 누가 무엇을 했나
 
-사람이 문제와 접근 방향, 검증 기준을 정하고 작업을 지시했다. AI 에이전트(Claude)가 그 지시에 따라 탐색 프로그램, Lean 코드, 글을 썼다. 다른 두 모델(GPT, Gemini)에게는 주장의 결함을 찾게 했다.
+- **박재석**(저자)이 문제를 고르고 연구 방향과 검증 기준을 정했으며 작업을 지시했다.
+- **AI 에이전트(Claude)** 가 그 지시에 따라 탐색 프로그램, Lean 코드, 글을 썼다.
+- **다른 두 모델(GPT, Gemini)** 에게는 주장의 결함을 찾게 했다.
+- **배치**는 표에 적힌 사람들이 찾았고 [Erich Friedman의 Packing Center](https://erich-friedman.github.io/packing/)에 실려 있다. 우리가 찾은 것이 아니다.
 
 라이선스는 [Apache 2.0](LICENSE)이고, 인용 정보는 [`CITATION.cff`](CITATION.cff)에 있다.
