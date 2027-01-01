@@ -162,6 +162,14 @@ sha256sum -c SHA256SUMS      # macOS에서는 shasum -a 256 -c SHA256SUMS
 python3 -IBS verify.py       # 마지막 줄이 PASS로 시작해야 한다
 ```
 
+## 논문
+
+「합동인 조각 둘에서 여섯을 담는 가장 작은 그릇의 정확한 크기」, 박재석: [한국어 PDF](paper/packing-optimality-ko.pdf), [영어 PDF](paper/packing-optimality-en.pdf).
+
+- 2026년 12월 26일 초안이고 외부 심사를 받지 않았다.
+- 표에는 Lean 증명이 없는 문제도 있다. 문제마다 무엇이 근거인지는 표의 근거 칸에 있다.
+- 그 뒤 저장소에 더해진 것이 있다. 지금 무엇이 공개되어 있는지는 논문이 아니라 이 README가 최신이다. [초안 안내](paper/README.md)
+
 ## 증명의 원리
 
 <picture>
@@ -233,4 +241,4 @@ python3 tools/angles.py && python3 tools/figures.py && python3 tools/pages.py
 - **다른 두 모델(GPT, Gemini)** 에게는 주장의 결함을 찾게 했다.
 - **배치**는 표에 적힌 사람들이 찾았고 [Erich Friedman의 Packing Center](https://erich-friedman.github.io/packing/)에 실려 있다. 우리가 찾은 것이 아니다.
 
-라이선스는 [Apache 2.0](LICENSE)이고, 인용 정보는 [`CITATION.cff`](CITATION.cff)에 있다.
+라이선스는 [Apache 2.0](LICENSE)이고 코드에만 해당한다. `paper/`의 두 PDF는 제외한다. 인용 정보는 [`CITATION.cff`](CITATION.cff)에 있다.

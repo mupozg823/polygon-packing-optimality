@@ -184,6 +184,14 @@ sha256sum -c SHA256SUMS      # on macOS: shasum -a 256 -c SHA256SUMS
 python3 -IBS verify.py       # the last line must begin with PASS
 ```
 
+## Paper
+
+*Exact smallest containers for two to six congruent pieces*, by 박재석: [English PDF](paper/packing-optimality-en.pdf), [Korean PDF](paper/packing-optimality-ko.pdf).
+
+- It is a draft of 26 December 2026 and has not been refereed.
+- Its tables also contain problems without a Lean proof. The evidence column of each table says what each value rests on.
+- The repository has grown since then. For what is public now, this README is the current text, not the paper. [More about the draft](paper/README.md)
+
 ## How a proof works
 
 <picture>
@@ -302,6 +310,7 @@ One listed decimal differs from ours: the Packing Center gives 4.63338+ for `pen
 | `Pack2/`, `PackAudit/` | The checker, its proof of correctness, and the certificates (`D_*`, `C_*`). Comments are in Korean. |
 | `tools/` | Second kernel, numerical test, and the scripts that draw the pictures from the Lean files |
 | `docs/` | The web page |
+| [`paper/`](paper/README.md) | The draft paper in English and Korean (PDF) |
 
 More results will be added to the table as they reach the same standard: a Lean theorem with the exact value.
 
@@ -312,4 +321,4 @@ More results will be added to the table as they reach the same standard: a Lean 
 - **Two other models (GPT and Gemini)** were asked to find faults in the claims.
 - **The packings** were found by the people named in the table and are listed at [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/). They are not ours.
 
-Licence: [Apache 2.0](LICENSE). To cite, see [`CITATION.cff`](CITATION.cff).
+Licence: [Apache 2.0](LICENSE) for the code. It does not cover the two PDFs in `paper/`. To cite, see [`CITATION.cff`](CITATION.cff).
